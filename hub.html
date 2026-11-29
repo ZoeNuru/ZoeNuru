@@ -4,8 +4,34 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#064446" />
-  <title>ZoeNuru Digital Hub — PACS, AI &amp; Health Data Workflows | ZoeNuru Diagnostics</title>
+  <meta name="description" content="ZoeNuru Digital Hub — Vendor-neutral PACS, DICOM/HL7 routing, satellite imaging department onboarding, portable ultrasound &amp; diagnostic centre appointment booking across Kenya." />
+  <meta property="og:title" content="ZoeNuru Digital Hub — PACS, Satellite Imaging &amp; Diagnostic Booking" />
+  <meta property="og:description" content="Hospital-grade ultrasound, teleradiology, satellite imaging departments &amp; portable POCUS across Kenya. Book a scan or onboard your facility." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://zoenuru.github.io/ZoeNuru/hub.html" />
+  <title>ZoeNuru Digital Hub — PACS, Satellite Onboarding &amp; Booking | ZoeNuru Diagnostics</title>
   <link rel="icon" type="image/png" href="./assets/zoenuru-emblem.png" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "MedicalBusiness",
+    "name": "ZoeNuru Diagnostics",
+    "url": "https://zoenuru.github.io/ZoeNuru/index.html",
+    "telephone": "+254700479801",
+    "email": "Zoenurudx@gmail.com",
+    "areaServed": {
+      "@type": "Country",
+      "name": "Kenya"
+    },
+    "medicalSpecialty": ["DiagnosticRadiology", "Ultrasound", "PointOfCareUltrasound"],
+    "department": {
+      "@type": "MedicalOrganization",
+      "name": "ZoeNuru Digital Hub"
+    }
+  }
+  </script>
+
   <style>
     :root {
       --teal-deep: #064446;
@@ -16,6 +42,7 @@
       --gold-light: #f2c96b;
       --surface-page: #f4f7f7;
       --surface-card: #ffffff;
+      --surface-badge: #f7f9f8;
       --text-main: #102426;
       --text-muted: #496063;
       --border-soft: rgba(6, 68, 70, 0.14);
@@ -151,6 +178,7 @@
       border-radius: 8px;
       border: 1px solid var(--gold-light);
       display: inline-block;
+      cursor: pointer;
     }
 
     .btn-outline {
@@ -160,11 +188,12 @@
       padding: 0.72rem 1.2rem;
       border-radius: 8px;
       display: inline-block;
+      cursor: pointer;
     }
 
     .badge-panel {
-      background: rgba(255, 255, 255, 0.96);
-      border: 1px solid rgba(242, 201, 107, 0.65);
+      background: var(--surface-badge);
+      border: 1px solid rgba(242, 201, 107, 0.7);
       border-radius: 14px;
       padding: 1.25rem;
       text-align: center;
@@ -191,11 +220,30 @@
       padding: 0 1.25rem;
     }
 
+    .section-title {
+      font-size: 1.35rem;
+      color: var(--teal-deep);
+      margin-bottom: 0.35rem;
+    }
+
+    .section-lead {
+      font-size: 0.96rem;
+      color: var(--text-muted);
+      margin-bottom: 1.25rem;
+    }
+
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
       gap: 1.15rem;
-      margin-bottom: 2rem;
+      margin-bottom: 2.25rem;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.4rem;
+      margin-bottom: 2.25rem;
     }
 
     .card {
@@ -206,15 +254,146 @@
       box-shadow: 0 6px 20px rgba(6, 68, 70, 0.05);
     }
 
-    .card h2 {
-      font-size: 1.1rem;
+    .card h2,
+    .card h3 {
+      font-size: 1.12rem;
       color: var(--teal-deep);
       margin-bottom: 0.5rem;
     }
 
     .card p {
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       color: var(--text-muted);
+    }
+
+    .tag-pill {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--gold-dark);
+      background: rgba(242, 201, 107, 0.28);
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+      margin-bottom: 0.55rem;
+    }
+
+    .field {
+      margin-bottom: 0.85rem;
+    }
+
+    label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--teal-deep);
+      margin-bottom: 0.3rem;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      padding: 0.62rem 0.78rem;
+      border-radius: 8px;
+      border: 1px solid rgba(6, 68, 70, 0.24);
+      font-family: inherit;
+      font-size: 0.92rem;
+      color: var(--text-main);
+      background: #ffffff;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: 2px solid var(--teal-bright);
+      border-color: var(--teal-mid);
+    }
+
+    textarea {
+      min-height: 86px;
+      resize: vertical;
+    }
+
+    .consent-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.55rem;
+      margin: 0.75rem 0 1rem;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .consent-row input {
+      width: auto;
+      margin-top: 0.2rem;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-teal {
+      background: var(--teal-mid);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 0.68rem 1.05rem;
+      border-radius: 8px;
+      border: 1px solid var(--teal-deep);
+      cursor: pointer;
+    }
+
+    .btn-gold-sm {
+      background: linear-gradient(135deg, var(--gold-mid), var(--gold-light));
+      color: var(--teal-deep);
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 0.68rem 1.05rem;
+      border-radius: 8px;
+      border: 1px solid var(--gold-light);
+      cursor: pointer;
+    }
+
+    .share-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.15rem;
+      margin-bottom: 2.25rem;
+    }
+
+    .share-card {
+      background: var(--surface-card);
+      border: 1px solid var(--border-soft);
+      border-top: 4px solid var(--gold-mid);
+      border-radius: 12px;
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.9rem;
+    }
+
+    .share-actions {
+      display: flex;
+      gap: 0.55rem;
+      flex-wrap: wrap;
+    }
+
+    .share-btn {
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 0.45rem 0.75rem;
+      border-radius: 6px;
+      border: 1px solid var(--border-soft);
+      background: var(--surface-badge);
+      color: var(--teal-deep);
+      cursor: pointer;
+    }
+
+    .share-btn:hover {
+      background: rgba(242, 201, 107, 0.25);
     }
 
     .compliance-box {
@@ -234,7 +413,7 @@
     }
 
     .compliance-box p {
-      font-size: 0.94rem;
+      font-size: 0.93rem;
       color: var(--text-muted);
     }
 
@@ -267,8 +446,9 @@
       color: var(--gold-light);
     }
 
-    @media (max-width: 820px) {
-      .hero-inner {
+    @media (max-width: 860px) {
+      .hero-inner,
+      .two-col {
         grid-template-columns: 1fr;
       }
     }
@@ -296,14 +476,14 @@
   <section class="hero">
     <div class="hero-inner">
       <div>
-        <span class="eyebrow">ZoeNuru PACS, Teleradiology &amp; AI Pillar</span>
+        <span class="eyebrow">PACS, Satellite Imaging &amp; Clinical Routing Backbone</span>
         <h1>ZoeNuru Digital Hub</h1>
         <p>
-          Connecting imaging workflows, cloud/DICOM archiving, teleradiology review, and AI-assisted triage into a cohesive, governance-first backbone for ZoeNuru Diagnostics.
+          Uniting Diagnostic Centres, satellite partner imaging departments, and portable point-of-care ultrasound through vendor-neutral DICOM/HL7 routing, low-bandwidth store-and-forward sync, blind peer QA, and longitudinal AI support.
         </p>
         <div class="cta-row">
-          <a class="btn-gold" href="./contacts.html">Discuss Workflow Integration</a>
-          <a class="btn-outline" href="./nexus.html">Explore ZoeNuru Nexus</a>
+          <a class="btn-gold" href="#booking-onboarding">Book a Scan or Onboard</a>
+          <a class="btn-outline" href="#community-cards">Share Diagnostic Awareness</a>
         </div>
       </div>
       <div class="badge-panel">
@@ -314,29 +494,193 @@
   </section>
 
   <main class="main">
+    <h2 class="section-title">Full-Chain Architecture: From Acquisition Node to Signed Report</h2>
+    <p class="section-lead">
+      Designed for real-world Kenyan clinical networks—combining on-site imaging teams with resilient cloud PACS, structured reporting, and EMR interoperability.
+    </p>
+
     <div class="grid">
       <article class="card">
-        <h2>PACS &amp; Study Routing</h2>
-        <p>Structured imaging storage, study retrieval, and tele-consultation pathways linking point-of-care and hospital teams.</p>
+        <span class="tag-pill">Tier 1 • Satellite &amp; POCUS Nodes</span>
+        <h3>3G-Resilient Capture &amp; File Binding</h3>
+        <p>
+          Local store-and-forward queuing for Diagnostic Centres, satellite partner clinics, and portable ultrasound probes—binding referral notes alongside DICOM studies without dropping data on weak links.
+        </p>
       </article>
       <article class="card">
-        <h2>AI &amp; Quality Assurance</h2>
-        <p>Decision-support tools and reader reliability checks designed to assist clinicians while keeping human oversight central.</p>
+        <span class="tag-pill">Tier 2 • Vendor-Neutral PACS &amp; EMR</span>
+        <h3>Unified Modality &amp; Order Sync</h3>
+        <p>
+          Connects mixed ultrasound, X-ray, and CT fleets with partner facility EMRs via order/study IDs and HL7/FHIR-aligned handoffs so signed reports return cleanly to referring clinicians.
+        </p>
       </article>
       <article class="card">
-        <h2>Interoperability &amp; Standards</h2>
-        <p>Alignment with modern clinical messaging and health-information exchange patterns across partner facilities.</p>
+        <span class="tag-pill">Tier 3 • Quality &amp; Turnaround SLAs</span>
+        <h3>Blind Peer QA &amp; Verified Sign-Off</h3>
+        <p>
+          Tracks arrival-to-scan and scan-to-report turnarounds (STAT, Urgent, Routine), pairs blind second-reader audits with ZoeNuru Academy SOPs, and logs licensed practitioner sign-off.
+        </p>
       </article>
       <article class="card">
-        <h2>Operational Visibility</h2>
-        <p>Turnaround tracking, quality metrics, and audit-ready workflows supporting reliable diagnostic delivery.</p>
+        <span class="tag-pill">Tier 4 • Decision Support</span>
+        <h3>In-Workflow AI &amp; Prior Comparison</h3>
+        <p>
+          Supports radiologist review with longitudinal prior-scan comparison and structured findings alongside plain-language patient explanations—always under human clinical authority.
+        </p>
+      </article>
+    </div>
+
+    <h2 id="booking-onboarding" class="section-title">Patient Scan Booking &amp; Partner Onboarding</h2>
+    <p class="section-lead">
+      Book a diagnostic appointment at a centre, partner satellite clinic, or portable outreach visit—or onboard as a partner facility, clinician, or trainee.
+    </p>
+
+    <div class="two-col">
+      <!-- Patient Appointment Booking -->
+      <section class="card" aria-labelledby="patient-booking-title">
+        <span class="tag-pill">For Patients &amp; Referring Clinicians</span>
+        <h3 id="patient-booking-title">Book a Diagnostic Scan</h3>
+        <p style="margin-bottom: 1rem;">
+          Schedule ultrasound or diagnostic imaging at a ZoeNuru Diagnostic Centre, partner satellite site, or mobile POCUS visit.
+        </p>
+        <form id="patientBookingForm" onsubmit="submitBooking(event)">
+          <div class="field">
+            <label for="pt-name">Patient or Referrer Name</label>
+            <input id="pt-name" type="text" required placeholder="Full name" />
+          </div>
+          <div class="field">
+            <label for="pt-phone">Phone / WhatsApp Number</label>
+            <input id="pt-phone" type="tel" required placeholder="+254 7XX XXX XXX" />
+          </div>
+          <div class="field">
+            <label for="pt-service">Requested Imaging Service</label>
+            <select id="pt-service">
+              <option value="General / Abdominal / Pelvic Ultrasound">General / Abdominal / Pelvic Ultrasound</option>
+              <option value="Obstetric / Maternal Ultrasound">Obstetric / Maternal Ultrasound</option>
+              <option value="Doppler / Vascular Ultrasound">Doppler / Vascular Ultrasound</option>
+              <option value="Portable / Home / Outreach POCUS">Portable / Home / Outreach POCUS</option>
+              <option value="X-Ray / CT / Specialist Teleradiology Review">X-Ray / CT / Specialist Teleradiology Review</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="pt-location">Preferred Town / Satellite Clinic / Date</label>
+            <input id="pt-location" type="text" required placeholder="e.g., Thika / Juja / Kiambu / Nairobi — Preferred day" />
+          </div>
+          <div class="field">
+            <label for="pt-notes">Clinical Request Note (Do Not Paste Sensitive Files Here)</label>
+            <textarea id="pt-notes" placeholder="e.g., Doctor's referral note summary or preferred morning/afternoon slot..."></textarea>
+          </div>
+          <div class="consent-row">
+            <input id="pt-consent" type="checkbox" required />
+            <label for="pt-consent" style="font-weight: 400; color: var(--text-muted); margin: 0;">
+              I consent to ZoeNuru Diagnostics using my contact details strictly to coordinate this diagnostic appointment (never repurposed for unsolicited marketing, per Kenya Data Protection Act 2019).
+            </label>
+          </div>
+          <div class="btn-row">
+            <button type="submit" class="btn-teal">Book via WhatsApp Desk</button>
+            <button type="button" class="btn-gold-sm" onclick="submitBookingEmail()">Book via Email</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- User, Facility & Clinician Onboarding -->
+      <section class="card" aria-labelledby="user-onboarding-title">
+        <span class="tag-pill">For Clinics, Radiographers, Doctors &amp; Trainees</span>
+        <h3 id="user-onboarding-title">Network &amp; Satellite Onboarding</h3>
+        <p style="margin-bottom: 1rem;">
+          Join the ZoeNuru ecosystem as a satellite partner clinic, referring clinician, imaging practitioner, or Academy trainee.
+        </p>
+        <form id="onboardingForm" onsubmit="submitOnboarding(event)">
+          <div class="field">
+            <label for="ob-role">Onboarding Role</label>
+            <select id="ob-role">
+              <option value="Partner Clinic / Hospital (Satellite Imaging Dept)">Partner Clinic / Hospital (Satellite Imaging Dept)</option>
+              <option value="Referring Clinician / Doctor">Referring Clinician / Doctor</option>
+              <option value="Radiographer / Sonographer">Radiographer / Sonographer</option>
+              <option value="Reporting Radiologist / Specialist">Reporting Radiologist / Specialist</option>
+              <option value="ZoeNuru Academy Trainee / Student">ZoeNuru Academy Trainee / Student</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="ob-name">Full Name &amp; Credentials</label>
+            <input id="ob-name" type="text" required placeholder="e.g., Dr. / Rgr. Name" />
+          </div>
+          <div class="field">
+            <label for="ob-org">Facility / County / Contact Phone</label>
+            <input id="ob-org" type="text" required placeholder="Facility name, County &amp; +254 number" />
+          </div>
+          <div class="field">
+            <label for="ob-goal">Integration or Onboarding Focus</label>
+            <textarea id="ob-goal" required placeholder="Tell us about your clinic's imaging volume, equipment, or training goals..."></textarea>
+          </div>
+          <div class="consent-row">
+            <input id="ob-consent" type="checkbox" required />
+            <label for="ob-consent" style="font-weight: 400; color: var(--text-muted); margin: 0;">
+              I confirm the details above are accurate for professional onboarding into ZoeNuru Diagnostics.
+            </label>
+          </div>
+          <div class="btn-row">
+            <button type="submit" class="btn-gold-sm">Onboard via WhatsApp</button>
+            <button type="button" class="btn-teal" onclick="submitOnboardingEmail()">Onboard via Email</button>
+          </div>
+        </form>
+      </section>
+    </div>
+
+    <!-- Local Awareness & Ethical Shareable Cards -->
+    <h2 id="community-cards" class="section-title">Local Clinic Spotlight &amp; Shareable Health Guides</h2>
+    <p class="section-lead">
+      Factual, educational diagnostic guides built for easy sharing across local clinician groups, community networks, and partner clinics.
+    </p>
+
+    <div class="share-grid">
+      <article class="share-card">
+        <div>
+          <span class="tag-pill">Maternal &amp; Primary Care</span>
+          <h3>Point-of-Care &amp; Diagnostic Ultrasound Access</h3>
+          <p>
+            Early, accurate ultrasound supports timely maternal, abdominal, and vascular clinical decisions—available at ZoeNuru Diagnostic Centres, partner satellite clinics, and coordinated mobile outreach.
+          </p>
+        </div>
+        <div class="share-actions">
+          <button class="share-btn" type="button" onclick="shareCard('Maternal & Primary Ultrasound Access with ZoeNuru Diagnostics — Diagnostic Centres, Satellite Clinics & Portable POCUS across Kenya.')">Share on WhatsApp</button>
+          <button class="share-btn" type="button" onclick="copyShareLink(this)">Copy Link</button>
+        </div>
+      </article>
+
+      <article class="share-card">
+        <div>
+          <span class="tag-pill">For Clinics &amp; Hospitals</span>
+          <h3>Turnkey Satellite Imaging Departments</h3>
+          <p>
+            Partner clinics can host a structured imaging service staffed by trained ZoeNuru personnel with standardized SOPs, PACS/EMR study routing, and verified specialist reporting.
+          </p>
+        </div>
+        <div class="share-actions">
+          <button class="share-btn" type="button" onclick="shareCard('Partner with ZoeNuru Diagnostics to run a standardized satellite imaging department with PACS, SOPs & verified reporting.')">Share on WhatsApp</button>
+          <button class="share-btn" type="button" onclick="copyShareLink(this)">Copy Link</button>
+        </div>
+      </article>
+
+      <article class="share-card">
+        <div>
+          <span class="tag-pill">Workforce &amp; Students</span>
+          <h3>ZoeNuru Academy Clinical SOPs &amp; Mentorship</h3>
+          <p>
+            Practical ultrasound, DICOM/PACS workflow, and quality-assurance training pathways preparing East African imaging professionals for real-world clinical delivery.
+          </p>
+        </div>
+        <div class="share-actions">
+          <button class="share-btn" type="button" onclick="shareCard('Explore ZoeNuru Academy — clinical imaging SOPs, PACS workflows & mentorship for East African radiographers and sonographers.')">Share on WhatsApp</button>
+          <button class="share-btn" type="button" onclick="copyShareLink(this)">Copy Link</button>
+        </div>
       </article>
     </div>
 
     <section class="compliance-box" aria-labelledby="hub-governance">
-      <h2 id="hub-governance">Regulatory &amp; Data Governance Alignment</h2>
+      <h2 id="hub-governance">Regulatory, Privacy &amp; Professional Standards Alignment</h2>
       <p>
-        ZoeNuru Digital Hub workflows are designed around Kenya's Digital Health Act (2023) and Data Protection Act (2019), prioritizing privacy, security, and responsible handling of health data.
+        ZoeNuru Digital Hub workflows and public communications are designed around Kenya's Digital Health Act (2023), Data Protection Act (2019), and KMPDC professional ethics—keeping clinical records role-restricted, separating appointment contact data from marketing, and grounding public outreach in factual education.
       </p>
     </section>
   </main>
@@ -347,10 +691,77 @@
       <div class="footer-links">
         <a href="./index.html">Home</a>
         <a href="./portable.html">Portable</a>
+        <a href="./academy.html">Academy</a>
         <a href="./nexus.html">Nexus</a>
         <a href="./contacts.html">Contacts</a>
       </div>
     </div>
   </footer>
+
+  <script>
+    const WA_NUMBER = "254700479801";
+    const DEST_EMAIL = "Zoenurudx@gmail.com";
+    const SITE_URL = "https://zoenuru.github.io/ZoeNuru/hub.html";
+
+    function getBookingText() {
+      const name = document.getElementById("pt-name").value.trim();
+      const phone = document.getElementById("pt-phone").value.trim();
+      const service = document.getElementById("pt-service").value;
+      const location = document.getElementById("pt-location").value.trim();
+      const notes = document.getElementById("pt-notes").value.trim() || "None";
+      return `ZoeNuru Diagnostics — Scan Booking Request\nName: ${name}\nPhone: ${phone}\nService: ${service}\nPreferred Location/Date: ${location}\nNotes: ${notes}`;
+    }
+
+    function submitBooking(e) {
+      e.preventDefault();
+      const msg = encodeURIComponent(getBookingText());
+      window.open(`https://wa.me/${WA_NUMBER}?text=${msg}`, "_blank", "noopener");
+    }
+
+    function submitBookingEmail() {
+      const form = document.getElementById("patientBookingForm");
+      if (!form.reportValidity()) return;
+      const subject = encodeURIComponent("Scan Appointment Request — ZoeNuru Diagnostics");
+      const body = encodeURIComponent(getBookingText());
+      window.location.href = `mailto:${DEST_EMAIL}?subject=${subject}&body=${body}`;
+    }
+
+    function getOnboardingText() {
+      const role = document.getElementById("ob-role").value;
+      const name = document.getElementById("ob-name").value.trim();
+      const org = document.getElementById("ob-org").value.trim();
+      const goal = document.getElementById("ob-goal").value.trim();
+      return `ZoeNuru Diagnostics — Onboarding Request\nRole: ${role}\nName: ${name}\nFacility/County/Phone: ${org}\nFocus: ${goal}`;
+    }
+
+    function submitOnboarding(e) {
+      e.preventDefault();
+      const msg = encodeURIComponent(getOnboardingText());
+      window.open(`https://wa.me/${WA_NUMBER}?text=${msg}`, "_blank", "noopener");
+    }
+
+    function submitOnboardingEmail() {
+      const form = document.getElementById("onboardingForm");
+      if (!form.reportValidity()) return;
+      const subject = encodeURIComponent("Partner / User Onboarding — ZoeNuru Diagnostics");
+      const body = encodeURIComponent(getOnboardingText());
+      window.location.href = `mailto:${DEST_EMAIL}?subject=${subject}&body=${body}`;
+    }
+
+    function shareCard(text) {
+      const fullText = encodeURIComponent(`${text}\nLearn more: ${SITE_URL}`);
+      window.open(`https://wa.me/?text=${fullText}`, "_blank", "noopener");
+    }
+
+    function copyShareLink(btn) {
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(SITE_URL).then(() => {
+          const old = btn.textContent;
+          btn.textContent = "Link Copied!";
+          setTimeout(() => { btn.textContent = old; }, 2000);
+        });
+      }
+    }
+  </script>
 </body>
 </html>
