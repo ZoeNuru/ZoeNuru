@@ -26,17 +26,17 @@
     {
       "name": "Book a Scan",
       "short_name": "Book Scan",
-      "url": "./index.html#booking-onboarding"
+      "url": "https://zoenuru.com/index.html#booking-onboarding"
     },
     {
       "name": "Digital Hub",
       "short_name": "Digital Hub",
-      "url": "./hub.html"
+      "url": "https://zoenuru.com/hub.html"
     },
     {
       "name": "Academy & SOPs",
       "short_name": "Academy",
-      "url": "./academy.html"
+      "url": "https://zoenuru.com/academy.html"
     }
   ]
 }

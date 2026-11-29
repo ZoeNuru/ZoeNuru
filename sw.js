@@ -1,4 +1,4 @@
-const CACHE_NAME = "zoenuru-diagnostics-v2";
+const CACHE_NAME = "zoenuru-diagnostics-v3";
 const CORE_ASSETS = [
   "./",
   "./index.html",
