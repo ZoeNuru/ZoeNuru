@@ -1,0 +1,15 @@
+{
+  "name": "ZoeNuru | Full-Spectrum Medical Imaging & Diagnostic Infrastructure",
+  "short_name": "ZoeNuru",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#064446",
+  "theme_color": "#064446",
+  "icons": [
+    {
+      "src": "./assets/zoenuru-emblem.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
