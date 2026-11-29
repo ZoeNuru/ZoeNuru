@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#064446" />
-  <title>ZoeNuru Academy — Training & Talent Pipeline | ZoeNuru Diagnostics</title>
+  <title>ZoeNuru Academy — Training, SOPs &amp; Talent Pipeline | ZoeNuru Diagnostics</title>
   <link rel="icon" type="image/png" href="./assets/zoenuru-emblem.png" />
   <style>
     :root {
@@ -16,6 +16,7 @@
       --gold-light: #f2c96b;
       --surface-page: #f4f7f7;
       --surface-card: #ffffff;
+      --surface-badge: #f7f9f8;
       --text-main: #102426;
       --text-muted: #496063;
       --border-soft: rgba(6, 68, 70, 0.14);
@@ -163,24 +164,26 @@
     }
 
     .badge-panel {
-      background: rgba(255, 255, 255, 0.07);
-      border: 1px solid rgba(242, 201, 107, 0.35);
+      background: var(--surface-badge);
+      border: 1px solid rgba(242, 201, 107, 0.7);
       border-radius: 14px;
       padding: 1.25rem;
       text-align: center;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.16);
     }
 
     .badge-panel img {
       max-width: 240px;
       width: 100%;
       height: auto;
-      margin: 0 auto 0.6rem;
+      margin: 0 auto 0.65rem;
       display: block;
     }
 
     .badge-caption {
       font-size: 0.82rem;
-      color: var(--gold-light);
+      font-weight: 600;
+      color: var(--teal-deep);
     }
 
     .main {
@@ -218,10 +221,15 @@
       border-radius: 12px;
       padding: 1.35rem;
       box-shadow: 0 6px 20px rgba(6, 68, 70, 0.05);
+      margin-bottom: 1.5rem;
+    }
+
+    .grid .card {
+      margin-bottom: 0;
     }
 
     .card h2 {
-      font-size: 1.1rem;
+      font-size: 1.15rem;
       color: var(--teal-deep);
       margin-bottom: 0.5rem;
     }
@@ -229,6 +237,32 @@
     .card p {
       font-size: 0.95rem;
       color: var(--text-muted);
+    }
+
+    .sop-item {
+      margin-top: 0.85rem;
+      padding: 0.9rem 1rem;
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      background: var(--surface-badge);
+    }
+
+    .sop-item summary {
+      font-weight: 700;
+      color: var(--teal-deep);
+      cursor: pointer;
+    }
+
+    .sop-body {
+      margin-top: 0.65rem;
+      font-size: 0.94rem;
+      color: var(--text-muted);
+    }
+
+    .sop-check {
+      margin-top: 0.45rem;
+      font-size: 0.92rem;
+      color: var(--text-main);
     }
 
     footer {
@@ -329,6 +363,43 @@
         <p>Practical education supporting safe diagnostic access and health-to-economy impact across facilities.</p>
       </article>
     </div>
+
+    <section class="card" aria-labelledby="sop-training-heading">
+      <h2 id="sop-training-heading">Training SOPs &amp; Workflow Walkthroughs</h2>
+      <p>
+        Standard Operating Procedures used to train clinicians, coordinators, and partner teams across ZoeNuru Diagnostics using de-identified examples and data-light practices.
+      </p>
+
+      <details class="sop-item">
+        <summary>SOP-01: DICOM Capture to PACS (Diagnostic Centres &amp; Portable Outreach)</summary>
+        <div class="sop-body">
+          <strong>Procedure:</strong> Confirm study order/ID, modality, and facility tags before scanning; perform on-device quality checks; buffer locally and sync over encrypted channels with store-and-forward retry while avoiding heavy unthrottled transfers over weak mobile connections.
+        </div>
+        <div class="sop-check">
+          <strong>Learner Check:</strong> Demonstrate queueing a study offline, verifying Study Instance UID grouping on sync, and ensuring zero patient identifiers appear in non-clinical spaces.
+        </div>
+      </details>
+
+      <details class="sop-item">
+        <summary>SOP-02: PACS Study States &amp; Signed Report Handoff to EMS</summary>
+        <div class="sop-body">
+          <strong>Procedure:</strong> Track study progress (Ordered, Captured, In Review, Report Signed, Delivered) via study/order IDs across clinical and operational workflows while enforcing role-based access and audit logs.
+        </div>
+        <div class="sop-check">
+          <strong>Learner Check:</strong> Trace how a signed report updates operational status and triggers urgent escalation without exposing sensitive patient records to unauthorized staff.
+        </div>
+      </details>
+
+      <details class="sop-item">
+        <summary>SOP-03: Uploading, Reading &amp; Verifying Signed Reports</summary>
+        <div class="sop-body">
+          <strong>Procedure:</strong> Ingest digital or scanned/ink-signed reports through authenticated channels, parse text or run OCR while preserving the original file, verify signature/completeness/study ID match, and route unclear items for manual review.
+        </div>
+        <div class="sop-check">
+          <strong>Learner Check:</strong> Spot a mismatched study ID or illegible signature and route it for human verification rather than treating unverified extracted text as final.
+        </div>
+      </details>
+    </section>
   </main>
 
   <footer>
