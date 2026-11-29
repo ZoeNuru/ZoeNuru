@@ -1,1151 +1,1148 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#064446" />
-  <meta name="description" content="ZoeNuru — Full-Spectrum Medical Imaging, Teleradiology, Diagnostic Systems, Clinical Training, Departmental Consultancy, Governance, and Health-to-Economy Infrastructure." />
-  <title>ZoeNuru | Full-Spectrum Medical Imaging & Health-to-Economy Infrastructure</title>
+  <meta name="description" content="ZoeNuru Diagnostics — Full-spectrum medical imaging, satellite imaging departments, portable point-of-care ultrasound, vendor-neutral PACS, and clinical governance across Kenya." />
+  <meta property="og:title" content="ZoeNuru Diagnostics — Medical Imaging &amp; Diagnostic Infrastructure" />
+  <meta property="og:description" content="Diagnostic Centres, satellite partner imaging departments, portable POCUS, Digital Hub PACS, and Academy training across Kenya. Book a scan or partner with us." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://zoenuru.github.io/ZoeNuru/index.html" />
+  <title>ZoeNuru Diagnostics — Medical Imaging, Satellite Centres &amp; Digital Infrastructure</title>
   <link rel="icon" type="image/png" href="./assets/zoenuru-emblem.png" />
+  <link rel="apple-touch-icon" href="./assets/zoenuru-emblem.png" />
   <link rel="manifest" href="./manifest.json" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "MedicalBusiness",
+    "name": "ZoeNuru Diagnostics",
+    "url": "https://zoenuru.github.io/ZoeNuru/index.html",
+    "logo": "https://zoenuru.github.io/ZoeNuru/assets/zoenuru-emblem.png",
+    "telephone": "+254700479801",
+    "email": "Zoenurudx@gmail.com",
+    "areaServed": {
+      "@type": "Country",
+      "name": "Kenya"
+    },
+    "medicalSpecialty": ["DiagnosticRadiology", "Ultrasound", "PointOfCareUltrasound"]
+  }
+  </script>
+
   <style>
     :root {
-      --zn-teal-deep: #064446;
-      --zn-teal-core: #0D6E6E;
-      --zn-teal-luminous: #1FA39C;
-      --zn-gold-bronze: #8C5819;
-      --zn-gold-core: #C98A2C;
-      --zn-gold-radiant: #F2C96B;
-      --zn-surface-light: #F7F8F7;
-      --zn-surface-card: #FFFFFF;
-      --zn-ink-dark: #0F1F20;
-      --zn-ink-muted: #425859;
-      --zn-border-subtle: rgba(13, 110, 110, 0.16);
-      --zn-border-gold: rgba(201, 138, 44, 0.45);
-      --zn-shadow: 0 14px 36px rgba(6, 68, 70, 0.08);
-      --zn-radius: 14px;
+      --teal-deep: #064446;
+      --teal-mid: #0d6e6e;
+      --teal-bright: #1fa39c;
+      --gold-dark: #8c5819;
+      --gold-mid: #c98a2c;
+      --gold-light: #f2c96b;
+      --surface-page: #f4f7f7;
+      --surface-card: #ffffff;
+      --surface-badge: #f7f9f8;
+      --text-main: #102426;
+      --text-muted: #496063;
+      --border-soft: rgba(6, 68, 70, 0.14);
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
-      background-color: var(--zn-surface-light);
-      color: var(--zn-ink-dark);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--surface-page);
+      color: var(--text-main);
       line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
     }
 
-    a { color: inherit; text-decoration: none; }
-
-    .container {
-      width: 100%;
-      max-width: 1220px;
-      margin: 0 auto;
-      padding: 0 1.25rem;
+    a {
+      color: inherit;
+      text-decoration: none;
     }
 
-    /* Navigation */
-    header {
+    .topbar {
+      background: linear-gradient(135deg, var(--teal-deep), var(--teal-mid));
+      color: #ffffff;
+      border-bottom: 2px solid var(--gold-mid);
       position: sticky;
       top: 0;
-      z-index: 100;
-      background: rgba(6, 68, 70, 0.96);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--zn-border-gold);
-      color: #FFFFFF;
+      z-index: 30;
     }
 
-    .nav-wrap {
+    .topbar-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0.85rem 1.25rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      min-height: 74px;
       gap: 1rem;
       flex-wrap: wrap;
-      padding: 0.5rem 0;
     }
 
-    .brand {
-      display: flex;
+    .brand-link {
+      display: inline-flex;
       align-items: center;
-      gap: 0.75rem;
-    }
-
-    .brand-logo {
-      width: 44px;
-      height: 44px;
-      border-radius: 10px;
-      object-fit: contain;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid var(--zn-border-gold);
-      padding: 3px;
-    }
-
-    .brand-title {
-      font-size: 1.35rem;
-      font-weight: 800;
+      gap: 0.7rem;
+      font-weight: 700;
       letter-spacing: 0.02em;
-      background: linear-gradient(135deg, #FFFFFF 35%, var(--zn-gold-radiant) 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+    }
+
+    .brand-link img {
+      width: 38px;
+      height: 38px;
+      object-fit: contain;
     }
 
     .brand-sub {
       display: block;
-      font-size: 0.72rem;
-      color: var(--zn-gold-radiant);
+      font-size: 0.68rem;
+      font-weight: 600;
       letter-spacing: 0.08em;
+      color: var(--gold-light);
       text-transform: uppercase;
     }
 
-    nav {
+    .nav-links {
       display: flex;
       align-items: center;
-      gap: 1.25rem;
+      gap: 0.65rem;
       flex-wrap: wrap;
       font-size: 0.9rem;
-      font-weight: 500;
     }
 
-    nav a {
-      color: rgba(255, 255, 255, 0.88);
-      transition: color 0.2s ease;
+    .nav-links a {
+      padding: 0.35rem 0.6rem;
+      border-radius: 6px;
+      color: rgba(255, 255, 255, 0.92);
     }
 
-    nav a:hover { color: var(--zn-gold-radiant); }
+    .nav-links a:hover,
+    .nav-links a.active {
+      background: rgba(242, 201, 107, 0.18);
+      color: var(--gold-light);
+    }
 
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.5rem;
-      padding: 0.72rem 1.35rem;
-      border-radius: 10px;
+    .nav-cta {
+      background: linear-gradient(135deg, var(--gold-mid), var(--gold-light)) !important;
+      color: var(--teal-deep) !important;
       font-weight: 700;
-      font-size: 0.92rem;
-      cursor: pointer;
-      transition: all 0.2s ease;
-      border: 1px solid transparent;
     }
 
-    .btn-gold {
-      background: linear-gradient(135deg, var(--zn-gold-core), var(--zn-gold-radiant));
-      color: var(--zn-teal-deep);
-      box-shadow: 0 6px 20px rgba(201, 138, 44, 0.32);
-    }
-
-    .btn-gold:hover {
-      transform: translateY(-1px);
-      filter: brightness(1.04);
-    }
-
-    .btn-outline-gold {
-      background: rgba(255, 255, 255, 0.05);
-      border-color: var(--zn-gold-radiant);
-      color: var(--zn-gold-radiant);
-    }
-
-    .btn-outline-gold:hover {
-      background: rgba(242, 201, 107, 0.14);
-    }
-
-    .btn-teal {
-      background: var(--zn-teal-core);
-      color: #FFFFFF;
-    }
-
-    .btn-teal:hover { background: var(--zn-teal-deep); }
-
-    /* Hero */
     .hero {
-      background: radial-gradient(circle at 85% 20%, rgba(31, 163, 156, 0.24), transparent 45%),
-                  linear-gradient(160deg, var(--zn-teal-deep) 0%, #042E30 100%);
-      color: #FFFFFF;
-      padding: 4.5rem 0 4rem;
-      border-bottom: 2px solid var(--zn-gold-core);
+      background: radial-gradient(circle at top right, rgba(31, 163, 156, 0.25), transparent 55%),
+                  linear-gradient(160deg, var(--teal-deep) 0%, #09585a 100%);
+      color: #ffffff;
+      padding: 3.25rem 1.25rem;
+      border-bottom: 3px solid var(--gold-mid);
     }
 
-    .hero-grid {
+    .hero-inner {
+      max-width: 1140px;
+      margin: 0 auto;
       display: grid;
-      grid-template-columns: 1.3fr 0.9fr;
-      gap: 2.5rem;
+      grid-template-columns: 1.35fr 0.85fr;
+      gap: 2rem;
       align-items: center;
-    }
-
-    @media (max-width: 900px) {
-      .hero-grid { grid-template-columns: 1fr; }
     }
 
     .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 0.35rem 0.85rem;
-      border-radius: 999px;
-      background: rgba(201, 138, 44, 0.16);
-      border: 1px solid var(--zn-border-gold);
-      color: var(--zn-gold-radiant);
-      font-size: 0.78rem;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      margin-bottom: 1.15rem;
-    }
-
-    .hero h1 {
-      font-size: clamp(2rem, 4vw, 3.1rem);
-      line-height: 1.15;
-      font-weight: 800;
-      margin-bottom: 1.15rem;
-    }
-
-    .hero h1 span {
-      color: var(--zn-gold-radiant);
-    }
-
-    .hero p.lead {
-      font-size: 1.08rem;
-      color: rgba(255, 255, 255, 0.88);
-      max-width: 65ch;
-      margin-bottom: 1.75rem;
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.85rem;
-      margin-bottom: 2rem;
-    }
-
-    .trust-strip {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 0.85rem;
-      padding-top: 1.25rem;
-      border-top: 1px solid rgba(255, 255, 255, 0.14);
-    }
-
-    @media (max-width: 600px) {
-      .trust-strip { grid-template-columns: 1fr; }
-    }
-
-    .trust-item strong {
-      display: block;
-      color: var(--zn-gold-radiant);
-      font-size: 1.05rem;
-    }
-
-    .trust-item span {
-      font-size: 0.82rem;
-      color: rgba(255, 255, 255, 0.8);
-    }
-
-    /* Persona Lens Card in Hero */
-    .persona-panel {
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid var(--zn-border-gold);
-      border-radius: var(--zn-radius);
-      padding: 1.5rem;
-      backdrop-filter: blur(8px);
-    }
-
-    .persona-panel h2 {
-      font-size: 0.92rem;
-      text-transform: uppercase;
-      letter-spacing: 0.07em;
-      color: var(--zn-gold-radiant);
-      margin-bottom: 0.85rem;
-    }
-
-    .persona-tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.45rem;
-      margin-bottom: 1.1rem;
-    }
-
-    .persona-btn {
-      background: rgba(6, 68, 70, 0.85);
-      color: rgba(255, 255, 255, 0.86);
-      border: 1px solid rgba(31, 163, 156, 0.45);
-      padding: 0.42rem 0.75rem;
-      border-radius: 8px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .persona-btn.active, .persona-btn:hover {
-      background: var(--zn-gold-core);
-      color: var(--zn-teal-deep);
-      border-color: var(--zn-gold-radiant);
-    }
-
-    .persona-output {
-      background: rgba(4, 38, 40, 0.78);
-      border-left: 3px solid var(--zn-gold-radiant);
-      padding: 1rem;
-      border-radius: 8px;
-      font-size: 0.9rem;
-    }
-
-    .persona-output h3 {
-      color: #FFFFFF;
-      font-size: 1.05rem;
-      margin-bottom: 0.4rem;
-    }
-
-    .persona-output p {
-      color: rgba(255, 255, 255, 0.85);
-      margin-bottom: 0.75rem;
-    }
-
-    .persona-tag {
       display: inline-block;
       font-size: 0.76rem;
       font-weight: 700;
-      color: var(--zn-gold-radiant);
-      background: rgba(201, 138, 44, 0.16);
-      padding: 0.25rem 0.6rem;
-      border-radius: 6px;
-    }
-
-    /* Sections */
-    section { padding: 4.25rem 0; }
-
-    .section-header {
-      max-width: 760px;
-      margin-bottom: 2.5rem;
-    }
-
-    .section-kicker {
-      color: var(--zn-gold-bronze);
-      font-weight: 800;
-      font-size: 0.8rem;
       text-transform: uppercase;
       letter-spacing: 0.08em;
-      margin-bottom: 0.4rem;
+      color: var(--gold-light);
+      border: 1px solid rgba(242, 201, 107, 0.45);
+      background: rgba(6, 68, 70, 0.55);
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      margin-bottom: 0.9rem;
     }
 
-    .section-header h2 {
-      color: var(--zn-teal-deep);
-      font-size: clamp(1.65rem, 3vw, 2.35rem);
-      line-height: 1.2;
+    h1 {
+      font-size: clamp(1.95rem, 3.6vw, 2.8rem);
+      line-height: 1.15;
+      margin-bottom: 0.9rem;
+    }
+
+    h1 span {
+      color: var(--gold-light);
+    }
+
+    .hero-lead {
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 1.02rem;
+      max-width: 62ch;
+      margin-bottom: 1.4rem;
+    }
+
+    .cta-row {
+      display: flex;
+      gap: 0.85rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.5rem;
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold-mid), var(--gold-light));
+      color: var(--teal-deep);
+      font-weight: 700;
+      padding: 0.72rem 1.2rem;
+      border-radius: 8px;
+      border: 1px solid var(--gold-light);
+      display: inline-block;
+      cursor: pointer;
+    }
+
+    .btn-outline {
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      color: #ffffff;
+      font-weight: 600;
+      padding: 0.72rem 1.2rem;
+      border-radius: 8px;
+      display: inline-block;
+      cursor: pointer;
+    }
+
+    .hero-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.85rem;
+      padding-top: 1rem;
+      border-top: 1px solid rgba(242, 201, 107, 0.25);
+    }
+
+    .metric-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--gold-light);
+    }
+
+    .metric-sub {
+      font-size: 0.8rem;
+      color: rgba(255, 255, 255, 0.82);
+    }
+
+    .lens-panel {
+      background: rgba(6, 68, 70, 0.65);
+      border: 1px solid rgba(242, 201, 107, 0.45);
+      border-radius: 14px;
+      padding: 1.25rem;
+    }
+
+    .lens-label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold-light);
+      margin-bottom: 0.65rem;
+    }
+
+    .lens-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 1rem;
+    }
+
+    .lens-btn {
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.4rem 0.7rem;
+      border-radius: 7px;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(255, 255, 255, 0.06);
+      color: #ffffff;
+      cursor: pointer;
+    }
+
+    .lens-btn.active {
+      background: linear-gradient(135deg, var(--gold-mid), var(--gold-light));
+      color: var(--teal-deep);
+      border-color: var(--gold-light);
+      font-weight: 700;
+    }
+
+    .lens-box {
+      background: rgba(4, 46, 48, 0.85);
+      border: 1px solid rgba(242, 201, 107, 0.28);
+      border-radius: 10px;
+      padding: 1rem;
+    }
+
+    .lens-box h2 {
+      font-size: 1.02rem;
+      color: #ffffff;
+      margin-bottom: 0.45rem;
+    }
+
+    .lens-box p {
+      font-size: 0.88rem;
+      color: rgba(255, 255, 255, 0.88);
       margin-bottom: 0.75rem;
     }
 
-    .section-header p {
-      color: var(--zn-ink-muted);
-      font-size: 1.02rem;
-    }
-
-    /* Interactive Modality x Stakeholder Matrix */
-    .atlas-box {
-      background: var(--zn-surface-card);
-      border: 1px solid var(--zn-border-subtle);
-      border-top: 4px solid var(--zn-teal-core);
-      border-radius: var(--zn-radius);
-      padding: 1.75rem;
-      box-shadow: var(--zn-shadow);
-    }
-
-    .filter-group { margin-bottom: 1.25rem; }
-
-    .filter-label {
-      display: block;
+    .lens-offer {
       font-size: 0.82rem;
-      font-weight: 800;
+      font-weight: 700;
+      color: var(--gold-light);
+      border-top: 1px solid rgba(242, 201, 107, 0.22);
+      padding-top: 0.55rem;
+    }
+
+    .main {
+      max-width: 1140px;
+      margin: 2.25rem auto;
+      padding: 0 1.25rem;
+    }
+
+    .section-eyebrow {
+      font-size: 0.76rem;
+      font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--zn-teal-deep);
-      margin-bottom: 0.55rem;
+      letter-spacing: 0.08em;
+      color: var(--gold-dark);
+      margin-bottom: 0.25rem;
+    }
+
+    .section-title {
+      font-size: 1.45rem;
+      color: var(--teal-deep);
+      margin-bottom: 0.35rem;
+    }
+
+    .section-lead {
+      font-size: 0.96rem;
+      color: var(--text-muted);
+      margin-bottom: 1.25rem;
+      max-width: 72ch;
+    }
+
+    .card {
+      background: var(--surface-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 1.35rem;
+      box-shadow: 0 6px 20px rgba(6, 68, 70, 0.05);
+      margin-bottom: 2rem;
+    }
+
+    .matrix-group-label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--teal-deep);
+      margin: 0.75rem 0 0.45rem;
     }
 
     .chip-row {
       display: flex;
       flex-wrap: wrap;
       gap: 0.45rem;
+      margin-bottom: 0.75rem;
     }
 
-    .chip {
-      padding: 0.45rem 0.8rem;
-      border-radius: 8px;
-      border: 1px solid var(--zn-border-subtle);
-      background: var(--zn-surface-light);
-      color: var(--zn-ink-dark);
+    .chip-btn {
       font-size: 0.82rem;
       font-weight: 600;
+      padding: 0.42rem 0.75rem;
+      border-radius: 7px;
+      border: 1px solid var(--border-soft);
+      background: var(--surface-badge);
+      color: var(--text-main);
       cursor: pointer;
-      transition: all 0.18s ease;
     }
 
-    .chip:hover { border-color: var(--zn-teal-luminous); }
-
-    .chip.active {
-      background: var(--zn-teal-deep);
-      color: #FFFFFF;
-      border-color: var(--zn-gold-core);
+    .chip-btn.active {
+      background: var(--teal-deep);
+      color: #ffffff;
+      border-color: var(--teal-deep);
     }
 
-    .atlas-result {
-      margin-top: 1.5rem;
+    .matrix-result {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 1.15rem;
-      background: var(--zn-surface-light);
-      border: 1px solid var(--zn-border-gold);
-      border-radius: 12px;
-      padding: 1.35rem;
+      gap: 1rem;
+      margin-top: 1rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border-soft);
     }
 
-    @media (max-width: 850px) {
-      .atlas-result { grid-template-columns: 1fr; }
+    .result-col {
+      background: var(--surface-badge);
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      padding: 0.95rem;
     }
 
-    .atlas-col h4 {
-      font-size: 0.8rem;
+    .result-col h3 {
+      font-size: 0.76rem;
       text-transform: uppercase;
       letter-spacing: 0.06em;
-      color: var(--zn-gold-bronze);
-      margin-bottom: 0.4rem;
+      color: var(--gold-dark);
+      margin-bottom: 0.35rem;
     }
 
-    .atlas-col p {
-      font-size: 0.93rem;
-      color: var(--zn-ink-dark);
+    .result-col p {
+      font-size: 0.9rem;
+      color: var(--text-main);
     }
 
-    /* 7 Pillars Grid */
-    .pillars-grid {
+    .pillar-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
-      gap: 1.25rem;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.15rem;
+      margin-bottom: 2.25rem;
     }
 
     .pillar-card {
-      background: var(--zn-surface-card);
-      border: 1px solid var(--zn-border-subtle);
-      border-radius: var(--zn-radius);
-      padding: 1.5rem;
-      box-shadow: var(--zn-shadow);
+      background: var(--surface-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 1.25rem;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      transition: transform 0.2s ease, border-color 0.2s ease;
+      gap: 0.85rem;
+      box-shadow: 0 6px 20px rgba(6, 68, 70, 0.05);
     }
 
-    .pillar-card:hover {
-      transform: translateY(-3px);
-      border-color: var(--zn-gold-core);
-    }
-
-    .pillar-badge {
-      display: inline-block;
-      font-size: 0.74rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--zn-teal-core);
-      background: rgba(31, 163, 156, 0.12);
-      padding: 0.25rem 0.6rem;
-      border-radius: 6px;
-      margin-bottom: 0.75rem;
-    }
-
-    .pillar-card h3 {
-      color: var(--zn-teal-deep);
-      font-size: 1.15rem;
+    .pillar-head {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
       margin-bottom: 0.5rem;
     }
 
+    .pillar-head img {
+      width: 44px;
+      height: 44px;
+      object-fit: contain;
+      background: var(--surface-badge);
+      border: 1px solid var(--border-soft);
+      border-radius: 8px;
+      padding: 4px;
+    }
+
+    .pillar-card h3 {
+      font-size: 1.05rem;
+      color: var(--teal-deep);
+    }
+
     .pillar-card p {
-      color: var(--zn-ink-muted);
-      font-size: 0.92rem;
-      margin-bottom: 1.15rem;
+      font-size: 0.91rem;
+      color: var(--text-muted);
     }
 
     .pillar-link {
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       font-weight: 700;
-      color: var(--zn-gold-bronze);
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
+      color: var(--teal-mid);
     }
 
-    .pillar-link:hover { color: var(--zn-teal-deep); }
-
-    /* Reliability & Kappa Simulator */
-    .dark-band {
-      background: linear-gradient(165deg, var(--zn-teal-deep) 0%, #053537 100%);
-      color: #FFFFFF;
-      border-top: 2px solid var(--zn-gold-core);
-      border-bottom: 2px solid var(--zn-gold-core);
+    .pillar-link:hover {
+      color: var(--gold-dark);
     }
 
-    .dark-band .section-kicker { color: var(--zn-gold-radiant); }
-    .dark-band .section-header h2 { color: #FFFFFF; }
-    .dark-band .section-header p { color: rgba(255, 255, 255, 0.84); }
-
-    .sim-grid {
+    .two-col {
       display: grid;
-      grid-template-columns: 1.05fr 0.95fr;
-      gap: 2rem;
-      align-items: start;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.4rem;
+      margin-bottom: 2.25rem;
     }
 
-    @media (max-width: 880px) {
-      .sim-grid { grid-template-columns: 1fr; }
+    .two-col .card {
+      margin-bottom: 0;
     }
 
-    .sim-card {
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid var(--zn-border-gold);
-      border-radius: var(--zn-radius);
-      padding: 1.6rem;
+    .tag-pill {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--gold-dark);
+      background: rgba(242, 201, 107, 0.28);
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+      margin-bottom: 0.55rem;
     }
 
-    .slider-row { margin-bottom: 1.2rem; }
+    .field {
+      margin-bottom: 0.85rem;
+    }
 
-    .slider-row label {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.9rem;
+    label {
+      display: block;
+      font-size: 0.85rem;
       font-weight: 600;
-      margin-bottom: 0.4rem;
-      color: rgba(255, 255, 255, 0.92);
-    }
-
-    input[type="range"] {
-      width: 100%;
-      accent-color: var(--zn-gold-radiant);
-      cursor: pointer;
-    }
-
-    .kappa-readout {
-      background: rgba(4, 35, 37, 0.85);
-      border: 1px solid var(--zn-teal-luminous);
-      border-radius: 12px;
-      padding: 1.25rem;
-      margin-top: 1rem;
-    }
-
-    .kappa-score {
-      font-size: 2.2rem;
-      font-weight: 800;
-      color: var(--zn-gold-radiant);
-      line-height: 1.1;
-    }
-
-    .moat-list {
-      display: grid;
-      gap: 1rem;
-    }
-
-    .moat-item {
-      background: rgba(255, 255, 255, 0.05);
-      border-left: 3px solid var(--zn-teal-luminous);
-      padding: 1rem 1.15rem;
-      border-radius: 8px;
-    }
-
-    .moat-item h3 {
-      color: var(--zn-gold-radiant);
-      font-size: 1.02rem;
+      color: var(--teal-deep);
       margin-bottom: 0.3rem;
     }
 
-    .moat-item p {
+    input,
+    select,
+    textarea {
+      width: 100%;
+      padding: 0.62rem 0.78rem;
+      border-radius: 8px;
+      border: 1px solid rgba(6, 68, 70, 0.24);
+      font-family: inherit;
+      font-size: 0.92rem;
+      color: var(--text-main);
+      background: #ffffff;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: 2px solid var(--teal-bright);
+      border-color: var(--teal-mid);
+    }
+
+    textarea {
+      min-height: 82px;
+      resize: vertical;
+    }
+
+    .consent-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.55rem;
+      margin: 0.75rem 0 1rem;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .consent-row input {
+      width: auto;
+      margin-top: 0.2rem;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-teal {
+      background: var(--teal-mid);
+      color: #ffffff;
+      font-weight: 700;
       font-size: 0.9rem;
-      color: rgba(255, 255, 255, 0.86);
+      padding: 0.68rem 1.05rem;
+      border-radius: 8px;
+      border: 1px solid var(--teal-deep);
+      cursor: pointer;
     }
 
-    /* Governance, Stack & Settlement Architecture */
-    .arch-grid {
+    .btn-gold-sm {
+      background: linear-gradient(135deg, var(--gold-mid), var(--gold-light));
+      color: var(--teal-deep);
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 0.68rem 1.05rem;
+      border-radius: 8px;
+      border: 1px solid var(--gold-light);
+      cursor: pointer;
+    }
+
+    .share-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1.25rem;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.15rem;
+      margin-bottom: 2.25rem;
     }
 
-    @media (max-width: 900px) {
-      .arch-grid { grid-template-columns: 1fr; }
+    .share-card {
+      background: var(--surface-card);
+      border: 1px solid var(--border-soft);
+      border-top: 4px solid var(--gold-mid);
+      border-radius: 12px;
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.9rem;
     }
 
-    .arch-card {
-      background: var(--zn-surface-card);
-      border: 1px solid var(--zn-border-subtle);
-      border-top: 3px solid var(--zn-gold-core);
-      border-radius: var(--zn-radius);
-      padding: 1.5rem;
-      box-shadow: var(--zn-shadow);
+    .share-card h3 {
+      font-size: 1.05rem;
+      color: var(--teal-deep);
+      margin-bottom: 0.4rem;
     }
 
-    .arch-card h3 {
-      color: var(--zn-teal-deep);
-      font-size: 1.1rem;
-      margin-bottom: 0.6rem;
-    }
-
-    .arch-card ul {
-      padding-left: 1.1rem;
-      color: var(--zn-ink-muted);
+    .share-card p {
       font-size: 0.91rem;
-      display: grid;
-      gap: 0.45rem;
+      color: var(--text-muted);
     }
 
-    /* Footer */
+    .share-actions {
+      display: flex;
+      gap: 0.55rem;
+      flex-wrap: wrap;
+    }
+
+    .share-btn {
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 0.45rem 0.75rem;
+      border-radius: 6px;
+      border: 1px solid var(--border-soft);
+      background: var(--surface-badge);
+      color: var(--teal-deep);
+      cursor: pointer;
+    }
+
+    .share-btn:hover {
+      background: rgba(242, 201, 107, 0.25);
+    }
+
     footer {
-      background: #042B2D;
-      color: rgba(255, 255, 255, 0.82);
-      padding: 3.25rem 0 2rem;
-      border-top: 2px solid var(--zn-gold-core);
+      background: var(--teal-deep);
+      color: rgba(255, 255, 255, 0.85);
+      border-top: 3px solid var(--gold-mid);
+      padding: 2rem 1.25rem;
+      margin-top: 3rem;
+    }
+
+    .footer-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
       font-size: 0.9rem;
-    }
-
-    .footer-grid {
-      display: grid;
-      grid-template-columns: 1.4fr 1fr 1fr;
-      gap: 2rem;
-      margin-bottom: 2rem;
-    }
-
-    @media (max-width: 820px) {
-      .footer-grid { grid-template-columns: 1fr; }
-    }
-
-    footer h4 {
-      color: var(--zn-gold-radiant);
-      font-size: 0.88rem;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      margin-bottom: 0.75rem;
     }
 
     .footer-links {
-      display: grid;
-      gap: 0.45rem;
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
     }
 
-    .footer-links a:hover { color: var(--zn-gold-radiant); }
+    .footer-links a:hover {
+      color: var(--gold-light);
+    }
 
-    .footer-bottom {
-      border-top: 1px solid rgba(255, 255, 255, 0.12);
-      padding-top: 1.25rem;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 0.75rem;
-      font-size: 0.82rem;
-      color: rgba(255, 255, 255, 0.68);
+    @media (max-width: 880px) {
+      .hero-inner,
+      .two-col,
+      .matrix-result,
+      .hero-metrics {
+        grid-template-columns: 1fr;
+      }
     }
   </style>
 </head>
 <body>
-
-  <!-- Header -->
-  <header>
-    <div class="container nav-wrap">
-      <a href="./index.html" class="brand">
-        <img src="./assets/zoenuru-emblem.png" alt="ZoeNuru Life + Light Emblem" class="brand-logo" onerror="this.style.display='none'" />
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand-link" href="./index.html">
+        <img src="./assets/zoenuru-emblem.png" alt="ZoeNuru emblem" />
         <div>
-          <span class="brand-title">ZoeNuru</span>
-          <span class="brand-sub">Life + Light · Diagnostic Infrastructure</span>
+          <span>ZoeNuru Diagnostics</span>
+          <span class="brand-sub">Life • Light • Diagnostic Infrastructure</span>
         </div>
       </a>
-      <nav aria-label="Primary Navigation">
-        <a href="#atlas">Modality & Chain Atlas</a>
-        <a href="#ecosystem">7-Pillar Ecosystem</a>
-        <a href="#reliability">Qualified Rater & κ</a>
-        <a href="#governance">DHA & Nexus Stack</a>
-        <a href="./contacts.html" class="btn btn-gold">Partner With ZoeNuru</a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="./index.html" class="active">Home</a>
+        <a href="#atlas">Modality Atlas</a>
+        <a href="./portable.html">Portable</a>
+        <a href="./hub.html">Digital Hub</a>
+        <a href="./nexus.html">Nexus</a>
+        <a href="./academy.html">Academy</a>
+        <a href="./foundation.html">Foundation</a>
+        <a href="#booking-onboarding" class="nav-cta">Book / Onboard</a>
       </nav>
     </div>
   </header>
 
-  <!-- Hero Section -->
   <section class="hero">
-    <div class="container hero-grid">
+    <div class="hero-inner">
       <div>
-        <div class="eyebrow">BSc Radiography Led · Registered ZoeNuru Diagnostics</div>
-        <h1>Full-Spectrum <span>Medical Imaging</span>, Clinical Governance & Health-to-Economy Infrastructure.</h1>
-        <p class="lead">
-          ZoeNuru unites decentralized point-of-care agility with hospital-grade radiology—spanning CT, MRI, 3D/MPR post-processing, specialized ultrasound, fluoroscopy & IR, dental, mammography, endoscopy/radiotherapy alignment, departmental consultancy, workforce training, and biostatistically validated AI correlation.
+        <span class="eyebrow">BSc Radiography Led • Registered ZoeNuru Diagnostics</span>
+        <h1>Full-Spectrum <span>Medical Imaging</span>, Clinical Governance &amp; Health-to-Economy Infrastructure.</h1>
+        <p class="hero-lead">
+          ZoeNuru Diagnostics unites Diagnostic Centres, satellite partner imaging departments, and decentralized point-of-care ultrasound with vendor-neutral PACS routing, standardized acquisition SOPs, workforce training, and transparent institutional governance across Kenya.
         </p>
-        <div class="hero-actions">
-          <a href="#atlas" class="btn btn-gold">Explore Clinical & Value-Chain Atlas</a>
-          <a href="#reliability" class="btn btn-outline-gold">Test Reliability (κ) & Rater Moat</a>
+        <div class="cta-row">
+          <a class="btn-gold" href="#booking-onboarding">Book a Scan or Onboard</a>
+          <a class="btn-outline" href="#atlas">Explore Clinical &amp; Value-Chain Atlas</a>
         </div>
-        <div class="trust-strip">
-          <div class="trust-item">
-            <strong>12+ Imaging Domains</strong>
-            <span>Portable POCUS to CT, MRI, IR & RT Alignment</span>
+        <div class="hero-metrics">
+          <div>
+            <div class="metric-title">Diagnostic Centres &amp; POCUS</div>
+            <div class="metric-sub">Fixed sites, satellite clinics &amp; outreach</div>
           </div>
-          <div class="trust-item">
-            <strong>6-Stakeholder Chain</strong>
-            <span>Prescriber, Radiographer, Reporter, Patient, Research & Payer</span>
+          <div>
+            <div class="metric-title">6-Stakeholder Chain</div>
+            <div class="metric-sub">Prescriber, Radiographer, Reporter, Patient, Research &amp; Payer</div>
           </div>
-          <div class="trust-item">
-            <strong>2026 Compliance-First</strong>
-            <span>DHA FHIR/DICOMweb, KMPDC Oversight & ODPC Zero-PHI Web</span>
+          <div>
+            <div class="metric-title">Compliance-First</div>
+            <div class="metric-sub">Kenya Digital Health Act (2023) &amp; Data Protection Act (2019)</div>
           </div>
         </div>
       </div>
 
-      <!-- Persona-Adaptive Entry Lens -->
-      <aside class="persona-panel" aria-label="Persona Entry Router">
-        <h2>Select Your Engagement Lens</h2>
-        <div class="persona-tabs" role="tablist">
-          <button class="persona-btn active" data-persona="hospital">Hospitals & Depts</button>
-          <button class="persona-btn" data-persona="clinician">Radiographers & Trainees</button>
-          <button class="persona-btn" data-persona="research">AI & Research Partners</button>
-          <button class="persona-btn" data-persona="investor">Funders & Policy</button>
-          <button class="persona-btn" data-persona="community">Community & Advocacy</button>
+      <aside class="lens-panel" aria-label="Engagement lens selector">
+        <div class="lens-label">Select Your Engagement Lens</div>
+        <div class="lens-tabs" id="lensTabs">
+          <button type="button" class="lens-btn active" data-lens="hospitals">Hospitals &amp; Satellite Clinics</button>
+          <button type="button" class="lens-btn" data-lens="practitioners">Radiographers &amp; Trainees</button>
+          <button type="button" class="lens-btn" data-lens="patients">Patients &amp; Referrers</button>
+          <button type="button" class="lens-btn" data-lens="partners">Funders, AI &amp; Policy</button>
         </div>
-        <div class="persona-output" id="personaOutput">
-          <h3>6-Block WHO Diagnostic Audit & Turnaround</h3>
-          <p>Upgrade imaging departments without heavy upfront capex. ZoeNuru installs standardized acquisition SOPs, radiation safety governance, Qualified Rater QC, ZoeNuru.Connect PACS routing, and transparent Nexus billing.</p>
-          <span class="persona-tag">Institutional Offer: Departmental Turnaround & Social Franchising</span>
+        <div class="lens-box" id="lensDisplay">
+          <h2>Turnkey Satellite Imaging &amp; Departmental Turnaround</h2>
+          <p>
+            Operate a standardized imaging service without heavy upfront capex. ZoeNuru Diagnostics deploys trained personnel, acquisition SOPs, vendor-neutral PACS/EMR routing, peer QA, and transparent Nexus settlement.
+          </p>
+          <div class="lens-offer">Institutional Offer: Satellite Imaging Operations &amp; Departmental Audit</div>
         </div>
       </aside>
     </div>
   </section>
 
-  <!-- Interactive Modality x Stakeholder Atlas -->
-  <section id="atlas">
-    <div class="container">
-      <div class="section-header">
-        <div class="section-kicker">Interactive Clinical & Operational Matrix</div>
-        <h2>Every Modality. Every Link in the Diagnostic Chain.</h2>
-        <p>Select any clinical modality domain and any stakeholder role to inspect how ZoeNuru resolves operational bottlenecks, enforces acquisition standards, and connects clinical findings to care.</p>
+  <main class="main">
+    <!-- Interactive Modality & Stakeholder Matrix -->
+    <section id="atlas" class="card" aria-labelledby="atlas-heading">
+      <div class="section-eyebrow">Interactive Clinical &amp; Operational Matrix</div>
+      <h2 id="atlas-heading" class="section-title">Every Modality. Every Link in the Diagnostic Chain.</h2>
+      <p class="section-lead">
+        Select an imaging practice domain and a stakeholder role to see how ZoeNuru Diagnostics resolves operational bottlenecks and connects clinical findings to care.
+      </p>
+
+      <div class="matrix-group-label">1. Select Imaging &amp; Practice Domain</div>
+      <div class="chip-row" id="domainChips">
+        <button type="button" class="chip-btn active" data-domain="ultrasound">Ultrasound, POCUS &amp; Satellite Care</button>
+        <button type="button" class="chip-btn" data-domain="ctmri">CT, MRI &amp; 3D/MPR Post-Processing</button>
+        <button type="button" class="chip-btn" data-domain="xray">General Radiography, Fluoroscopy &amp; Dental</button>
+        <button type="button" class="chip-btn" data-domain="governance">Departmental Consultancy &amp; Peer QA</button>
       </div>
 
-      <div class="atlas-box">
-        <div class="filter-group">
-          <span class="filter-label">1. Select Imaging & Practice Domain</span>
-          <div class="chip-row" id="modalityChips">
-            <button class="chip active" data-mod="ct_mri">CT, MRI & 3D/MPR</button>
-            <button class="chip" data-mod="ultrasound">Ultrasound, POCUS & Guided Procedures</button>
-            <button class="chip" data-mod="fluoro_ir">Fluoroscopy, C-Arm, IR & Contrast</button>
-            <button class="chip" data-mod="dental">Dental & Maxillofacial (OPG/IOPA)</button>
-            <button class="chip" data-mod="womens_onco">Mammography & Cancer Screening</button>
-            <button class="chip" data-mod="endo_spec">Endoscopy (OGD), Laparoscopy & Palliative/Dialysis</button>
-            <button class="chip" data-mod="rt_forensic">Radiotherapy Alignment & Forensic Radiography</button>
-            <button class="chip" data-mod="dept_consult">Departmental Management & Consultancy</button>
-          </div>
-        </div>
-
-        <div class="filter-group">
-          <span class="filter-label">2. Select Value-Chain Stakeholder</span>
-          <div class="chip-row" id="stakeholderChips">
-            <button class="chip active" data-role="prescriber">Prescriber / Referring Clinician</button>
-            <button class="chip" data-role="radiographer">Radiographer / Sonographer</button>
-            <button class="chip" data-role="reporter">Reporting Radiologist</button>
-            <button class="chip" data-role="patient">Patient & Family</button>
-            <button class="chip" data-role="researcher">Researcher & Biostatistician</button>
-            <button class="chip" data-role="leader">Health Leader, Payer & Policymaker</button>
-          </div>
-        </div>
-
-        <div class="atlas-result" id="atlasResult">
-          <div class="atlas-col">
-            <h4>Bottleneck Resolved</h4>
-            <p id="resBottleneck">Unstructured imaging requests, inappropriate protocol selection, and delayed multi-planar reconstructions slow down acute and specialist clinical decisions.</p>
-          </div>
-          <div class="atlas-col">
-            <h4>ZoeNuru Protocol & Standard</h4>
-            <p id="resProtocol">HL7 FHIR ServiceRequest justification, dose-optimized CT/MRI acquisition SOPs, standardized 3D/MPR post-processing handoffs, and DICOMweb routing via ZoeNuru.Connect.</p>
-          </div>
-          <div class="atlas-col">
-            <h4>Measurable Impact</h4>
-            <p id="resImpact">Faster diagnostic turnaround time (TAT), lower repeat-scan radiation exposure, and clear actionable correlation at the point of clinical decision.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 7-Pillar Ecosystem -->
-  <section id="ecosystem" style="padding-top: 1rem;">
-    <div class="container">
-      <div class="section-header">
-        <div class="section-kicker">Unified Enterprise Architecture</div>
-        <h2>Seven Specialized Pillars. One Diagnostic Backbone.</h2>
-        <p>Every vertical carries a clear, non-overlapping mandate anchored in ZoeNuru Diagnostics and connected through ZoeNuru.Connect.</p>
+      <div class="matrix-group-label">2. Select Value-Chain Stakeholder</div>
+      <div class="chip-row" id="roleChips">
+        <button type="button" class="chip-btn active" data-role="prescriber">Prescriber / Referring Clinician</button>
+        <button type="button" class="chip-btn" data-role="radiographer">Radiographer / Sonographer</button>
+        <button type="button" class="chip-btn" data-role="reporter">Reporting Radiologist / Specialist</button>
+        <button type="button" class="chip-btn" data-role="patient">Patient &amp; Family</button>
       </div>
 
-      <div class="pillars-grid">
-        <article class="pillar-card">
-          <div>
-            <span class="pillar-badge">Clinical & Departmental Core</span>
-            <h3>ZoeNuru Precise Diagnostics</h3>
-            <p>Hospital-grade and portable clinical imaging delivery, departmental setup, radiation protection SOPs, and quality/accreditation readiness across all modalities.</p>
-          </div>
-          <a href="./precise.html" class="pillar-link">Explore Precise Diagnostics →</a>
-        </article>
+      <div class="matrix-result">
+        <div class="result-col">
+          <h3>Bottleneck Resolved</h3>
+          <p id="resBottleneck">Delayed bedside scans and fragmented paper referrals at primary clinics.</p>
+        </div>
+        <div class="result-col">
+          <h3>ZoeNuru Protocol &amp; Standard</h3>
+          <p id="resProtocol">Standardized POCUS/centre acquisition SOPs, 3G-resilient store-and-forward DICOM upload, and linked order IDs.</p>
+        </div>
+        <div class="result-col">
+          <h3>Measurable Impact</h3>
+          <p id="resImpact">Faster clinical triage, verified specialist sign-off, and clean report return to the referring clinic.</p>
+        </div>
+      </div>
+    </section>
 
-        <article class="pillar-card">
-          <div>
-            <span class="pillar-badge">Decentralized & Mobile Agility</span>
-            <h3>ZoeNuru Portable Diagnostics</h3>
-            <p>Outreach, ward, maternal, and rural point-of-care ultrasound & low-draw imaging workflows designed for low-bandwidth and solar-backed clinical nodes.</p>
-          </div>
-          <a href="./portable.html" class="pillar-link">Explore Portable Workflows →</a>
-        </article>
+    <!-- Ecosystem Pillars -->
+    <div class="section-eyebrow">ZoeNuru Diagnostics Ecosystem</div>
+    <h2 class="section-title">Coordinated Pillars Built for Real-World Care</h2>
+    <p class="section-lead">
+      Each specialized pillar connects cleanly into one unified diagnostic, educational, and operational backbone.
+    </p>
 
-        <article class="pillar-card">
-          <div>
-            <span class="pillar-badge">DICOMweb, PACS & Co-Verification</span>
-            <h3>ZoeNuru.Connect & Digital Hub</h3>
-            <p>Standards-native DICOM/HL7 FHIR routing, structured reporting, real-time specialist co-verification, health informatics governance, and zero-footprint viewing.</p>
+    <div class="pillar-grid">
+      <article class="pillar-card">
+        <div>
+          <div class="pillar-head">
+            <img src="./assets/zoenuru-portable-diagnostics.png" alt="ZoeNuru Portable Diagnostics mark" />
+            <h3>Diagnostic Centres &amp; Portable</h3>
           </div>
-          <a href="./hub.html" class="pillar-link">Explore Digital Hub & Connect →</a>
-        </article>
+          <p>Fixed Diagnostic Centres, partner satellite imaging departments, and mobile point-of-care ultrasound outreach.</p>
+        </div>
+        <a class="pillar-link" href="./portable.html">Explore Centres &amp; Portable →</a>
+      </article>
 
-        <article class="pillar-card">
-          <div>
-            <span class="pillar-badge">Competency & Reliability Science</span>
-            <h3>ZoeNuru Academy</h3>
-            <p>Hands-on protocol training, radiation safety, 3D/MPR post-processing, practical competency assessments, verifiable PDF credentials, and inter-rater calibration.</p>
+      <article class="pillar-card">
+        <div>
+          <div class="pillar-head">
+            <img src="./assets/zoenuru-digital-hub.png" alt="ZoeNuru Digital Hub mark" />
+            <h3>ZoeNuru Digital Hub</h3>
           </div>
-          <a href="./academy.html" class="pillar-link">Explore Academy Tracks →</a>
-        </article>
+          <p>Vendor-neutral PACS, DICOM/HL7 routing, EMR order synchronization, blind peer QA, and AI decision support.</p>
+        </div>
+        <a class="pillar-link" href="./hub.html">Explore Digital Hub →</a>
+      </article>
 
-        <article class="pillar-card">
-          <div>
-            <span class="pillar-badge">Validation & Health-to-Economy</span>
+      <article class="pillar-card">
+        <div>
+          <div class="pillar-head">
+            <img src="./assets/zoenuru-nexus.png" alt="ZoeNuru Nexus mark" />
             <h3>ZoeNuru Nexus</h3>
-            <p>Biostatistical validation (G-Study, κ, Fleiss' Kappa), Validation-as-a-Service for AI/OEM partners, and automated M-Pesa/eTIMS + Pesalink–PAPSS settlement.</p>
           </div>
-          <a href="./nexus.html" class="pillar-link">Explore Nexus Engine →</a>
-        </article>
+          <p>Alliance management, reader reliability checks, facility alignment, and transparent health-to-economy settlement.</p>
+        </div>
+        <a class="pillar-link" href="./nexus.html">Explore Nexus →</a>
+      </article>
 
-        <article class="pillar-card">
-          <div>
-            <span class="pillar-badge">Modular Hubs & Social Franchising</span>
-            <h3>ZoeNuru Nest</h3>
-            <p>Replicable, lead-shielded, solar-ready clinic-in-a-box blueprints (modeled on our Maguguni hub design) and capital-light diagnostic social franchising.</p>
+      <article class="pillar-card">
+        <div>
+          <div class="pillar-head">
+            <img src="./assets/zoenuru-academy.png" alt="ZoeNuru Academy mark" />
+            <h3>ZoeNuru Academy</h3>
           </div>
-          <a href="./nest.html" class="pillar-link">Explore Nest Blueprints →</a>
-        </article>
+          <p>Clinical imaging SOPs, ultrasound &amp; PACS training modules, mentorship pathways, and satellite workforce readiness.</p>
+        </div>
+        <a class="pillar-link" href="./academy.html">Explore Academy &amp; SOPs →</a>
+      </article>
 
-        <article class="pillar-card">
-          <div>
-            <span class="pillar-badge">Health Equity & Societal Impact</span>
+      <article class="pillar-card">
+        <div>
+          <div class="pillar-head">
+            <img src="./assets/zoenuru-foundation.png" alt="ZoeNuru Foundation mark" />
             <h3>ZoeNuru Foundation</h3>
-            <p>Expanding underserved cancer and maternal screening access, supporting local radiography trainees, and driving measurable community give-back.</p>
           </div>
-          <a href="./foundation.html" class="pillar-link">Explore Foundation Impact →</a>
-        </article>
-      </div>
+          <p>Community health screening, underserved diagnostic access, and mentorship support for emerging practitioners.</p>
+        </div>
+        <a class="pillar-link" href="./foundation.html">Explore Foundation →</a>
+      </article>
+
+      <article class="pillar-card">
+        <div>
+          <div class="pillar-head">
+            <img src="./assets/zoenuru-connect.png" alt="ZoeNuru Connect mark" />
+            <h3>ZoeNuru Connect Desk</h3>
+          </div>
+          <p>Direct institutional partnerships, facility onboarding, outreach scheduling, and regional collaboration.</p>
+        </div>
+        <a class="pillar-link" href="./contacts.html">Open Connect Desk →</a>
+      </article>
     </div>
-  </section>
 
-  <!-- Qualified Rater & Reliability Simulator -->
-  <section id="reliability" class="dark-band">
-    <div class="container">
-      <div class="section-header">
-        <div class="section-kicker">Methodological & Operational Moat</div>
-        <h2>The Qualified Rater Gatekeeper & Chance-Corrected Reliability (κ)</h2>
-        <p>AI tools fail in the field when fed poorly acquired images ("Garbage-In, Garbage-Out"). ZoeNuru places a licensed radiographer or sonographer at acquisition and measures agreement beyond chance.</p>
-      </div>
+    <!-- Patient Scan Booking & Partner Onboarding -->
+    <div id="booking-onboarding" class="section-eyebrow">Direct Action Desk</div>
+    <h2 class="section-title">Book a Diagnostic Scan or Onboard Into ZoeNuru</h2>
+    <p class="section-lead">
+      Schedule an ultrasound or diagnostic appointment at a centre, satellite clinic, or outreach visit—or join as a partner clinic, clinician, or Academy trainee.
+    </p>
 
-      <div class="sim-grid">
-        <div class="sim-card">
-          <h3 style="color: var(--zn-gold-radiant); margin-bottom: 1rem;">Interactive Cohen’s Kappa (κ) & QC Simulator</h3>
-          <div class="slider-row">
-            <label for="poSlider">
-              <span>Observed Rater–AI Agreement (P₀)</span>
-              <span id="poVal">88%</span>
+    <div class="two-col">
+      <section class="card" aria-labelledby="home-booking-title">
+        <span class="tag-pill">Patients &amp; Referring Clinicians</span>
+        <h3 id="home-booking-title">Book an Imaging Appointment</h3>
+        <p style="margin-bottom: 1rem;">
+          Fast coordination via WhatsApp or Email for Diagnostic Centres, partner satellite clinics, and portable POCUS visits.
+        </p>
+        <form id="homeBookingForm" onsubmit="submitHomeBooking(event)">
+          <div class="field">
+            <label for="hb-name">Patient or Referrer Name</label>
+            <input id="hb-name" type="text" required placeholder="Full name" />
+          </div>
+          <div class="field">
+            <label for="hb-phone">Phone / WhatsApp Number</label>
+            <input id="hb-phone" type="tel" required placeholder="+254 7XX XXX XXX" />
+          </div>
+          <div class="field">
+            <label for="hb-service">Requested Scan / Service</label>
+            <select id="hb-service">
+              <option value="General / Abdominal / Pelvic Ultrasound">General / Abdominal / Pelvic Ultrasound</option>
+              <option value="Obstetric / Maternal Ultrasound">Obstetric / Maternal Ultrasound</option>
+              <option value="Doppler / Vascular Ultrasound">Doppler / Vascular Ultrasound</option>
+              <option value="Portable / Home / Outreach POCUS">Portable / Home / Outreach POCUS</option>
+              <option value="X-Ray / CT / Specialist Teleradiology Review">X-Ray / CT / Specialist Teleradiology Review</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="hb-location">Preferred Town / Clinic / Day</label>
+            <input id="hb-location" type="text" required placeholder="e.g., Thika / Juja / Kiambu / Nairobi — Preferred day" />
+          </div>
+          <div class="field">
+            <label for="hb-notes">Referral Note Summary (Do Not Paste Sensitive Files)</label>
+            <textarea id="hb-notes" placeholder="Optional referral note or preferred time of day..."></textarea>
+          </div>
+          <div class="consent-row">
+            <input id="hb-consent" type="checkbox" required />
+            <label for="hb-consent" style="font-weight: 400; color: var(--text-muted); margin: 0;">
+              I consent to ZoeNuru Diagnostics using my contact details solely to coordinate this appointment (never used for unsolicited marketing, per Kenya Data Protection Act 2019).
             </label>
-            <input type="range" id="poSlider" min="50" max="99" value="88" />
           </div>
-          <div class="slider-row">
-            <label for="peSlider">
-              <span>Expected Chance Agreement (Pₑ)</span>
-              <span id="peVal">50%</span>
+          <div class="btn-row">
+            <button type="submit" class="btn-teal">Book via WhatsApp</button>
+            <button type="button" class="btn-gold-sm" onclick="submitHomeBookingEmail()">Book via Email</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="card" aria-labelledby="home-onboard-title">
+        <span class="tag-pill">Clinics, Radiographers, Doctors &amp; Students</span>
+        <h3 id="home-onboard-title">Satellite &amp; Network Onboarding</h3>
+        <p style="margin-bottom: 1rem;">
+          Partner with ZoeNuru Diagnostics to host a satellite imaging department, refer studies, or enroll in Academy training.
+        </p>
+        <form id="homeOnboardForm" onsubmit="submitHomeOnboard(event)">
+          <div class="field">
+            <label for="ho-role">Your Role</label>
+            <select id="ho-role">
+              <option value="Partner Clinic / Hospital (Satellite Imaging Dept)">Partner Clinic / Hospital (Satellite Imaging Dept)</option>
+              <option value="Referring Clinician / Doctor">Referring Clinician / Doctor</option>
+              <option value="Radiographer / Sonographer">Radiographer / Sonographer</option>
+              <option value="Reporting Radiologist / Specialist">Reporting Radiologist / Specialist</option>
+              <option value="ZoeNuru Academy Trainee / Student">ZoeNuru Academy Trainee / Student</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="ho-name">Full Name &amp; Credentials</label>
+            <input id="ho-name" type="text" required placeholder="e.g., Dr. / Rgr. Name" />
+          </div>
+          <div class="field">
+            <label for="ho-org">Facility / County / Phone</label>
+            <input id="ho-org" type="text" required placeholder="Facility name, County &amp; +254 number" />
+          </div>
+          <div class="field">
+            <label for="ho-goal">Collaboration or Training Focus</label>
+            <textarea id="ho-goal" required placeholder="Tell us about your clinic setup, imaging needs, or training goals..."></textarea>
+          </div>
+          <div class="consent-row">
+            <input id="ho-consent" type="checkbox" required />
+            <label for="ho-consent" style="font-weight: 400; color: var(--text-muted); margin: 0;">
+              I confirm these professional details are accurate for onboarding with ZoeNuru Diagnostics.
             </label>
-            <input type="range" id="peSlider" min="20" max="75" value="50" />
           </div>
-          <div class="kappa-readout">
-            <div style="font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; color: rgba(255,255,255,0.75);">Calculated Cohen’s κ = (P₀ − Pₑ) / (1 − Pₑ)</div>
-            <div class="kappa-score" id="kappaScore">κ = 0.76</div>
-            <div id="kappaBand" style="margin-top: 0.35rem; font-weight: 700; color: var(--zn-teal-luminous);">Substantial Agreement (Exceeds κ &gt; 0.61 Clinical Threshold)</div>
+          <div class="btn-row">
+            <button type="submit" class="btn-gold-sm">Onboard via WhatsApp</button>
+            <button type="button" class="btn-teal" onclick="submitHomeOnboardEmail()">Onboard via Email</button>
           </div>
-        </div>
-
-        <div class="moat-list">
-          <div class="moat-item">
-            <h3>1. Pre-Lock Qualified Rater Gatekeeper</h3>
-            <p>Certified radiographers and sonographers verify anatomical landmarks, exposure/gain settings, and view completeness before a study locks—protecting patient safety and data integrity.</p>
-          </div>
-          <div class="moat-item">
-            <h3>2. Generalizability (G-Study) & Multi-Rater Rigor</h3>
-            <p>We partition variance across raters, scanners, and clinical settings using Generalizability Theory alongside Cohen’s κ and Fleiss’ Kappa rather than relying on raw accuracy percentages.</p>
-          </div>
-          <div class="moat-item">
-            <h3>3. Validation-as-a-Service (Flipping AI Procurement)</h3>
-            <p>Instead of paying blindly for unproven software, ZoeNuru Nexus acts as an East African clinical proof testbed—correlating AI outputs against licensed human ground truth under strict governance.</p>
-          </div>
-        </div>
-      </div>
+        </form>
+      </section>
     </div>
-  </section>
 
-  <!-- Governance, Interoperability & Fiscal Architecture -->
-  <section id="governance">
-    <div class="container">
-      <div class="section-header">
-        <div class="section-kicker">2026 Regulatory & Systems Readiness</div>
-        <h2>Built for Clinical Governance, Interoperability & Fiscal Trust</h2>
-        <p>Engineered with strict separation between our zero-PHI public web layer, standards-based clinical routing, and automated tax-compliant settlement.</p>
-      </div>
+    <!-- Local Awareness & Shareable Guides -->
+    <div class="section-eyebrow">Community &amp; Clinician Awareness</div>
+    <h2 class="section-title">Shareable Diagnostic Guides</h2>
+    <p class="section-lead">
+      Factual, educational summaries designed for sharing across local clinician groups, community networks, and partner clinics.
+    </p>
 
-      <div class="arch-grid">
-        <div class="arch-card">
-          <h3>Digital Health Act & KMPDC Alignment</h3>
-          <ul>
-            <li><strong>Standards-Native:</strong> Built around DICOM / DICOMweb (QIDO-RS, WADO-RS, STOW-RS), HL7 FHIR (ServiceRequest, ImagingStudy, DiagnosticReport), and ICD-11 alignment.</li>
-            <li><strong>Human Clinical Oversight:</strong> Aligned with Kenya’s 2026 KMPDC Technology-Based Healthcare Guidelines—verifiable practitioner licensure, informed consent, and AI strictly as supervised decision support.</li>
-            <li><strong>ODPC Data Protection:</strong> Zero patient data on public web pages; encrypted, in-country data residency design for live clinical nodes.</li>
-          </ul>
+    <div class="share-grid">
+      <article class="share-card">
+        <div>
+          <span class="tag-pill">Maternal &amp; Primary Care</span>
+          <h3>Accessible Ultrasound &amp; Point-of-Care Imaging</h3>
+          <p>
+            Timely ultrasound supports accurate maternal, abdominal, and vascular clinical decisions across ZoeNuru Diagnostic Centres, satellite partner clinics, and mobile outreach.
+          </p>
         </div>
-
-        <div class="arch-card">
-          <h3>Store-and-Forward & Solar Resilience</h3>
-          <ul>
-            <li><strong>Offline-First PWA:</strong> Service-worker caching keeps clinical pathways, radiation checklists, and Academy guides accessible in low-bandwidth settings.</li>
-            <li><strong>Hardware-Agnostic Onboarding:</strong> Works seamlessly with existing non-AI scanners, handheld probes, digital X-ray, C-arm, CT, and MRI units.</li>
-            <li><strong>Clean-Energy Hub Specs:</strong> Modular facility layouts integrating radiation shielding and solar backup sizing to prevent grid downtime.</li>
-          </ul>
+        <div class="share-actions">
+          <button class="share-btn" type="button" onclick="shareHomeCard('Accessible Ultrasound & Point-of-Care Imaging with ZoeNuru Diagnostics across Kenya.')">Share on WhatsApp</button>
+          <button class="share-btn" type="button" onclick="copyHomeLink(this)">Copy Link</button>
         </div>
+      </article>
 
-        <div class="arch-card">
-          <h3>Dual-Rail Nexus Fiscal Engine</h3>
-          <ul>
-            <li><strong>Automated Kenyan Tax Compliance:</strong> Server-side event pipeline bridging M-Pesa Daraja STK Push callbacks with automated VAT stratification and KRA eTIMS S2S QR receipts.</li>
-            <li><strong>Pan-African Settlement:</strong> Designed for Pesalink–PAPSS cross-border local-currency clearing across African training, reporting, and validation contracts.</li>
-            <li><strong>Auditable Transparency:</strong> Idempotent transaction ledgers and branded Teal & Gold receipts/certificates.</li>
-          </ul>
+      <article class="share-card">
+        <div>
+          <span class="tag-pill">Partner Clinics &amp; Hospitals</span>
+          <h3>Satellite Imaging Department Partnerships</h3>
+          <p>
+            Equip your clinic with a structured imaging department staffed by trained ZoeNuru personnel, standardized SOPs, PACS/EMR routing, and verified specialist reporting.
+          </p>
         </div>
-      </div>
+        <div class="share-actions">
+          <button class="share-btn" type="button" onclick="shareHomeCard('Partner with ZoeNuru Diagnostics to operate a standardized satellite imaging department with PACS & verified reporting.')">Share on WhatsApp</button>
+          <button class="share-btn" type="button" onclick="copyHomeLink(this)">Copy Link</button>
+        </div>
+      </article>
+
+      <article class="share-card">
+        <div>
+          <span class="tag-pill">Workforce &amp; Students</span>
+          <h3>ZoeNuru Academy Clinical SOPs &amp; Training</h3>
+          <p>
+            Practical ultrasound, DICOM/PACS workflow, and quality-assurance learning modules built for East African radiographers, sonographers, and clinical teams.
+          </p>
+        </div>
+        <div class="share-actions">
+          <button class="share-btn" type="button" onclick="shareHomeCard('Explore ZoeNuru Academy — clinical imaging SOPs, PACS workflows & mentorship for East African imaging professionals.')">Share on WhatsApp</button>
+          <button class="share-btn" type="button" onclick="copyHomeLink(this)">Copy Link</button>
+        </div>
+      </article>
     </div>
-  </section>
+  </main>
 
-  <!-- Footer -->
   <footer>
-    <div class="container">
-      <div class="footer-grid">
-        <div>
-          <div class="brand" style="margin-bottom: 0.85rem;">
-            <img src="./assets/zoenuru-emblem.png" alt="ZoeNuru Emblem" class="brand-logo" onerror="this.style.display='none'" />
-            <div>
-              <span class="brand-title">ZoeNuru</span>
-              <span class="brand-sub">ZoeNuru Diagnostics · Life + Light</span>
-            </div>
-          </div>
-          <p style="max-width: 44ch; font-size: 0.88rem;">
-            Full-spectrum medical imaging, teleradiology, clinical training, departmental consultancy, governance, and Health-to-Economy infrastructure.
-          </p>
-          <p style="margin-top: 0.75rem; font-size: 0.84rem; color: var(--zn-gold-radiant);">
-            Executive & Institutional Inquiries: gedion@zoenuru.com · Zoenurudx@gmail.com
-          </p>
-        </div>
-
-        <div>
-          <h4>Ecosystem Pillars</h4>
-          <div class="footer-links">
-            <a href="./precise.html">ZoeNuru Precise Diagnostics</a>
-            <a href="./portable.html">ZoeNuru Portable Diagnostics</a>
-            <a href="./hub.html">ZoeNuru Digital Hub & Connect</a>
-            <a href="./academy.html">ZoeNuru Academy</a>
-            <a href="./nexus.html">ZoeNuru Nexus</a>
-            <a href="./nest.html">ZoeNuru Nest</a>
-            <a href="./foundation.html">ZoeNuru Foundation</a>
-          </div>
-        </div>
-
-        <div>
-          <h4>Governance & Domains</h4>
-          <div class="footer-links">
-            <a href="https://zoenuru.com">Primary Portal: zoenuru.com</a>
-            <a href="https://zoenuru.com">Regional Alias: zoenuru.co.ke</a>
-            <a href="./contacts.html">Data Protection & Governance (dpo@zoenuru.com)</a>
-            <a href="./contacts.html">Schedule Departmental Audit or Partnership</a>
-          </div>
-        </div>
-      </div>
-
-      <div class="footer-bottom">
-        <span>© 2026 ZoeNuru Diagnostics. All rights reserved.</span>
-        <span>Zero-PHI Public Edge Architecture · Master Teal & Metallic Gold Brand System</span>
+    <div class="footer-inner">
+      <div>© 2026 ZoeNuru Diagnostics. All rights reserved.</div>
+      <div class="footer-links">
+        <a href="./portable.html">Portable</a>
+        <a href="./hub.html">Digital Hub</a>
+        <a href="./nexus.html">Nexus</a>
+        <a href="./academy.html">Academy</a>
+        <a href="./foundation.html">Foundation</a>
+        <a href="./contacts.html">Contacts</a>
       </div>
     </div>
   </footer>
 
   <script>
-    // Persona Entry Lens Data
-    const personaData = {
-      hospital: {
-        title: "6-Block WHO Diagnostic Audit & Turnaround",
-        desc: "Upgrade imaging departments without heavy upfront capex. ZoeNuru installs standardized acquisition SOPs, radiation safety governance, Qualified Rater QC, ZoeNuru.Connect PACS routing, and transparent Nexus billing.",
-        tag: "Institutional Offer: Departmental Turnaround & Social Franchising"
+    // Engagement Lens Switcher
+    const lensContent = {
+      hospitals: {
+        title: "Turnkey Satellite Imaging & Departmental Turnaround",
+        body: "Operate a standardized imaging service without heavy upfront capex. ZoeNuru Diagnostics deploys trained personnel, acquisition SOPs, vendor-neutral PACS/EMR routing, peer QA, and transparent Nexus settlement.",
+        offer: "Institutional Offer: Satellite Imaging Operations & Departmental Audit"
       },
-      clinician: {
-        title: "Practical Competency, Protocol Mastery & Digital Logbooks",
-        desc: "Advance across CT, MRI, 3D/MPR post-processing, specialized ultrasound, fluoroscopy/IR, and radiation protection through ZoeNuru Academy—earning verifiable Teal & Gold credentials and inter-rater calibration.",
-        tag: "Practitioner Offer: ZoeNuru Academy & Qualified Rater Network"
+      practitioners: {
+        title: "Structured SOPs, Mentorship & Satellite Deployment",
+        body: "Grow clinical precision through ZoeNuru Academy ultrasound & PACS SOPs, peer quality feedback, and coordinated clinical placements across Diagnostic Centres and outreach teams.",
+        offer: "Practitioner Track: ZoeNuru Academy SOPs & Clinical Network"
       },
-      research: {
-        title: "East African Clinical Proof & Generalizability Testbed",
-        desc: "Partner with ZoeNuru Nexus for biostatistically rigorous validation—Generalizability Studies, Cohen’s κ, and Fleiss’ Kappa—using Qualified Rater ground truth across diverse real-world clinical settings.",
-        tag: "Partner Offer: Validation-as-a-Service & AI Correlation"
+      patients: {
+        title: "Reliable Scans & Plain-Language Clarity",
+        body: "Access quality-assured ultrasound and diagnostic imaging at ZoeNuru Diagnostic Centres, partner satellite clinics, or coordinated home/outreach visits with clear, specialist-verified reports.",
+        offer: "Patient Access: Direct Booking via WhatsApp or Email"
       },
-      investor: {
-        title: "Capital-Light Diagnostic & Health-to-Economy Infrastructure",
-        desc: "De-risked phased rollout monetizing protocols, consultancy, PACS routing, and training on existing facility scanners first, backed by automated M-Pesa/eTIMS and Pesalink–PAPSS settlement.",
-        tag: "Executive Offer: Phased B2B Scale & H2E Infrastructure"
-      },
-      community: {
-        title: "Equitable Screening, Maternal Safety & Societal Give-Back",
-        desc: "Through ZoeNuru Foundation and modular solar-backed hubs, we expand early obstetric, cancer-screening, and essential diagnostic access to underserved communities while mentoring local clinicians.",
-        tag: "Impact Offer: ZoeNuru Foundation & Community Outreach"
+      partners: {
+        title: "Auditable Quality, Interoperability & Social Impact",
+        body: "Built around Kenya's Digital Health Act (2023) and Data Protection Act (2019), pairing blind peer QA and turnaround metrics with equitable community diagnostic outreach through ZoeNuru Foundation.",
+        offer: "Alliance Track: Research, Public-Health & Infrastructure Partnerships"
       }
     };
 
-    document.querySelectorAll(".persona-btn").forEach(btn => {
+    document.querySelectorAll("#lensTabs .lens-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
-        document.querySelectorAll(".persona-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll("#lensTabs .lens-btn").forEach((b) => b.classList.remove("active"));
         btn.classList.add("active");
-        const d = personaData[btn.dataset.persona];
-        document.getElementById("personaOutput").innerHTML = `
-          <h3>${d.title}</h3>
-          <p>${d.desc}</p>
-          <span class="persona-tag">${d.tag}</span>
+        const item = lensContent[btn.dataset.lens];
+        document.getElementById("lensDisplay").innerHTML = `
+          <h2>${item.title}</h2>
+          <p>${item.body}</p>
+          <div class="lens-offer">${item.offer}</div>
         `;
       });
     });
 
-    // Modality x Stakeholder Matrix
-    const modalityInfo = {
-      ct_mri: {
-        baseBottleneck: "Inconsistent protocol selection, high repeat-scan dose risk, and delayed 3D/multi-planar post-processing across CT and MRI studies.",
-        baseProtocol: "Standardized acquisition protocols, radiation dose auditing, 3D/MPR reconstruction handoffs, and DICOMweb routing via ZoeNuru.Connect.",
-        baseImpact: "Faster acute and specialist turnaround times, lower cumulative radiation dose, and crisp quantitative presentation."
-      },
+    // Interactive Clinical & Operational Matrix
+    let activeDomain = "ultrasound";
+    let activeRole = "prescriber";
+
+    const domainData = {
       ultrasound: {
-        baseBottleneck: "High operator dependency across obstetric dating, gynae, MSK, vascular/Doppler, ocular, CEUS, and ultrasound-guided procedures.",
-        baseProtocol: "Qualified Rater anatomical plane verification, structured biometry & Doppler templates, and supervised AI-assisted anomaly correlation.",
-        baseImpact: "Chance-corrected reliability (κ > 0.61), fewer missed findings, and confident point-of-care or facility decisions."
+        bottleneck: "Delayed bedside scans and fragmented paper referrals at primary and satellite clinics.",
+        protocol: "Standardized POCUS/centre acquisition SOPs, 3G-resilient store-and-forward DICOM upload, and linked order IDs."
       },
-      fluoro_ir: {
-        baseBottleneck: "Fragmented coordination and radiation-exposure tracking across C-arm theatre cases, MCUG, HSG, barium studies, and interventional radiology.",
-        baseProtocol: "Pre-procedure checklists, ALARA fluoroscopy time/dose governance, contrast safety protocols, and structured procedural archiving.",
-        baseImpact: "Safer interventional and contrast workflows with complete medicolegal and DICOM audit trails."
+      ctmri: {
+        bottleneck: "Inconsistent 3D/MPR reconstructions and slow multi-site specialist reporting turnarounds.",
+        protocol: "Protocol-driven series acquisition, zero-footprint PACS routing, and longitudinal prior-study comparison."
       },
-      dental: {
-        baseBottleneck: "Suboptimal positioning and unstandardized archiving in OPG, IOPA, bitewings, and maxillofacial diagnostics.",
-        baseProtocol: "Precision positioning SOPs, low-dose dental exposure calibration, and centralized digital PACS access for dental and maxillofacial teams.",
-        baseImpact: "Sharp periapical and panoramic clarity with zero lost films and rapid specialist review."
+      xray: {
+        bottleneck: "Repeat exposures from positioning variability and unstandardized referral attachments.",
+        protocol: "Dose-conscious acquisition checklists, non-DICOM referral binding, and structured reporting templates."
       },
-      womens_onco: {
-        baseBottleneck: "Late detection and fragmented follow-up across mammography and multidisciplinary cancer screening pathways.",
-        baseProtocol: "Standardized breast and oncology screening protocols, BI-RADS/structured reporting alignment, and closed-loop patient recall tracking.",
-        baseImpact: "Earlier stage detection, consistent quality assurance, and stronger community screening retention."
-      },
-      endo_spec: {
-        baseBottleneck: "Disconnected imaging capture and reporting across OGD/endoscopy, laparoscopy, palliative care, and complex dialysis imaging.",
-        baseProtocol: "DICOM video/still encapsulation, cross-disciplinary clinical correlation, and gentle, bedside-adapted palliative/renal imaging workflows.",
-        baseImpact: "Unified longitudinal patient records across surgical, endoscopic, renal, and palliative care teams."
-      },
-      rt_forensic: {
-        baseBottleneck: "Alignment gaps in radiotherapy planning/response tracking and chain-of-custody vulnerabilities in forensic radiography.",
-        baseProtocol: "RT structure/dose visualization alignment, immutable DICOM provenance logs, and strict medicolegal documentation protocols.",
-        baseImpact: "Defensible forensic integrity and seamless multidisciplinary oncology coordination."
-      },
-      dept_consult: {
-        baseBottleneck: "Equipment downtime, unclear staff workflows, manual billing leakage, and accreditation gaps in imaging departments.",
-        baseProtocol: "WHO 6-Block Diagnostic Audits, Kotter-led team alignment, equipment/solar resilience planning, and Nexus fiscal automation.",
-        baseImpact: "Turnaround-time discipline, reduced operational waste, and accreditation-ready department performance."
+      governance: {
+        bottleneck: "Unmeasured turnaround bottlenecks, unverified reporting quality, and opaque partner billing.",
+        protocol: "Blind second-reader QA audits, SLA turnaround tracking, and transparent ZoeNuru Nexus settlement."
       }
     };
 
-    const roleAngle = {
-      prescriber: "For Prescribers: Ensures right-test justification via HL7 FHIR ServiceRequest and clear, actionable diagnostic answers.",
-      radiographer: "For Radiographers & Sonographers: Empowers acquisition mastery, ALARA dose safety, post-processing ownership, and Qualified Rater leadership.",
-      reporter: "For Reporting Radiologists: Delivers QC-verified studies, complete clinical history, and structured templates for rapid specialist sign-off.",
-      patient: "For Patients & Families: Guarantees dignified, safe, radiation-conscious exams with timely and understandable results.",
-      researcher: "For Researchers & Biostatisticians: Captures structured, variance-partitioned reliability data (G-Study, κ, Fleiss’ Kappa) ready for publication.",
-      leader: "For Health Leaders & Payers: Provides auditable TAT metrics, reduced repeat scans, KRA eTIMS/Nexus transparency, and clear ROI."
+    const roleImpact = {
+      prescriber: "Faster clinical triage, verified specialist sign-off, and clean report return into the referring clinic workflow.",
+      radiographer: "Clear step-by-step SOPs, on-device quality benchmarks, and continuous feedback via ZoeNuru Academy.",
+      reporter: "Complete clinical context, prior scans, and structured templates that cut reporting friction.",
+      patient: "Timely local access without unnecessary travel, paired with clear, trustworthy diagnostic answers."
     };
 
-    let selectedMod = "ct_mri";
-    let selectedRole = "prescriber";
-
-    function renderAtlas() {
-      const m = modalityInfo[selectedMod];
-      const r = roleAngle[selectedRole];
-      document.getElementById("resBottleneck").textContent = m.baseBottleneck;
-      document.getElementById("resProtocol").textContent = m.baseProtocol + " — " + r;
-      document.getElementById("resImpact").textContent = m.baseImpact;
+    function updateMatrix() {
+      document.getElementById("resBottleneck").textContent = domainData[activeDomain].bottleneck;
+      document.getElementById("resProtocol").textContent = domainData[activeDomain].protocol;
+      document.getElementById("resImpact").textContent = roleImpact[activeRole];
     }
 
-    document.querySelectorAll("#modalityChips .chip").forEach(chip => {
-      chip.addEventListener("click", () => {
-        document.querySelectorAll("#modalityChips .chip").forEach(c => c.classList.remove("active"));
-        chip.classList.add("active");
-        selectedMod = chip.dataset.mod;
-        renderAtlas();
+    document.querySelectorAll("#domainChips .chip-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#domainChips .chip-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeDomain = btn.dataset.domain;
+        updateMatrix();
       });
     });
 
-    document.querySelectorAll("#stakeholderChips .chip").forEach(chip => {
-      chip.addEventListener("click", () => {
-        document.querySelectorAll("#stakeholderChips .chip").forEach(c => c.classList.remove("active"));
-        chip.classList.add("active");
-        selectedRole = chip.dataset.role;
-        renderAtlas();
+    document.querySelectorAll("#roleChips .chip-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#roleChips .chip-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeRole = btn.dataset.role;
+        updateMatrix();
       });
     });
 
-    // Cohen's Kappa Interactive Calculator
-    const poSlider = document.getElementById("poSlider");
-    const peSlider = document.getElementById("peSlider");
+    // Booking, Onboarding & Ethical Sharing
+    const WA_NUMBER = "254700479801";
+    const DEST_EMAIL = "Zoenurudx@gmail.com";
+    const HOME_URL = "https://zoenuru.github.io/ZoeNuru/index.html";
 
-    function updateKappa() {
-      const po = parseInt(poSlider.value, 10) / 100;
-      const pe = parseInt(peSlider.value, 10) / 100;
-      document.getElementById("poVal").textContent = `${poSlider.value}%`;
-      document.getElementById("peVal").textContent = `${peSlider.value}%`;
+    function getHomeBookingText() {
+      const name = document.getElementById("hb-name").value.trim();
+      const phone = document.getElementById("hb-phone").value.trim();
+      const service = document.getElementById("hb-service").value;
+      const location = document.getElementById("hb-location").value.trim();
+      const notes = document.getElementById("hb-notes").value.trim() || "None";
+      return `ZoeNuru Diagnostics — Scan Appointment Request\nName: ${name}\nPhone: ${phone}\nService: ${service}\nPreferred Town/Clinic/Day: ${location}\nNotes: ${notes}`;
+    }
 
-      const denom = 1 - pe;
-      const k = denom > 0 ? (po - pe) / denom : 0;
-      const clamped = Math.max(-1, Math.min(1, k));
-      document.getElementById("kappaScore").textContent = `κ = ${clamped.toFixed(2)}`;
+    function submitHomeBooking(e) {
+      e.preventDefault();
+      window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(getHomeBookingText())}`, "_blank", "noopener");
+    }
 
-      const bandEl = document.getElementById("kappaBand");
-      if (clamped > 0.80) {
-        bandEl.textContent = "Almost Perfect Agreement (Benchmark Clinical Translatability)";
-        bandEl.style.color = "#F2C96B";
-      } else if (clamped >= 0.61) {
-        bandEl.textContent = "Substantial Agreement (Exceeds κ > 0.61 Clinical Threshold)";
-        bandEl.style.color = "#1FA39C";
-      } else if (clamped >= 0.41) {
-        bandEl.textContent = "Moderate Agreement (Triggers Qualified Rater Calibration Audit)";
-        bandEl.style.color = "#F2C96B";
-      } else {
-        bandEl.textContent = "Fair / Poor Agreement (Protocol Hold & Rater Retraining Required)";
-        bandEl.style.color = "#FFB4A2";
+    function submitHomeBookingEmail() {
+      const form = document.getElementById("homeBookingForm");
+      if (!form.reportValidity()) return;
+      window.location.href = `mailto:${DEST_EMAIL}?subject=${encodeURIComponent("Scan Appointment Request — ZoeNuru Diagnostics")}&body=${encodeURIComponent(getHomeBookingText())}`;
+    }
+
+    function getHomeOnboardText() {
+      const role = document.getElementById("ho-role").value;
+      const name = document.getElementById("ho-name").value.trim();
+      const org = document.getElementById("ho-org").value.trim();
+      const goal = document.getElementById("ho-goal").value.trim();
+      return `ZoeNuru Diagnostics — Network Onboarding\nRole: ${role}\nName: ${name}\nFacility/County/Phone: ${org}\nFocus: ${goal}`;
+    }
+
+    function submitHomeOnboard(e) {
+      e.preventDefault();
+      window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(getHomeOnboardText())}`, "_blank", "noopener");
+    }
+
+    function submitHomeOnboardEmail() {
+      const form = document.getElementById("homeOnboardForm");
+      if (!form.reportValidity()) return;
+      window.location.href = `mailto:${DEST_EMAIL}?subject=${encodeURIComponent("Network Onboarding — ZoeNuru Diagnostics")}&body=${encodeURIComponent(getHomeOnboardText())}`;
+    }
+
+    function shareHomeCard(text) {
+      window.open(`https://wa.me/?text=${encodeURIComponent(text + "\nLearn more: " + HOME_URL)}`, "_blank", "noopener");
+    }
+
+    function copyHomeLink(btn) {
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(HOME_URL).then(() => {
+          const prev = btn.textContent;
+          btn.textContent = "Link Copied!";
+          setTimeout(() => { btn.textContent = prev; }, 2000);
+        });
       }
     }
 
-    poSlider.addEventListener("input", updateKappa);
-    peSlider.addEventListener("input", updateKappa);
-    updateKappa();
-
-    // Register Service Worker for Offline PWA Resilience
+    // Register Service Worker for Phone & Tablet App Installability
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", () => {
         navigator.serviceWorker.register("./sw.js").catch(() => {});
