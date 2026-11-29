@@ -1,150 +1,409 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Contact ZoeNuru</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#064446" />
+  <title>Contact ZoeNuru — Partnerships &amp; Inquiries | ZoeNuru Diagnostics</title>
+  <link rel="icon" type="image/png" href="./assets/zoenuru-emblem.png" />
   <style>
-    :root { --teal: #009688; --gold: #d4af37; --dark: #123033; --light-bg: #f5f7f8; --font-main: "Montserrat", "Segoe UI", Arial, sans-serif;}
-    html { box-sizing: border-box; scroll-behavior: smooth;} *, *:before, *:after { box-sizing: inherit;}
-    body { margin:0; font-family:var(--font-main); color:var(--dark); background:var(--light-bg); min-height:100vh;}
-    header { background: #fff; border-bottom: 1px solid #e3e7ea;}
-    .header-main {display:flex;align-items:center;justify-content:space-between;max-width:1040px;margin:0 auto;padding:16px 24px;flex-wrap:wrap;}
-    .header-brand {display:flex;align-items:center;gap:12px;text-decoration:none;}
-    .header-logo { max-width: 46px; width:46px; height:auto; display:block; border-radius:6px;}
-    .header-wordmark {max-width:140px; height:auto; display:block;}
-    nav {display:flex;align-items:center;}
-    .nav-links {display:flex;gap:0.3rem;flex-wrap:wrap;}
-    .nav-link {font-family:var(--font-main);font-weight:500;font-size:1rem;color:var(--teal);padding:8px 15px;border-radius:6px;text-decoration:none;transition:background .18s,color .18s;}
-    .nav-link:hover,.nav-link:focus {background:var(--gold);color:var(--white);}
-    @media (max-width:650px){.header-main{flex-direction:column;align-items:flex-start;}nav{margin-top:8px;}}
-    main {max-width:1040px;margin:32px auto 0 auto;padding:0 24px 24px 24px;}
-    h1 {font-size:2.1rem;font-weight:700;color:var(--teal);letter-spacing:-2px;margin-bottom:0.75rem;font-family:var(--font-main);}
-    h2 {font-size:1.22rem;color:var(--teal);margin-top:2.2rem;font-weight:600;margin-bottom:0.4rem;}
-    .contact-type {
-      margin:2.2rem 0 2.2rem 0; display:grid;gap:29px;
-      grid-template-columns:repeat(auto-fit,minmax(270px,1fr)); 
+    :root {
+      --teal-deep: #064446;
+      --teal-mid: #0d6e6e;
+      --teal-bright: #1fa39c;
+      --gold-dark: #8c5819;
+      --gold-mid: #c98a2c;
+      --gold-light: #f2c96b;
+      --surface-page: #f4f7f7;
+      --surface-card: #ffffff;
+      --text-main: #102426;
+      --text-muted: #496063;
+      --border-soft: rgba(6, 68, 70, 0.14);
     }
-    .contact-card {
-      background:var(--light-bg);border-radius:9px;padding:22px 16px;height:100%;
-      font-size:1.05rem;box-shadow:0 1px 8px 0 rgba(20,80,80,0.06);
-      display:flex;flex-direction:column;gap:7px;align-items:flex-start;justify-content:flex-start;
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
     }
-    .contact-title {font-weight:700;font-size:1.15em;color:var(--teal);}
-    .contact-links {margin-top:8px;}
-    .contact-links a, .contact-links .whatsapp-button  {margin-right:7px;}
-    .contact-links .whatsapp-button {
-      background:#25d366;border-color:#25d366;color:#fff;padding:0.55em 1.3em;
-      border-radius:99px;border:2px solid #25d366;font-weight:600;font-size:1rem;
-      text-decoration:none;
-      transition:background .22s,border-color .22s,color .22s;
-      display:inline-block;
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--surface-page);
+      color: var(--text-main);
+      line-height: 1.6;
     }
-    .contact-links .whatsapp-button:hover, .contact-links .whatsapp-button:focus {background:#1ebe57;border-color:#1ebe57;color:#fff;}
-    .contact-links a {color:var(--teal);font-weight:500;text-decoration:none;}
-    .contact-links a:hover,.contact-links a:focus {color:var(--gold);}
-    .qr-section {
-      margin:2.3rem 0 1.2rem 0;
-      padding:1.1rem;
-      background:var(--white);
-      border-radius:16px;
-      text-align:center;
-      font-size:1rem;
-      color:var(--dark);
+
+    a {
+      color: inherit;
+      text-decoration: none;
     }
-    .qr-section img {
-      display:block;margin:0 auto 9px auto;max-width:130px;width:100%;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,0.08);
+
+    .topbar {
+      background: linear-gradient(135deg, var(--teal-deep), var(--teal-mid));
+      color: #ffffff;
+      border-bottom: 2px solid var(--gold-mid);
+      position: sticky;
+      top: 0;
+      z-index: 20;
     }
-    .qr-caption {font-size:0.99em;color:var(--teal);margin-bottom:0.7em;}
-    footer {border-top:1.5px solid #e3e3e3;background:var(--white);margin-top:32px;padding:15px 0 8px 0;font-size:1rem;color:#333;}
-    .footer-content {max-width:1040px;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;}
-    .footer-links {display:inline;}
-    .footer-links a,.footer-links .whatsapp-button {margin:0 4px;color:var(--teal);font-weight:500;text-decoration:none;font-size:0.98em;vertical-align:middle;}
-    .footer-links a:hover,.footer-links a:focus {color:var(--gold);}
-    .footer-copyright {color:#777;font-size:0.95em;margin-top:5px;}
+
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0.85rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .brand-link img {
+      width: 38px;
+      height: 38px;
+      object-fit: contain;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      font-size: 0.92rem;
+    }
+
+    .nav-links a {
+      padding: 0.35rem 0.6rem;
+      border-radius: 6px;
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      background: rgba(242, 201, 107, 0.18);
+      color: var(--gold-light);
+    }
+
+    .hero {
+      background: radial-gradient(circle at top right, rgba(31, 163, 156, 0.25), transparent 55%),
+                  linear-gradient(160deg, var(--teal-deep) 0%, #09585a 100%);
+      color: #ffffff;
+      padding: 3rem 1.25rem;
+      border-bottom: 3px solid var(--gold-mid);
+    }
+
+    .hero-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.4fr 0.8fr;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold-light);
+      border: 1px solid rgba(242, 201, 107, 0.45);
+      background: rgba(6, 68, 70, 0.55);
+      padding: 0.3rem 0.7rem;
+      border-radius: 999px;
+      margin-bottom: 0.85rem;
+    }
+
+    h1 {
+      font-size: clamp(1.85rem, 3.5vw, 2.65rem);
+      line-height: 1.18;
+      margin-bottom: 0.85rem;
+    }
+
+    .hero p {
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 1.02rem;
+      max-width: 60ch;
+    }
+
+    .badge-panel {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(242, 201, 107, 0.35);
+      border-radius: 14px;
+      padding: 1.25rem;
+      text-align: center;
+    }
+
+    .badge-panel img {
+      max-width: 220px;
+      width: 100%;
+      height: auto;
+      margin: 0 auto 0.6rem;
+      display: block;
+    }
+
+    .badge-caption {
+      font-size: 0.82rem;
+      color: var(--gold-light);
+    }
+
+    .main {
+      max-width: 1120px;
+      margin: 2.25rem auto;
+      padding: 0 1.25rem;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: var(--surface-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 1.5rem;
+      box-shadow: 0 6px 20px rgba(6, 68, 70, 0.05);
+    }
+
+    .card h2 {
+      font-size: 1.2rem;
+      color: var(--teal-deep);
+      margin-bottom: 0.5rem;
+    }
+
+    .card p.lead {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      margin-bottom: 1.25rem;
+    }
+
+    .field {
+      margin-bottom: 1rem;
+    }
+
+    label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--teal-deep);
+      margin-bottom: 0.35rem;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      padding: 0.68rem 0.8rem;
+      border-radius: 8px;
+      border: 1px solid rgba(6, 68, 70, 0.25);
+      font-family: inherit;
+      font-size: 0.95rem;
+      color: var(--text-main);
+      background: #ffffff;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: 2px solid var(--teal-bright);
+      border-color: var(--teal-mid);
+    }
+
+    textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    .btn-submit {
+      background: linear-gradient(135deg, var(--gold-mid), var(--gold-light));
+      color: var(--teal-deep);
+      font-weight: 700;
+      font-size: 0.95rem;
+      padding: 0.75rem 1.35rem;
+      border-radius: 8px;
+      border: 1px solid var(--gold-light);
+      cursor: pointer;
+    }
+
+    .channel-list {
+      list-style: none;
+      display: grid;
+      gap: 0.95rem;
+      margin-top: 0.5rem;
+    }
+
+    .channel-item {
+      padding: 0.9rem 1rem;
+      border-radius: 10px;
+      background: var(--surface-page);
+      border: 1px solid var(--border-soft);
+    }
+
+    .channel-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--gold-dark);
+      margin-bottom: 0.2rem;
+    }
+
+    .channel-value {
+      font-size: 0.95rem;
+      color: var(--text-main);
+      word-break: break-word;
+    }
+
+    footer {
+      background: var(--teal-deep);
+      color: rgba(255, 255, 255, 0.85);
+      border-top: 3px solid var(--gold-mid);
+      padding: 2rem 1.25rem;
+      margin-top: 3rem;
+    }
+
+    .footer-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      font-size: 0.9rem;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a:hover {
+      color: var(--gold-light);
+    }
+
+    @media (max-width: 860px) {
+      .hero-inner,
+      .main {
+        grid-template-columns: 1fr;
+      }
+    }
   </style>
-  <link href="https://fonts.googleapis.com/css?family=Montserrat:400,500,700&display=swap" rel="stylesheet">
 </head>
 <body>
-  <header>
-    <div class="header-main">
-      <a href="index.html" class="header-brand">
-        <img src="Z Plain backbone.jpg" alt="ZoeNuru logo" class="header-logo">
-        <img src="ZoeNuru the umbrella company.jpg" alt="ZoeNuru wordmark" class="header-wordmark">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand-link" href="./index.html">
+        <img src="./assets/zoenuru-emblem.png" alt="ZoeNuru emblem" />
+        <span>ZoeNuru Diagnostics</span>
       </a>
-      <nav>
-        <div class="nav-links">
-          <a href="index.html" class="nav-link">Home</a>
-          <a href="precise.html" class="nav-link">Precise</a>
-          <a href="portable.html" class="nav-link">Portable</a>
-          <a href="nest.html" class="nav-link">Nest</a>
-          <a href="academy.html" class="nav-link">Academy</a>
-          <a href="hub.html" class="nav-link">Digital Hub</a>
-          <a href="nexus.html" class="nav-link">Nexus</a>
-          <a href="contact.html" class="nav-link">Contact</a>
-        </div>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="./index.html">Home</a>
+        <a href="./academy.html">Academy</a>
+        <a href="./portable.html">Portable</a>
+        <a href="./hub.html">Digital Hub</a>
+        <a href="./nexus.html">Nexus</a>
+        <a href="./foundation.html">Foundation</a>
+        <a href="./contacts.html" class="active">Contacts</a>
       </nav>
     </div>
   </header>
-  <main>
-    <h1>Contact &amp; Partnerships</h1>
-    <div class="contact-type">
-      <div class="contact-card">
-        <div class="contact-title">Hospitals &amp; Clinics</div>
-        <div>Onboard your facility, expand imaging capabilities, and join the ZoeNuru ecosystem.</div>
-        <div class="contact-links">
-          <a href="mailto:info@zoenuru.com">Email</a>
-          <a href="https://wa.me/254700479801?text=Hi%20ZoeNuru%2C%20I%20am%20a%20hospital%20or%20clinic%20leader%20interested%20in%20your%20services." class="whatsapp-button" target="_blank" rel="noopener">WhatsApp</a>
-          <a href="https://www.linkedin.com/in/gedion-maringa-2450809b" target="_blank" rel="noopener">LinkedIn</a>
-        </div>
-      </div>
-      <div class="contact-card">
-        <div class="contact-title">Outreach Programs / NGOs</div>
-        <div>Deploy mobile diagnostics, optimize point-of-care imaging, and strengthen impact for your projects.</div>
-        <div class="contact-links">
-          <a href="mailto:info@zoenuru.com">Email</a>
-          <a href="https://wa.me/254700479801?text=Hi%20ZoeNuru%2C%20I%20run%20an%20outreach%20program%20or%20NGO." class="whatsapp-button" target="_blank" rel="noopener">WhatsApp</a>
-          <a href="https://www.linkedin.com/in/gedion-maringa-2450809b" target="_blank" rel="noopener">LinkedIn</a>
-        </div>
-      </div>
-      <div class="contact-card">
-        <div class="contact-title">Trainees &amp; Students</div>
-        <div>Explore training, internships, and fellowship opportunities through ZoeNuru Nest and Academy.</div>
-        <div class="contact-links">
-          <a href="mailto:info@zoenuru.com">Email</a>
-          <a href="https://wa.me/254700479801?text=Hi%20ZoeNuru%2C%20I%20am%20interested%20in%20student%20training%20or%20internships." class="whatsapp-button" target="_blank" rel="noopener">WhatsApp</a>
-          <a href="https://www.linkedin.com/in/gedion-maringa-2450809b" target="_blank" rel="noopener">LinkedIn</a>
-        </div>
-      </div>
-      <div class="contact-card">
-        <div class="contact-title">Funders, Payers, Tech Partners</div>
-        <div>Partner with ZoeNuru for value-based payment, integration, and digital health innovation.</div>
-        <div class="contact-links">
-          <a href="mailto:info@zoenuru.com">Email</a>
-          <a href="https://wa.me/254700479801?text=Hi%20ZoeNuru%2C%20I%20am%20a%20funder%20or%20tech%20partner%20interested%20in%20collaboration." class="whatsapp-button" target="_blank" rel="noopener">WhatsApp</a>
-          <a href="https://www.linkedin.com/in/gedion-maringa-2450809b" target="_blank" rel="noopener">LinkedIn</a>
-        </div>
-      </div>
-    </div>
-    <div class="qr-section">
-      <div class="qr-caption">Scan this QR code to connect on WhatsApp:</div>
-      <a href="https://wa.me/254700479801?text=Hi%20ZoeNuru%2C%20I%20would%20like%20to%20learn%20more%20about%20your%20services." target="_blank" rel="noopener">
-        <img src="whatsapp-qr.png" alt="WhatsApp QR Code (connect)">
-      </a>
+
+  <section class="hero">
+    <div class="hero-inner">
       <div>
-        Or click to <a href="https://wa.me/254700479801?text=Hi%20ZoeNuru%2C%20I%20would%20like%20to%20learn%20more%20about%20your%20services." target="_blank" rel="noopener"><strong>chat now</strong></a> on WhatsApp.
+        <span class="eyebrow">ZoeNuru Connect &amp; Institutional Desk</span>
+        <h1>Connect With ZoeNuru Diagnostics</h1>
+        <p>
+          Reach out for clinical diagnostic partnerships, portable imaging deployments, Digital Hub integrations, Nexus collaborations, Academy inquiries, or Foundation initiatives across Kenya and the wider region.
+        </p>
+      </div>
+      <div class="badge-panel">
+        <img src="./assets/zoenuru-connect.png" alt="ZoeNuru Connect sub-identity mark" />
+        <div class="badge-caption">ZoeNuru Connect • Partner &amp; Inquiry Channel</div>
       </div>
     </div>
+  </section>
+
+  <main class="main">
+    <section class="card" aria-labelledby="inquiry-heading">
+      <h2 id="inquiry-heading">Send an Inquiry</h2>
+      <p class="lead">
+        Share your organization, department focus, and how we can collaborate under ZoeNuru Diagnostics.
+      </p>
+      <form action="mailto:Zoenurudx@gmail.com" method="post" enctype="text/plain">
+        <div class="field">
+          <label for="full-name">Your Name</label>
+          <input id="full-name" name="Name" type="text" required placeholder="Full name" />
+        </div>
+        <div class="field">
+          <label for="email">Email Address</label>
+          <input id="email" name="Email" type="email" required placeholder="name@organization.org" />
+        </div>
+        <div class="field">
+          <label for="pillar">ZoeNuru Pillar or Topic</label>
+          <select id="pillar" name="Pillar">
+            <option value="General / Partnership">General / Institutional Partnership</option>
+            <option value="Portable Diagnostics">Portable Diagnostics</option>
+            <option value="Digital Hub">ZoeNuru Digital Hub</option>
+            <option value="Nexus">ZoeNuru Nexus</option>
+            <option value="Academy">ZoeNuru Academy</option>
+            <option value="Foundation">ZoeNuru Foundation</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="message">Message</label>
+          <textarea id="message" name="Message" required placeholder="Tell us about your facility, timeline, or collaboration goals..."></textarea>
+        </div>
+        <button class="btn-submit" type="submit">Prepare Email Inquiry</button>
+      </form>
+    </section>
+
+    <aside class="card" aria-labelledby="channels-heading">
+      <h2 id="channels-heading">Direct Channels</h2>
+      <p class="lead">
+        Official contact points for ZoeNuru Diagnostics operations and governance.
+      </p>
+      <ul class="channel-list">
+        <li class="channel-item">
+          <div class="channel-label">Primary Email</div>
+          <div class="channel-value"><a href="mailto:Zoenurudx@gmail.com">Zoenurudx@gmail.com</a></div>
+        </li>
+        <li class="channel-item">
+          <div class="channel-label">Phone / WhatsApp</div>
+          <div class="channel-value"><a href="tel:+254700479801">+254 700 479801</a></div>
+        </li>
+        <li class="channel-item">
+          <div class="channel-label">Web Portal</div>
+          <div class="channel-value"><a href="https://zoenuru.github.io/ZoeNuru/index.html" target="_blank" rel="noopener">zoenuru.github.io/ZoeNuru</a></div>
+        </li>
+        <li class="channel-item">
+          <div class="channel-label">Compliance Alignment</div>
+          <div class="channel-value">Aligned with Kenya's Digital Health Act (2023) and Data Protection Act (2019).</div>
+        </li>
+      </ul>
+    </aside>
   </main>
+
   <footer>
-    <div class="footer-content">
-      <div>ZoeNuru is a portable precision diagnostics and Health‑to‑Economy ecosystem for African facilities and communities.</div>
+    <div class="footer-inner">
+      <div>© 2026 ZoeNuru Diagnostics. All rights reserved.</div>
       <div class="footer-links">
-        <a href="mailto:info@zoenuru.com">Email</a> | 
-        <a href="https://wa.me/254700479801?text=Hi%20ZoeNuru%2C%20I%20would%20like%20to%20learn%20more%20about%20your%20services." class="whatsapp-button" target="_blank" rel="noopener">Chat on WhatsApp</a> | 
-        <a href="https://www.linkedin.com/in/gedion-maringa-2450809b" target="_blank" rel="noopener">Connect on LinkedIn</a>
+        <a href="./index.html">Home</a>
+        <a href="./academy.html">Academy</a>
+        <a href="./hub.html">Digital Hub</a>
+        <a href="./nexus.html">Nexus</a>
       </div>
-      <div class="footer-copyright">&copy; ZoeNuru, 2025. All rights reserved.</div>
     </div>
   </footer>
 </body>
