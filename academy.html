@@ -396,7 +396,27 @@
           <strong>Procedure:</strong> Ingest digital or scanned/ink-signed reports through authenticated channels, parse text or run OCR while preserving the original file, verify signature/completeness/study ID match, and route unclear items for manual review.
         </div>
         <div class="sop-check">
-          <strong>Learner Check:</strong> Spot a mismatched study ID or illegible signature and route it for human verification rather than treating unverified extracted text as final.
+          <strong>Learner Check:</strong> Spot a mismatched study ID or illegible signature and route it for manual verification rather than treating unverified extracted text as final.
+        </div>
+      </details>
+
+      <details class="sop-item">
+        <summary>SOP-04: Dental &amp; OPD Imaging Export (DICOM &amp; Report PDF) to PACS</summary>
+        <div class="sop-body">
+          <strong>Procedure:</strong> Verify patient/chart/order ID, modality, and exposure details before export; use DICOM (`.dcm`) for PACS/viewer archiving and PDF for readable report sheets, stage in a controlled folder rather than mixed downloads, and verify ID/file integrity before ingest.
+        </div>
+        <div class="sop-check">
+          <strong>Learner Check:</strong> Explain when to export `.dcm` vs. `.pdf`, catch a wrong folder or ID mismatch before upload, and ensure no unredacted patient files or screens enter public or community channels.
+        </div>
+      </details>
+
+      <details class="sop-item">
+        <summary>SOP-05: EMR Order-to-PACS &amp; Signed Report Reconciliation</summary>
+        <div class="sop-body">
+          <strong>Procedure:</strong> Capture the patient/visit/order ID from the hospital EMR imaging/external request workflow before scanning, carry that exact ID into acquisition and PACS (`dcm4chee`), track lifecycle states through report sign-off and reconciliation, and quarantine mismatched or incomplete items before closure.
+        </div>
+        <div class="sop-check">
+          <strong>Learner Check:</strong> Trace an order ID from initial request through PACS and signed-report reconciliation, and identify how to handle missing IDs or urgent cases safely.
         </div>
       </details>
     </section>

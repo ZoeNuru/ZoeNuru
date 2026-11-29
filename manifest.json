@@ -1,15 +1,42 @@
 {
-  "name": "ZoeNuru | Full-Spectrum Medical Imaging & Diagnostic Infrastructure",
+  "name": "ZoeNuru Diagnostics",
   "short_name": "ZoeNuru",
+  "description": "Diagnostic Centres, satellite imaging departments, portable point-of-care ultrasound, Digital Hub PACS, and Academy SOPs across Kenya.",
   "start_url": "./index.html",
+  "scope": "./",
   "display": "standalone",
+  "orientation": "portrait-primary",
   "background_color": "#064446",
   "theme_color": "#064446",
   "icons": [
     {
       "src": "./assets/zoenuru-emblem.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/zoenuru-emblem.png",
       "sizes": "512x512",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Book a Scan",
+      "short_name": "Book Scan",
+      "url": "./index.html#booking-onboarding"
+    },
+    {
+      "name": "Digital Hub",
+      "short_name": "Digital Hub",
+      "url": "./hub.html"
+    },
+    {
+      "name": "Academy & SOPs",
+      "short_name": "Academy",
+      "url": "./academy.html"
     }
   ]
 }
