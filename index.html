@@ -4,10 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ZoeNuru Diagnostics | Diagnostic Imaging, Teleradiology &amp; ZoeNuru Academy</title>
-  <meta name="description" content="ZoeNuru Diagnostics provides point-of-care ultrasound (POCUS), vascular Doppler, teleradiology workflows, and free-entry ZoeNuru Academy courses across Foundation, Intermediate, and Advanced levels." />
+  <meta name="description" content="ZoeNuru Diagnostics provides point-of-care ultrasound (POCUS), vascular Doppler, teleradiology workflows, partner SLAs, and ZoeNuru Academy courses across Foundation, Intermediate, and Advanced levels." />
   <link rel="canonical" href="https://zoenuru.com/" />
   <meta property="og:title" content="ZoeNuru Diagnostics — Imaging, Teleradiology &amp; ZoeNuru Academy" />
-  <meta property="og:description" content="Diagnostic imaging, teleradiology workflows, master service rates, and multi-level ZoeNuru Academy courses." />
+  <meta property="og:description" content="Diagnostic imaging, teleradiology workflows, partner SLAs, master service rates, and ZoeNuru Academy courses." />
   <meta property="og:url" content="https://zoenuru.com/" />
   <meta property="og:type" content="website" />
 
@@ -182,18 +182,20 @@
       padding: 10px 16px; border-radius: 8px; font-weight: 600; cursor: pointer;
     }
     .btn.gold { background: var(--gold); color: #1a1405; }
-    .cert-sheet {
+    .btn.outline { background: #fff; color: var(--teal-dark); border: 1px solid var(--teal-dark); }
+    .cert-sheet, .sla-sheet {
       border: 6px double var(--teal-dark);
       outline: 2px solid var(--gold);
       outline-offset: -12px;
       background: linear-gradient(180deg, #ffffff 0%, #f9fcfc 100%);
-      padding: 36px 32px;
+      padding: 32px;
       border-radius: 8px;
-      text-align: center;
     }
-    .cert-title { font-size: 1.7rem; color: var(--teal-dark); letter-spacing: 1px; margin: 8px 0; text-transform: uppercase; }
-    .cert-name { font-size: 1.55rem; font-weight: 800; color: #102a2c; border-bottom: 2px solid var(--gold); display: inline-block; padding: 4px 24px; margin: 10px 0; }
-    .cert-meta { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-top: 26px; padding-top: 14px; border-top: 1px solid var(--border); font-size: 0.84rem; text-align: left; }
+    .cert-sheet { text-align: center; }
+    .cert-title { font-size: 1.65rem; color: var(--teal-dark); letter-spacing: 1px; margin: 8px 0; text-transform: uppercase; }
+    .cert-name { font-size: 1.5rem; font-weight: 800; color: #102a2c; border-bottom: 2px solid var(--gold); display: inline-block; padding: 4px 24px; margin: 10px 0; }
+    .cert-meta, .sig-grid { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px; margin-top: 22px; padding-top: 14px; border-top: 1px solid var(--border); font-size: 0.85rem; text-align: left; }
+    .sig-box { flex: 1 1 260px; border: 1px dashed #9fb4b8; border-radius: 8px; padding: 12px; background: #fff; }
     .notice {
       background: var(--gold-light); border-left: 4px solid var(--gold);
       padding: 12px 14px; border-radius: 6px; font-size: 0.88rem; margin: 12px 0;
@@ -208,9 +210,10 @@
       body { background: #fff; }
       .container { margin: 0; padding: 0; max-width: 100%; }
       .section { display: none !important; }
-      #academy { display: block !important; }
-      .card:not(#cert-card) { display: none !important; }
-      #cert-card { border: none; box-shadow: none; padding: 0; }
+      #academy.print-target, #partners.print-target { display: block !important; }
+      #academy.print-target .card:not(#cert-card),
+      #partners.print-target .card:not(#sla-card) { display: none !important; }
+      #cert-card, #sla-card { border: none; box-shadow: none; padding: 0; }
     }
   </style>
 </head>
@@ -220,7 +223,7 @@
     <div><strong>ZoeNuru Diagnostics</strong> — Thika &amp; Maguguni Corridor, Kiambu County</div>
     <div>
       Domains: <a href="https://zoenuru.com">zoenuru.com</a> | <a href="https://zoenuru.co.ke">zoenuru.co.ke</a> &bull;
-      WhatsApp Business: <strong>+254 700 479801</strong> &bull; HR: <strong>hr@zoenuru.co.ke</strong>
+      WhatsApp Business: <strong>+254 700 479801</strong> &bull; HR &amp; Partners: <strong>hr@zoenuru.co.ke</strong>
     </div>
   </div>
 
@@ -234,9 +237,9 @@
     </div>
     <nav>
       <button class="tab-btn active" onclick="showTab('services', this)">Services &amp; Rates</button>
-      <button class="tab-btn" onclick="showTab('academy', this)">ZoeNuru Academy (All Levels)</button>
-      <button class="tab-btn" onclick="showTab('onboarding', this)">Clinician Onboarding</button>
-      <button class="tab-btn" onclick="showTab('templates', this)">Reporting &amp; PACS</button>
+      <button class="tab-btn" onclick="showTab('academy', this)">ZoeNuru Academy</button>
+      <button class="tab-btn" onclick="showTab('partners', this)">Partner SLA &amp; Network</button>
+      <button class="tab-btn" onclick="showTab('onboarding', this)">Onboarding &amp; PACS</button>
     </nav>
   </header>
 
@@ -290,7 +293,7 @@
       </div>
     </section>
 
-    <!-- TAB 2: ZOENURU ACADEMY (ALL LEVELS) & CERTIFICATES -->
+    <!-- TAB 2: ZOENURU ACADEMY & CERTIFICATES -->
     <section id="academy" class="section">
       <div class="card">
         <span class="badge gold">ZoeNuru Academy — Free Launch Access Across All Levels</span>
@@ -326,4 +329,347 @@
           <div class="card">
             <span class="badge">Tier 2 &bull; Free Launch</span>
             <h4>ZA-202: Cross-Sectional &amp; MRI Sequences/Artifacts</h4>
-            <p>Neuro, spine, MSK &amp; body anatomy; T1/T2/FLAIR/STIR/GRE &amp; parameter trade-offs; artifact remedies
+            <p>Neuro, spine, MSK &amp; body anatomy; T1/T2/FLAIR/STIR/GRE &amp; parameter trade-offs; artifact remedies &amp; contrast safety.</p>
+          </div>
+          <div class="card">
+            <span class="badge">Tier 2 &bull; Free Launch</span>
+            <h4>ZA-203: Orthanc PACS, DICOM Routing &amp; Teleradiology</h4>
+            <p>AE Titles, C-ECHO/C-STORE testing, StudyInstanceUID linking, and urgent remote reporting escalation.</p>
+          </div>
+        </div>
+
+        <h3>Tier 3: Advanced Level (Senior Clinicians, Supervisors &amp; Leads — Free Launch Tier)</h3>
+        <div class="grid-2">
+          <div class="card">
+            <span class="badge gold">Tier 3 &bull; Free Launch</span>
+            <h4>ZA-301: Vascular Doppler &amp; Complex Case Protocols</h4>
+            <p>Doppler hemodynamics, challenging body-habitus adaptations, diagnostic pitfall mitigation, and clinical correlation.</p>
+          </div>
+          <div class="card">
+            <span class="badge gold">Tier 3 &bull; Free Launch</span>
+            <h4>ZA-302: Clinical Supervision, SoR-Style Reflection &amp; Governance</h4>
+            <p>Placement supervision, constructive feedback, reflective CPD portfolios, and partner facility quality audits.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE COMPETENCY QUIZ -->
+      <div class="card no-print">
+        <h3>ZoeNuru Academy Competency Assessment (Pass Mark: 80% to Generate Certificate)</h3>
+        <label>1. When evaluating a deep hepatic lesion on abdominal ultrasound where near-field echoes are overly bright and deep tissue appears attenuated, what is the priority adjustment?</label>
+        <select id="q1">
+          <option value="0">Increase overall gain to maximum without changing frequency</option>
+          <option value="1">Lower transducer frequency, place the focal zone at target depth, and adjust TGC curve</option>
+          <option value="0">Switch immediately to high-frequency linear probe (12 MHz)</option>
+        </select>
+
+        <label>2. Under Kenya's Data Protection Act (2019) and ethical radiography/teleradiology practice, how must DICOM studies and AI-assisted findings be handled?</label>
+        <select id="q2">
+          <option value="0">Share unencrypted patient screenshots on public social groups for informal opinions</option>
+          <option value="0">Allow AI software to issue final autonomous diagnostic reports without human sign-off</option>
+          <option value="1">Route authorized/secure DICOM studies with licensed specialist sign-off and clinical accountability</option>
+        </select>
+
+        <label>3. Before finalizing a suspected gallstone or renal calculus on POCUS, what sonographic step rules out bowel-gas or edge artifacts?</label>
+        <select id="q3">
+          <option value="1">Interrogate the structure in two orthogonal planes and verify clean posterior acoustic shadowing</option>
+          <option value="0">Measure in a single longitudinal freeze-frame only</option>
+          <option value="0">Turn off harmonic imaging and increase mechanical index</option>
+        </select>
+
+        <div class="grid-2">
+          <div>
+            <label>Learner Full Name (as it should appear on Certificate)</label>
+            <input id="learnerName" type="text" placeholder="e.g., Gedion Ruibi Maringa" />
+          </div>
+          <div>
+            <label>Cadre / Registration or Student No.</label>
+            <input id="learnerCadre" type="text" placeholder="e.g., Diagnostic Radiographer / Reg. No." />
+          </div>
+        </div>
+        <label>Select Course Completed</label>
+        <select id="courseSelect">
+          <option value="ZA-101: Imaging Foundations & Radiation/MR Safety (Tier 1 — Foundation)">ZA-101: Imaging Foundations &amp; Radiation/MR Safety (Tier 1 — Foundation)</option>
+          <option value="ZA-102: Ultrasound Physics, Knobology & Sweep Planes (Tier 1 — Foundation)">ZA-102: Ultrasound Physics, Knobology &amp; Sweep Planes (Tier 1 — Foundation)</option>
+          <option value="ZA-103: Routine Radiography Positioning & Critique (Tier 1 — Foundation)">ZA-103: Routine Radiography Positioning &amp; Critique (Tier 1 — Foundation)</option>
+          <option value="ZA-201: Clinical Ultrasound & Structured Reporting (Tier 2 — Intermediate)">ZA-201: Clinical Ultrasound &amp; Structured Reporting (Tier 2 — Intermediate)</option>
+          <option value="ZA-202: Cross-Sectional & MRI Sequences/Artifacts (Tier 2 — Intermediate)">ZA-202: Cross-Sectional &amp; MRI Sequences/Artifacts (Tier 2 — Intermediate)</option>
+          <option value="ZA-203: Orthanc PACS, DICOM Routing & Teleradiology (Tier 2 — Intermediate)">ZA-203: Orthanc PACS, DICOM Routing &amp; Teleradiology (Tier 2 — Intermediate)</option>
+          <option value="ZA-301: Vascular Doppler & Complex Case Protocols (Tier 3 — Advanced)">ZA-301: Vascular Doppler &amp; Complex Case Protocols (Tier 3 — Advanced)</option>
+          <option value="ZA-302: Clinical Supervision, Reflection & Governance (Tier 3 — Advanced)">ZA-302: Clinical Supervision, Reflection &amp; Governance (Tier 3 — Advanced)</option>
+        </select>
+
+        <button class="btn gold" onclick="gradeAndIssueCert()">Submit Assessment &amp; Generate Certificate</button>
+        <p id="quizFeedback" style="font-weight:600; margin-top:10px;"></p>
+      </div>
+
+      <!-- PRINTABLE VERIFIABLE CERTIFICATE -->
+      <div class="card" id="cert-card">
+        <div class="cert-sheet">
+          <div style="color:var(--teal-dark); font-weight:800; letter-spacing:1.5px; font-size:0.95rem;">ZOENURU DIAGNOSTICS &bull; ZOENURU ACADEMY</div>
+          <div style="font-size:0.8rem; color:var(--muted);">zoenuru.com | zoenuru.co.ke | Thika &amp; Maguguni, Kiambu County, Kenya</div>
+          <h2 class="cert-title">Certificate of Completion &amp; Practical Competency</h2>
+          <p style="margin:6px 0; color:var(--muted);">This certifies that</p>
+          <div class="cert-name" id="certRecipient">[Learner Full Name]</div>
+          <div style="font-size:0.88rem; color:var(--teal-dark); font-weight:600;" id="certCadre">[Professional Cadre / Identifier]</div>
+          <p style="max-width:680px; margin:14px auto; font-size:0.95rem;">
+            has successfully completed the structured self-paced module, case-based clinical assessment, and reflective quality-assurance requirements for:
+          </p>
+          <div style="font-size:1.1rem; font-weight:700; color:var(--teal-dark); margin:8px 0;" id="certCourse">
+            ZA-102: Ultrasound Physics, Knobology &amp; Sweep Planes (Tier 1 — Foundation)
+          </div>
+          <div class="cert-meta">
+            <div>
+              <strong>Certificate ID:</strong> <span id="certId">ZN-CERT-2026-0102</span><br/>
+              <strong>Date Issued:</strong> <span id="certDate">December 1, 2026</span><br/>
+              <strong>HR Verification:</strong> hr@zoenuru.co.ke | +254 700 479801
+            </div>
+            <div style="text-align:right;">
+              <strong>Gedion Ruibi Maringa, B.Sc. Radiography</strong><br/>
+              Founder &amp; CEO, ZoeNuru Diagnostics<br/>
+              <em>ZoeNuru Academy Continuing Education Credential</em>
+            </div>
+          </div>
+          <p style="font-size:0.74rem; color:var(--muted); margin-top:14px; margin-bottom:0;">
+            Compliance Note: Certifies completion of continuing education and practical workflow training administered by ZoeNuru Academy (ZoeNuru Diagnostics).
+          </p>
+        </div>
+        <div class="no-print" style="margin-top:14px;">
+          <button class="btn" onclick="printSection('academy')">Print / Save Certificate as PDF</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: PARTNER SLA & NETWORK DISTRIBUTION -->
+    <section id="partners" class="section">
+      <div class="card no-print">
+        <span class="badge gold">Partner Onboarding, Verification &amp; Network Distribution</span>
+        <h2>Partner SLA Intake &amp; Agreement Generator</h2>
+        <p>Partners enter their organization and offering details below to generate a printable <strong>ZoeNuru Diagnostics Service Level Agreement (SLA)</strong> draft (`ZN-SLA-2026-XXXX`). Final execution and network listing activation occur after document verification and counter-signature.</p>
+
+        <div class="grid-2">
+          <div>
+            <label>Partner Legal / Trading Name</label>
+            <input id="pOrg" type="text" placeholder="e.g., Maguguni Community Clinic Ltd" />
+          </div>
+          <div>
+            <label>Registration / License / Permit Reference</label>
+            <input id="pReg" type="text" placeholder="e.g., Business / Facility / Regulatory Ref." />
+          </div>
+          <div>
+            <label>Authorized Signatory Full Name &amp; Title</label>
+            <input id="pSignatory" type="text" placeholder="e.g., Dr. / Mr. / Ms. Full Name, Director" />
+          </div>
+          <div>
+            <label>Location &amp; Contact (Phone / Email)</label>
+            <input id="pContact" type="text" placeholder="e.g., Thika / +254 7XX XXX XXX / partner@domain.co.ke" />
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div>
+            <label>Partnership &amp; Network Distribution Model</label>
+            <select id="pModel">
+              <option value="Mobile Ultrasound / Diagnostic Host Facility">Mobile Ultrasound / Diagnostic Host Facility</option>
+              <option value="Teleradiology & Orthanc PACS Referral Partner">Teleradiology &amp; Orthanc PACS Referral Partner</option>
+              <option value="Network Service / Diagnostic Offering Distributor">Network Service / Diagnostic Offering Distributor</option>
+            </select>
+          </div>
+          <div>
+            <label>Commercial / Settlement Terms Summary</label>
+            <input id="pTerms" type="text" placeholder="e.g., Per-scan fee / agreed revenue split / net-14 settlement" />
+          </div>
+        </div>
+
+        <label>Services, Tests, or Approved Offerings to Sell / Distribute Through ZoeNuru Network</label>
+        <textarea id="pOfferings" rows="3" placeholder="List approved examinations, diagnostic packages, or supplies, expected turnaround times, and quality/compliance notes..."></textarea>
+
+        <label>Verification Documents Attached / Submitted for Review</label>
+        <input id="pDocs" type="text" placeholder="e.g., Certificate of Registration, Operating License, Catalog / Rate Schedule" />
+
+        <div class="notice">
+          <strong>Verification &amp; Security Note:</strong> Do not paste passwords, PINs, or unencrypted sensitive patient/financial records into web forms. Send official verification documents to <strong>hr@zoenuru.co.ke</strong> or <strong>Zoenurudx@gmail.com</strong> referencing your generated SLA ID.
+        </div>
+
+        <button class="btn gold" onclick="generateSLA()">Generate Partner SLA Agreement</button>
+        <button class="btn outline" onclick="emailSLAInquiry()">Prepare Verification Email to HR</button>
+        <p id="slaStatus" style="font-weight:600; margin-top:10px; color:var(--teal-dark);"></p>
+      </div>
+
+      <!-- PRINTABLE SLA DOCUMENT -->
+      <div class="card" id="sla-card">
+        <div class="sla-sheet">
+          <div style="text-align:center;">
+            <div style="color:var(--teal-dark); font-weight:800; letter-spacing:1.2px;">ZOENURU DIAGNOSTICS — SERVICE LEVEL AGREEMENT (SLA)</div>
+            <div style="font-size:0.82rem; color:var(--muted);">zoenuru.com | zoenuru.co.ke | Thika &amp; Maguguni, Kiambu County, Kenya</div>
+          </div>
+
+          <p style="margin-top:16px; font-size:0.92rem;">
+            <strong>SLA Reference:</strong> <span id="slaId">ZN-SLA-2026-001</span> &bull;
+            <strong>Date:</strong> <span id="slaDate">December 1, 2026</span> &bull;
+            <strong>Status:</strong> <span id="slaState">Pending Document Verification &amp; Counter-Signature</span>
+          </p>
+
+          <p style="font-size:0.92rem;">
+            This Service Level Agreement ("Agreement") is entered into between <strong>ZoeNuru Diagnostics</strong> ("Provider / Network Operator") and <strong id="slaOrg">[Partner Legal / Trading Name]</strong> (<span id="slaReg">[Registration / License Ref.]</span>), located at <span id="slaContact">[Location &amp; Contact]</span> ("Partner").
+          </p>
+
+          <h4 style="margin-bottom:6px; color:var(--teal-dark);">1. Scope of Collaboration &amp; Network Distribution</h4>
+          <p style="margin-top:0; font-size:0.9rem;">
+            <strong>Collaboration Track:</strong> <span id="slaModel">Mobile Ultrasound / Diagnostic Host Facility</span>.<br/>
+            <strong>Approved Offerings / Network Scope:</strong> <span id="slaOfferings">[Listed services, diagnostic offerings, or supplies and turnaround commitments]</span>.
+          </p>
+
+          <h4 style="margin-bottom:6px; color:var(--teal-dark);">2. Document Verification, Compliance &amp; Data Protection</h4>
+          <p style="margin-top:0; font-size:0.9rem;">
+            Network listing and active service routing take effect only after Partner submits verification documentation (<span id="slaDocs">[Submitted documents]</span>) and ZoeNuru Diagnostics completes compliance checks. Both parties agree to uphold applicable Kenyan health and data protection standards (including the Data Protection Act, 2019), maintain accurate clinical/quality records, and issue compliant fiscal documentation where required.
+          </p>
+
+          <h4 style="margin-bottom:6px; color:var(--teal-dark);">3. Commercial &amp; Settlement Terms</h4>
+          <p style="margin-top:0; font-size:0.9rem;">
+            <strong>Commercial Terms:</strong> <span id="slaTerms">[Agreed fee, commission/revenue split, and settlement schedule]</span>. Any disputes or service escalations are addressed first through good-faith operational review between designated leads.
+          </p>
+
+          <div class="sig-grid">
+            <div class="sig-box">
+              <strong>For ZoeNuru Diagnostics:</strong><br/>
+              Name: Gedion Ruibi Maringa<br/>
+              Title: Founder &amp; CEO<br/>
+              Contact: hr@zoenuru.co.ke | +254 700 479801<br/>
+              Signature / Date: ________________________
+            </div>
+            <div class="sig-box">
+              <strong>For Partner:</strong><br/>
+              Organization: <span id="slaSigOrg">[Partner Name]</span><br/>
+              Signatory: <span id="slaSigName">[Authorized Signatory]</span><br/>
+              Signature / Date: ________________________
+            </div>
+          </div>
+        </div>
+        <div class="no-print" style="margin-top:14px;">
+          <button class="btn" onclick="printSection('partners')">Print / Save SLA as PDF</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: ONBOARDING & PACS -->
+    <section id="onboarding" class="section">
+      <div class="card">
+        <span class="badge">4-Stage Deployment Pipeline</span>
+        <h2>ZoeNuru Diagnostics Clinician &amp; Partner Onboarding</h2>
+        <p>Mandatory verification sequence prior to live clinical roster assignment or network listing activation.</p>
+        <table>
+          <thead>
+            <tr><th>Stage</th><th>Gate / Requirement</th><th>Verification Owner</th><th>Status</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Stage 1</strong></td><td>Credentials/business registration, compliance undertaking &amp; SLA submission</td><td>HR &amp; Ops (`hr@zoenuru.co.ke`)</td><td><input type="checkbox" /></td></tr>
+            <tr><td><strong>Stage 2</strong></td><td>Completion of Tier 1/2 modules (&ge;80% score) &amp; ZoeNuru Academy Certificate</td><td>ZoeNuru Academy</td><td><input type="checkbox" /></td></tr>
+            <tr><td><strong>Stage 3</strong></td><td>Orthanc PACS / workflow test (`C-ECHO`, `C-STORE`, `StudyInstanceUID` &amp; reporting)</td><td>Lead Radiographer</td><td><input type="checkbox" /></td></tr>
+            <tr><td><strong>Stage 4</strong></td><td>Supervised pilot run &amp; final sign-off before live network listing/roster</td><td>Clinical Operations</td><td><input type="checkbox" /></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <strong>ZoeNuru Diagnostics</strong> &bull; <a href="https://zoenuru.com">zoenuru.com</a> &bull; <a href="https://zoenuru.co.ke">zoenuru.co.ke</a> &bull;
+    Email: Zoenurudx@gmail.com | hr@zoenuru.co.ke &bull; WhatsApp Business: +254 700 479801
+  </footer>
+
+  <script>
+    function showTab(id, btn) {
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      btn.classList.add('active');
+    }
+
+    function printSection(sectionId) {
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('print-target'));
+      document.getElementById(sectionId).classList.add('print-target');
+      window.print();
+    }
+
+    function openWhatsAppBooking() {
+      const name = document.getElementById('bkName').value.trim() || 'Prospective Client';
+      const exam = document.getElementById('bkExam').value;
+      const msg = encodeURIComponent(`Hello ZoeNuru Diagnostics, I would like to book/inquire about: ${exam}. Name/Facility: ${name}`); window.open(`https://wa.me/254700479801?text=${msg}`, '_blank');
+    }
+
+    function gradeAndIssueCert() {
+      const score = Number(document.getElementById('q1').value) +
+                    Number(document.getElementById('q2').value) +
+                    Number(document.getElementById('q3').value);
+      const pct = Math.round((score / 3) * 100);
+      const fb = document.getElementById('quizFeedback');
+      const name = document.getElementById('learnerName').value.trim();
+      const cadre = document.getElementById('learnerCadre').value.trim() || 'Diagnostic Imaging Practitioner';
+      const course = document.getElementById('courseSelect').value;
+
+      if (!name) {
+        fb.style.color = '#b42318';
+        fb.textContent = 'Please enter the learner’s full name before generating the certificate.';
+        return;
+      }
+      if (pct < 80) {
+        fb.style.color = '#b42318';
+        fb.textContent = `Score: ${pct}\% (${score}/3). A minimum score of 80% is required to issue a ZoeNuru Academy Certificate of Completion. Review the clinical protocol options and retry.`;
+        return;
+      }
+
+      const rand = Math.floor(1000 + Math.random() * 9000);
+      const today = new Date().toLocaleDateString('en-KE', { year: 'numeric', month: 'long', day: 'numeric' });
+      document.getElementById('certRecipient').textContent = name;
+      document.getElementById('certCadre').textContent = cadre;
+      document.getElementById('certCourse').textContent = course;
+      document.getElementById('certId').textContent = `ZN-CERT-2026-${rand}`; document.getElementById('certDate').textContent = today;  fb.style.color = '#0b4f52'; fb.textContent = `Passed (${pct}%). Certificate ZN-CERT-2026-${rand} generated below—click "Print / Save Certificate as PDF" to export.`;
+    }
+
+    let currentSlaId = 'ZN-SLA-2026-001';
+
+    function generateSLA() {
+      const org = document.getElementById('pOrg').value.trim();
+      const reg = document.getElementById('pReg').value.trim() || 'Reg./License Ref. Pending';
+      const sig = document.getElementById('pSignatory').value.trim() || 'Authorized Representative';
+      const contact = document.getElementById('pContact').value.trim() || 'Contact Details Pending';
+      const model = document.getElementById('pModel').value;
+      const terms = document.getElementById('pTerms').value.trim() || 'As mutually agreed in schedule';
+      const offerings = document.getElementById('pOfferings').value.trim() || 'Approved diagnostic services/offerings per schedule';
+      const docs = document.getElementById('pDocs').value.trim() || 'Registration, license & service/product details for verification';
+      const st = document.getElementById('slaStatus');
+
+      if (!org) {
+        st.style.color = '#b42318';
+        st.textContent = 'Please enter the Partner Legal / Trading Name before generating the SLA.';
+        return;
+      }
+
+      const num = Math.floor(100 + Math.random() * 900);
+      currentSlaId = `ZN-SLA-2026-${num}`;
+      const today = new Date().toLocaleDateString('en-KE', { year: 'numeric', month: 'long', day: 'numeric' });
+
+      document.getElementById('slaId').textContent = currentSlaId;
+      document.getElementById('slaDate').textContent = today;
+      document.getElementById('slaOrg').textContent = org;
+      document.getElementById('slaReg').textContent = reg;
+      document.getElementById('slaContact').textContent = contact;
+      document.getElementById('slaModel').textContent = model;
+      document.getElementById('slaTerms').textContent = terms;
+      document.getElementById('slaOfferings').textContent = offerings;
+      document.getElementById('slaDocs').textContent = docs;
+      document.getElementById('slaSigOrg').textContent = org;
+      document.getElementById('slaSigName').textContent = sig;
+
+      st.style.color = '#0b4f52';
+      st.textContent = `SLA draft ${currentSlaId} generated for${org}. Print/save as PDF and submit verification documents to hr@zoenuru.co.ke for review and counter-signature.`;
+    }
+
+    function emailSLAInquiry() {
+      const org = document.getElementById('pOrg').value.trim() || '[Partner Organization]';
+      const model = document.getElementById('pModel').value;
+      const subject = encodeURIComponent(`Partner SLA Verification & Network Onboarding — ${org} (${currentSlaId})`);
+      const body = encodeURIComponent(
+        `Hello ZoeNuru Diagnostics Team,\n\nWe are submitting our Partner SLA details (${currentSlaId}) under track:${model}.\nOrganization: ${org}\nPlease advise on document verification and network listing steps.\n\nRegards,\n${document.getElementById('pSignatory').value.trim
