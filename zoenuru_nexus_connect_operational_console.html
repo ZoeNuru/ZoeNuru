@@ -1,0 +1,1460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZoeNuru Nexus &amp; Connect | Live Operations &amp; SOP Studio</title>
+  <meta
+    name="description"
+    content="Interactive ZoeNuru Nexus DICOM/PACS study routing queue, live ZoeNuru Connect handoff simulator, and searchable 13-SOP How-To & training script library for ZoeNuru Diagnostics (https://zoenuru.com)."
+  />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --teal-950: #062524;
+      --teal-900: #093b39;
+      --teal-800: #0c5250;
+      --teal-700: #0e6b68;
+      --teal-600: #128581;
+      --teal-100: #d9f2f0;
+      --teal-50: #f1fbfa;
+      --slate-900: #0f172a;
+      --slate-700: #334155;
+      --slate-500: #64748b;
+      --slate-200: #e2e8f0;
+      --slate-100: #f1f5f9;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: #f4f8f8;
+      color: var(--slate-900);
+      overflow-x: hidden;
+    }
+
+    .glass-header {
+      background: linear-gradient(120deg, var(--teal-950) 0%, var(--teal-800) 58%, var(--teal-700) 100%);
+    }
+
+    .logo-halo {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      padding: 0.35rem 0.7rem;
+      border-radius: 9999px;
+    }
+
+    .logo-halo::before {
+      content: "";
+      position: absolute;
+      inset: -8px -12px;
+      border-radius: 9999px;
+      background: radial-gradient(
+        circle,
+        rgba(255, 255, 255, 0.28) 0%,
+        rgba(153, 246, 228, 0.12) 48%,
+        rgba(255, 255, 255, 0) 76%
+      );
+      filter: blur(7px);
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .logo-halo > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.35); opacity: 0.65; }
+    }
+
+    .live-dot {
+      animation: pulseDot 1.8s infinite ease-in-out;
+    }
+
+    .custom-scroll::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+
+    .custom-scroll::-webkit-scrollbar-track {
+      background: #f1f5f9;
+      border-radius: 9999px;
+    }
+
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+
+    .custom-scroll::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-teal-200 selection:text-teal-950">
+  <!-- Compliance & Governance Banner -->
+  <div id="compliance-banner" class="bg-slate-900 text-slate-100 border-b border-teal-900/60">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2 text-xs sm:text-sm">
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-teal-500/20 text-teal-200 border border-teal-400/30 font-semibold text-xs">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
+          </svg>
+          Kenya Digital Health Act (2023)
+        </span>
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-cyan-500/20 text-cyan-200 border border-cyan-400/30 font-semibold text-xs">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z" />
+          </svg>
+          Kenya Data Protection Act (2019)
+        </span>
+      </div>
+      <p class="text-slate-300 text-xs">
+        <strong class="text-amber-300 font-semibold">Non-PII / Synthetic Sandbox Notice:</strong> Do not enter real patient names, national IDs, phone numbers, or sensitive PHI/PII into public or demo web consoles. Use synthetic study IDs only.
+      </p>
+    </div>
+  </div>
+
+  <!-- Top Navigation & Brand Header -->
+  <header class="glass-header text-white shadow-md sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-wrap items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <a href="https://zoenuru.com" target="_blank" rel="noopener noreferrer" class="logo-halo focus:outline-none focus:ring-2 focus:ring-teal-200">
+          <svg class="w-8 h-8 text-teal-200 shrink-0" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+            <rect x="2" y="2" width="32" height="32" rx="10" fill="rgba(255,255,255,0.12)" stroke="rgba(153,246,228,0.65)" stroke-width="1.5" />
+            <circle cx="18" cy="18" r="6" stroke="#ffffff" stroke-width="2" />
+            <path d="M18 6v4M18 26v4M6 18h4M26 18h4" stroke="#99f6e4" stroke-width="2" stroke-linecap="round" />
+          </svg>
+          <div>
+            <span class="block font-extrabold tracking-tight text-base sm:text-lg leading-tight text-white">ZoeNuru Nexus &amp; Connect</span>
+            <span class="block text-[11px] text-teal-100/90 font-medium">ZoeNuru Diagnostics &bull; https://zoenuru.com</span>
+          </div>
+        </a>
+      </div>
+
+      <nav aria-label="Primary Console Navigation" class="flex flex-wrap items-center gap-1.5 sm:gap-2 text-xs sm:text-sm font-medium">
+        <a href="#nexus-console" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white transition">Nexus Queue</a>
+        <a href="#connect-console" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white transition">Connect Live</a>
+        <a href="#sop-studio" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white transition">13 SOPs &amp; How-To</a>
+        <a href="https://zoenuru.com/contacts.html" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-teal-300 text-slate-950 hover:bg-teal-200 font-semibold transition">Onboard Site</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-8">
+    <!-- Hero Overview Strip -->
+    <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-7">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+        <div class="space-y-2.5 max-w-3xl">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-50 text-teal-800 border border-teal-200 text-xs font-semibold">
+            <span class="w-2 h-2 rounded-full bg-emerald-500 live-dot"></span>
+            Real-Time Operational &amp; SOP Command Environment
+          </div>
+          <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900">
+            Vendor-Neutral DICOM/PACS Routing, Live Connect Handoffs &amp; Minute-Step SOPs
+          </h1>
+          <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+            Operate and test <strong>ZoeNuru Nexus</strong> study progression, coordinate partner dispatches through <strong>ZoeNuru Connect</strong>, and turn all 13 operational SOPs directly into website How-To cards and YouTube/Shorts training scripts.
+          </p>
+        </div>
+
+        <!-- Telemetry KPIs -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-2 gap-3 shrink-0">
+          <div class="rounded-xl bg-teal-50/80 border border-teal-200/80 p-3.5">
+            <span class="block text-[11px] font-semibold uppercase tracking-wider text-teal-800">Active Studies</span>
+            <span id="kpi-total-studies" class="text-2xl font-extrabold text-slate-900">0</span>
+            <span class="block text-[11px] text-slate-500">Synthetic queue</span>
+          </div>
+          <div class="rounded-xl bg-amber-50/80 border border-amber-200/80 p-3.5">
+            <span class="block text-[11px] font-semibold uppercase tracking-wider text-amber-800">Urgent / Escalated</span>
+            <span id="kpi-urgent-studies" class="text-2xl font-extrabold text-slate-900">0</span>
+            <span class="block text-[11px] text-slate-500">Priority watch</span>
+          </div>
+          <div class="rounded-xl bg-slate-50 border border-slate-200 p-3.5">
+            <span class="block text-[11px] font-semibold uppercase tracking-wider text-slate-700">SOP Library</span>
+            <span id="kpi-sop-count" class="text-2xl font-extrabold text-slate-900">13</span>
+            <span class="block text-[11px] text-slate-500">Tracks A–D ready</span>
+          </div>
+          <div class="rounded-xl bg-emerald-50/80 border border-emerald-200/80 p-3.5">
+            <span class="block text-[11px] font-semibold uppercase tracking-wider text-emerald-800">Connect Stream</span>
+            <span id="kpi-connect-status" class="text-sm font-bold text-emerald-700 mt-1.5 block">LIVE STREAMING</span>
+            <span class="block text-[11px] text-slate-500">Real-time events</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 1: ZOENURU NEXUS LIVE ROUTING QUEUE -->
+    <section id="nexus-console" aria-labelledby="nexus-heading" class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+      <div class="p-5 sm:p-6 border-b border-slate-200 bg-slate-50/70 flex flex-col xl:flex-row xl:items-center xl:justify-between gap-4">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="px-2.5 py-0.5 rounded-md bg-teal-800 text-white text-xs font-bold tracking-wide">ZOENURU NEXUS</span>
+            <h2 id="nexus-heading" class="text-xl font-bold text-slate-900">Live DICOM / PACS Study Routing Queue</h2>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1">
+            Pipeline: <span class="font-semibold text-slate-800">Acquired &rarr; Queued for Read &rarr; QA / Escalated &rarr; Finalized</span>. Toggle live auto-progression, filter modalities, flag urgency, or inject synthetic demo cases.
+          </p>
+        </div>
+
+        <!-- Queue Controls -->
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button
+            id="toggle-sim-btn"
+            type="button"
+            class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold shadow-sm transition cursor-pointer"
+          >
+            <span id="sim-indicator" class="w-2 h-2 rounded-full bg-white live-dot"></span>
+            <span id="sim-btn-label">Live Simulation: ON</span>
+          </button>
+
+          <button
+            id="step-sim-btn"
+            type="button"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-teal-800 hover:bg-teal-900 text-white text-xs sm:text-sm font-semibold shadow-sm transition cursor-pointer"
+          >
+            Advance Next Study &rarr;
+          </button>
+
+          <button
+            id="open-add-study-btn"
+            type="button"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 text-xs sm:text-sm font-semibold transition cursor-pointer"
+          >
+            + Add Demo Case
+          </button>
+        </div>
+      </div>
+
+      <!-- Filter Bar -->
+      <div class="px-5 sm:px-6 py-3.5 border-b border-slate-200 flex flex-col md:flex-row md:items-center md:justify-between gap-3 bg-white">
+        <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Filter by Modality">
+          <span class="text-xs font-semibold text-slate-500 mr-1">Modality:</span>
+          <button type="button" data-modality="ALL" class="modality-filter-btn px-3 py-1 rounded-lg text-xs font-semibold bg-teal-800 text-white transition cursor-pointer">All</button>
+          <button type="button" data-modality="CT" class="modality-filter-btn px-3 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer">CT</button>
+          <button type="button" data-modality="Ultrasound / POCUS" class="modality-filter-btn px-3 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer">Ultrasound / POCUS</button>
+          <button type="button" data-modality="X-Ray" class="modality-filter-btn px-3 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer">X-Ray</button>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3 text-xs">
+          <label class="inline-flex items-center gap-2 font-medium text-slate-700 cursor-pointer">
+            <input id="urgent-only-checkbox" type="checkbox" class="rounded border-slate-300 text-teal-700 focus:ring-teal-600" />
+            Urgent Only
+          </label>
+          <span id="queue-count-label" class="text-slate-500 font-medium">Showing 0 studies</span>
+        </div>
+      </div>
+
+      <!-- Collapsible Add Synthetic Demo Case Drawer -->
+      <div id="add-study-panel" class="hidden px-5 sm:px-6 py-4 bg-teal-50/70 border-b border-teal-200">
+        <form id="add-study-form" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 items-end">
+          <div>
+            <label for="demo-case-id" class="block text-xs font-semibold text-slate-700 mb-1">Synthetic Case ID (Non-PII)</label>
+            <input id="demo-case-id" type="text" required placeholder="SYN-ZN-904" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-teal-600" />
+          </div>
+          <div>
+            <label for="demo-modality" class="block text-xs font-semibold text-slate-700 mb-1">Modality</label>
+            <select id="demo-modality" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-teal-600">
+              <option value="Ultrasound / POCUS">Ultrasound / POCUS</option>
+              <option value="CT">CT</option>
+              <option value="X-Ray">X-Ray</option>
+            </select>
+          </div>
+          <div>
+            <label for="demo-site" class="block text-xs font-semibold text-slate-700 mb-1">Origin Node / Site</label>
+            <input id="demo-site" type="text" required placeholder="Thika Satellite POCUS-02" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-teal-600" />
+          </div>
+          <div>
+            <label for="demo-protocol" class="block text-xs font-semibold text-slate-700 mb-1">Study / Protocol Tag</label>
+            <input id="demo-protocol" type="text" required placeholder="FAST Bedside Protocol" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-teal-600" />
+          </div>
+          <div class="flex items-center gap-2">
+            <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-rose-700 bg-white px-2.5 py-2 rounded-lg border border-rose-200 cursor-pointer">
+              <input id="demo-urgent" type="checkbox" class="rounded border-rose-300 text-rose-600 focus:ring-rose-500" />
+              Urgent
+            </label>
+            <button type="submit" class="flex-1 px-3.5 py-2 rounded-lg bg-teal-800 hover:bg-teal-900 text-white text-xs sm:text-sm font-semibold transition cursor-pointer">
+              Queue Study
+            </button>
+          </div>
+        </form>
+        <p id="demo-form-feedback" class="text-xs text-teal-900 mt-2 font-medium"></p>
+      </div>
+
+      <!-- Queue Table -->
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+              <th class="py-3 px-4 sm:px-6">Study ID &amp; Node</th>
+              <th class="py-3 px-4">Modality &amp; Protocol</th>
+              <th class="py-3 px-4">Pipeline Stage</th>
+              <th class="py-3 px-4">Urgency</th>
+              <th class="py-3 px-4">Last Update</th>
+              <th class="py-3 px-4 sm:px-6 text-right">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="nexus-queue-tbody" class="divide-y divide-slate-100 text-sm">
+            <!-- Populated dynamically by JavaScript -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION 2: ZOENURU CONNECT LIVE CHANNEL & HANDOFF CONSOLE -->
+    <section id="connect-console" aria-labelledby="connect-heading" class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+      <div class="p-5 sm:p-6 border-b border-slate-200 bg-slate-50/70 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="px-2.5 py-0.5 rounded-md bg-cyan-800 text-white text-xs font-bold tracking-wide">ZOENURU CONNECT</span>
+            <h2 id="connect-heading" class="text-xl font-bold text-slate-900">Live Partner Handoff &amp; Dispatch Console</h2>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1">
+            Switch active operational channels, send live dispatches or acknowledgments, and route onboarding inquiries to <strong>Zoenurudx@gmail.com</strong> or <strong>+254 700 479801</strong>.
+          </p>
+        </div>
+
+        <!-- Direct Contact Badges -->
+        <div class="flex flex-wrap items-center gap-2 text-xs">
+          <span class="px-3 py-1.5 rounded-lg bg-teal-50 text-teal-900 border border-teal-200 font-semibold">
+            Email: Zoenurudx@gmail.com
+          </span>
+          <span class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-800 border border-slate-200 font-semibold">
+            Phone / WhatsApp: +254 700 479801
+          </span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12">
+        <!-- Channel Switcher Sidebar -->
+        <div class="lg:col-span-4 border-b lg:border-b-0 lg:border-r border-slate-200 p-4 sm:p-5 bg-slate-50/40 space-y-2.5">
+          <div class="text-xs font-bold uppercase tracking-wider text-slate-500 px-1 mb-2">Active Connect Channels</div>
+
+          <button type="button" data-channel="Facility PACS Bridge" class="connect-channel-btn w-full text-left p-3.5 rounded-xl border bg-teal-800 text-white border-teal-800 shadow-sm transition cursor-pointer">
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-sm">Facility PACS Bridge</span>
+              <span class="text-[11px] px-2 py-0.5 rounded-full bg-white/15 font-medium">DICOM 3.0</span>
+            </div>
+            <p class="text-xs text-teal-100 mt-1">Hospital &amp; diagnostic center study sync, accession verification, and reporting handoffs.</p>
+          </button>
+
+          <button type="button" data-channel="Portable/POCUS Field Uplink" class="connect-channel-btn w-full text-left p-3.5 rounded-xl border bg-white text-slate-800 border-slate-200 hover:border-teal-400 transition cursor-pointer">
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-sm">Portable/POCUS Field Uplink</span>
+              <span class="text-[11px] px-2 py-0.5 rounded-full bg-teal-50 text-teal-800 font-semibold">Outreach</span>
+            </div>
+            <p class="text-xs text-slate-500 mt-1">Bedside &amp; satellite ultrasound check-ins, battery/link telemetry, and field clip handoffs.</p>
+          </button>
+
+          <button type="button" data-channel="Teleradiology Escalation" class="connect-channel-btn w-full text-left p-3.5 rounded-xl border bg-white text-slate-800 border-slate-200 hover:border-teal-400 transition cursor-pointer">
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-sm">Teleradiology Escalation</span>
+              <span class="text-[11px] px-2 py-0.5 rounded-full bg-amber-50 text-amber-800 font-semibold">Priority QA</span>
+            </div>
+            <p class="text-xs text-slate-500 mt-1">Urgent case flags, secondary peer QA review, and turnaround SLA escalations.</p>
+          </button>
+
+          <button type="button" data-channel="Onboarding & Direct Dispatch" class="connect-channel-btn w-full text-left p-3.5 rounded-xl border bg-white text-slate-800 border-slate-200 hover:border-teal-400 transition cursor-pointer">
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-sm">Onboarding &amp; Direct Dispatch</span>
+              <span class="text-[11px] px-2 py-0.5 rounded-full bg-cyan-50 text-cyan-800 font-semibold">Zoenurudx@gmail.com</span>
+            </div>
+            <p class="text-xs text-slate-500 mt-1">New partner onboarding, trainee pathways, and direct routing to +254 700 479801.</p>
+          </button>
+        </div>
+
+        <!-- Live Event Stream & Dispatch Composer -->
+        <div class="lg:col-span-8 flex flex-col justify-between p-4 sm:p-6">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-200">
+              <div>
+                <span class="text-xs font-semibold text-teal-700 uppercase tracking-wider">Selected Channel</span>
+                <h3 id="active-channel-title" class="text-lg font-bold text-slate-900">Facility PACS Bridge</h3>
+              </div>
+              <div class="flex items-center gap-2">
+                <button id="send-ack-btn" type="button" class="px-3 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs font-semibold transition cursor-pointer">
+                  Send Quick Acknowledgment
+                </button>
+                <button id="clear-channel-btn" type="button" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition cursor-pointer">
+                  Clear View
+                </button>
+              </div>
+            </div>
+
+            <!-- Timestamped Event Log -->
+            <div id="connect-feed" class="mt-4 space-y-2.5 max-h-80 overflow-y-auto custom-scroll pr-1" aria-live="polite">
+              <!-- Populated dynamically by JavaScript -->
+            </div>
+          </div>
+
+          <!-- Dispatch Composer -->
+          <form id="connect-dispatch-form" class="mt-5 pt-4 border-t border-slate-200 space-y-3">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div>
+                <label for="dispatch-sender" class="block text-xs font-semibold text-slate-700 mb-1">Operator / Partner Role</label>
+                <input id="dispatch-sender" type="text" value="Nexus Duty Lead" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-600" />
+              </div>
+              <div>
+                <label for="dispatch-ref" class="block text-xs font-semibold text-slate-700 mb-1">Synthetic Ref / Study ID</label>
+                <input id="dispatch-ref" type="text" placeholder="SYN-ZN-101 or ONB-01" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-600" />
+              </div>
+              <div>
+                <label for="dispatch-priority" class="block text-xs font-semibold text-slate-700 mb-1">Dispatch Type</label>
+                <select id="dispatch-priority" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-teal-600">
+                  <option value="Routine Handoff">Routine Handoff</option>
+                  <option value="QA Check">QA Check</option>
+                  <option value="Urgent Escalation">Urgent Escalation</option>
+                  <option value="Onboarding Dispatch">Onboarding Dispatch</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-2.5">
+              <input
+                id="dispatch-message"
+                type="text"
+                required
+                placeholder="Enter non-PII operational dispatch or handoff note..."
+                class="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-600"
+              />
+              <button type="submit" class="px-5 py-2.5 rounded-xl bg-teal-800 hover:bg-teal-900 text-white text-sm font-semibold shadow-sm transition cursor-pointer shrink-0">
+                Dispatch Event
+              </button>
+            </div>
+            <p id="connect-guard-msg" class="text-[11px] text-slate-500">
+              Reminder: Keep messages focused on study IDs, equipment/routing status, or facility onboarding—never include patient PII/PHI.
+            </p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: COMPREHENSIVE 13-SOP & HOW-TO / YOUTUBE SCRIPT STUDIO -->
+    <section id="sop-studio" aria-labelledby="sop-heading" class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+      <div class="p-5 sm:p-6 border-b border-slate-200 bg-slate-50/70">
+        <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-md bg-slate-900 text-white text-xs font-bold tracking-wide">13 MINUTE-STEP SOPs</span>
+              <h2 id="sop-heading" class="text-xl font-bold text-slate-900">SOP, Website How-To &amp; YouTube / Shorts Script Library</h2>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1">
+              Every SOP across Tracks A, B, C, and D includes minute-by-minute actions, a clean website <strong>How-To</strong> summary, and a copy-ready <strong>YouTube / Shorts</strong> training script hook.
+            </p>
+          </div>
+
+          <!-- Search & Track Filter -->
+          <div class="flex flex-col sm:flex-row gap-2.5 w-full lg:w-auto">
+            <input
+              id="sop-search-input"
+              type="search"
+              placeholder="Search SOP ID, workflow, or keyword..."
+              aria-label="Search SOPs"
+              class="px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-sm w-full sm:w-64 focus:outline-none focus:ring-2 focus:ring-teal-600"
+            />
+            <select
+              id="sop-track-select"
+              aria-label="Filter SOPs by Track"
+              class="px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-sm font-medium focus:outline-none focus:ring-2 focus:ring-teal-600"
+            >
+              <option value="ALL">All 4 Tracks (13 SOPs)</option>
+              <option value="Track A">Track A: Web &amp; Navigation (SOP-WEB-01..04)</option>
+              <option value="Track B">Track B: Nexus &amp; Governance (SOP-NEX-01..04)</option>
+              <option value="Track C">Track C: Portable / POCUS Field (SOP-POR-01..03)</option>
+              <option value="Track D">Track D: Foundation, Ops &amp; Finance (SOP-FND/OPS/FIN)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- SOP Cards Grid -->
+      <div id="sop-cards-container" class="p-5 sm:p-6 grid grid-cols-1 md:grid-cols-2 gap-5">
+        <!-- Populated dynamically by JavaScript -->
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-slate-900 text-slate-300 border-t border-slate-800 mt-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs sm:text-sm">
+      <div>
+        <p class="font-bold text-white">ZoeNuru Diagnostics &bull; ZoeNuru Nexus &amp; ZoeNuru Connect</p>
+        <p class="text-slate-400 text-xs mt-0.5">
+          Canonical Domain: <a href="https://zoenuru.com" target="_blank" rel="noopener noreferrer" class="underline hover:text-teal-300">https://zoenuru.com</a> &bull; Aligned with Kenya Digital Health Act (2023) &amp; Data Protection Act (2019)
+        </p>
+      </div>
+      <div class="text-xs text-slate-400">
+        Direct Contact: <span class="text-slate-200 font-medium">Zoenurudx@gmail.com</span> &bull; <span class="text-slate-200 font-medium">+254 700 479801</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Notification Box (No alert() used anywhere) -->
+  <div id="toast-box" class="fixed bottom-5 right-5 z-50 hidden max-w-sm bg-slate-900 text-white text-xs sm:text-sm font-medium px-4 py-3 rounded-xl shadow-xl border border-teal-500/40">
+    <span id="toast-message">Copied to clipboard.</span>
+  </div>
+
+  <script>
+    /**
+     * =========================================================================
+     * ZOENURU NEXUS, ZOENURU CONNECT & 13-SOP OPERATIONAL ENGINE
+     * =========================================================================
+     * Architecture overview:
+     * 1. State management for live DICOM/PACS routing queue (with stages,
+     *    modality filter, urgency toggle, auto-simulation timer, and demo case
+     *    injection using non-PII synthetic IDs).
+     * 2. State management for live ZoeNuru Connect channels and timestamped
+     *    operational dispatches / acknowledgments.
+     * 3. Complete data repository for all 13 minute-step SOPs across Tracks A-D,
+     *    each pairing operational steps, a website How-To summary, and a
+     *    copyable YouTube / Shorts training hook & outline.
+     */
+
+    const STAGES = [
+      "Acquired",
+      "Queued for Read",
+      "QA / Escalated",
+      "Finalized"
+    ];
+
+    // Initial non-PII synthetic studies for ZoeNuru Nexus
+    let studies = [
+      {
+        id: "SYN-ZN-101",
+        modality: "CT",
+        site: "Kiambu Partner Imaging-01",
+        protocol: "Chest / Thorax Low-Dose Review",
+        stageIndex: 1,
+        urgent: true,
+        updatedAt: formatTimeNow()
+      },
+      {
+        id: "SYN-ZN-102",
+        modality: "Ultrasound / POCUS",
+        site: "Maguguni Outreach Unit-01",
+        protocol: "Obstetric / Bedside Biometry",
+        stageIndex: 0,
+        urgent: false,
+        updatedAt: formatTimeNow()
+      },
+      {
+        id: "SYN-ZN-103",
+        modality: "X-Ray",
+        site: "Thika Clinic Node-02",
+        protocol: "Appendicular Trauma / Fracture Check",
+        stageIndex: 2,
+        urgent: true,
+        updatedAt: formatTimeNow()
+      },
+      {
+        id: "SYN-ZN-104",
+        modality: "Ultrasound / POCUS",
+        site: "Satellite Clinic Hub-03",
+        protocol: "Abdominal / Hepatobiliary Screen",
+        stageIndex: 3,
+        urgent: false,
+        updatedAt: formatTimeNow()
+      }
+    ];
+
+    let activeModalityFilter = "ALL";
+    let urgentOnlyFilter = false;
+    let isLiveSimulationOn = true;
+    let simIntervalId = null;
+
+    // Live ZoeNuru Connect channel logs
+    const connectChannels = {
+      "Facility PACS Bridge": [
+        {
+          time: formatTimeNow(),
+          sender: "PACS Router",
+          ref: "SYN-ZN-101",
+          tag: "Routine Handoff",
+          text: "DICOM study SYN-ZN-101 verified with clean header tags and routed to Queued for Read."
+        },
+        {
+          time: formatTimeNow(),
+          sender: "Facility Node-02",
+          ref: "SYN-ZN-103",
+          tag: "QA Check",
+          text: "X-Ray projection series uploaded; flagged for secondary peer QA verification."
+        }
+      ],
+      "Portable/POCUS Field Uplink": [
+        {
+          time: formatTimeNow(),
+          sender: "Field Unit-01",
+          ref: "SYN-ZN-102",
+          tag: "Routine Handoff",
+          text: "Portable probe battery at 88%, mobile uplink stable, synthetic study SYN-ZN-102 acquired."
+        }
+      ],
+      "Teleradiology Escalation": [
+        {
+          time: formatTimeNow(),
+          sender: "Duty QA Lead",
+          ref: "SYN-ZN-103",
+          tag: "Urgent Escalation",
+          text: "Priority escalation active on SYN-ZN-103; turnaround SLA timer monitored."
+        }
+      ],
+      "Onboarding & Direct Dispatch": [
+        {
+          time: formatTimeNow(),
+          sender: "Connect Concierge",
+          ref: "ONB-ZN-2026",
+          tag: "Onboarding Dispatch",
+          text: "Facility onboarding packets and workflow checklists routed via Zoenurudx@gmail.com and +254 700 479801."
+        }
+      ]
+    };
+
+    let activeConnectChannel = "Facility PACS Bridge";
+
+    // All 13 Minute-Step SOPs across Tracks A, B, C, and D
+    const sopsData = [
+      {
+        id: "SOP-WEB-01",
+        track: "Track A",
+        trackLabel: "Track A • Web & Navigation",
+        title: "Site Navigation & Track Selection on ZoeNuru.com",
+        appliesTo: "https://zoenuru.com (index.html & section links)",
+        duration: "2 mins",
+        steps: [
+          "Open https://zoenuru.com in a modern desktop or mobile browser and verify HTTPS padlock/connection.",
+          "Review the primary ecosystem overview and identify your engagement lens (Hospital/Clinic, Portable/POCUS, Nexus, Foundation, or Nest).",
+          "Select the corresponding navigation link or action button to open the target page without re-entering details.",
+          "Use the top navigation bar at any time to switch views or jump to onboarding."
+        ],
+        howTo: [
+          "Visit https://zoenuru.com and pick the track matching your role (Clinic, Portable/POCUS, Nexus, or Foundation).",
+          "Follow the track CTA to review workflows or open the onboarding view."
+        ],
+        videoHook: "Shorts / YouTube Hook (0:00–0:15): 'New to ZoeNuru Diagnostics at zoe-nuru-dot-com? Here is how to find your exact workflow in 60 seconds without getting lost.'",
+        videoOutline: "1. Land on https://zoenuru.com -> 2. Spot the 4 core pillars -> 3. Jump straight to Nexus, Portable, Foundation, or Onboarding."
+      },
+      {
+        id: "SOP-WEB-02",
+        track: "Track A",
+        trackLabel: "Track A • Web & Navigation",
+        title: "Submitting a Clean Onboarding or Service Inquiry",
+        appliesTo: "contacts.html & Direct Channels (Zoenurudx@gmail.com / +254 700 479801)",
+        duration: "3 mins",
+        steps: [
+          "Navigate to the onboarding/contact view and confirm no real patient names, IDs, or medical records are typed into general inquiry fields.",
+          "Enter your name, facility or organization name, and a monitored reply email address.",
+          "Choose the engagement track that matches your scope (Hospital/Satellite Clinic, Portable/POCUS, Nexus, Trainees, or Policy/Partners).",
+          "Include facility location, readiness timeline, and preferred follow-up channel (Zoenurudx@gmail.com or +254 700 479801), then submit and confirm receipt."
+        ],
+        howTo: [
+          "Open the onboarding/contact page and enter your organization and contact details (no patient PII).",
+          "Select your engagement track and submit, or reach Zoenurudx@gmail.com / +254 700 479801 directly."
+        ],
+        videoHook: "Shorts / YouTube Hook (0:00–0:15): 'Want to onboard a clinic or partner with ZoeNuru Diagnostics? Do this 3-step check before hitting submit.'",
+        videoOutline: "1. Privacy check (no patient PII) -> 2. Pick your engagement track -> 3. Confirm via email or +254 700 479801."
+      },
+      {
+        id: "SOP-WEB-03",
+        track: "Track A",
+        trackLabel: "Track A • Web & Navigation",
+        title: "Safe Repository Update, Commit & GitHub Pages Verification",
+        appliesTo: "GitHub Repository (ZoeNuru/ZoeNuru) & CNAME (zoenuru.com)",
+        duration: "4 mins",
+        steps: [
+          "Prepare and validate the target file locally (e.g., index.html, nexus.html, nest.html, or README.md) and confirm CNAME contains zoenuru.com.",
+          "In GitHub, open ZoeNuru/ZoeNuru, select Add file -> Upload files (or edit inline), and drop in the updated file.",
+          "Write a concise, descriptive commit message explaining what changed and commit to the active branch.",
+          "Check the GitHub Pages deployment status until green, then hard-refresh https://zoenuru.com to verify live rendering."
+        ],
+        howTo: [
+          "Upload or edit your file in the ZoeNuru/ZoeNuru repository with a clear commit message.",
+          "Wait for GitHub Pages deployment to finish, then refresh https://zoenuru.com to verify."
+        ],
+        videoHook: "YouTube Walkthrough Hook (0:00–0:20): 'How we push updates to zoe-nuru-dot-com safely on GitHub Pages without breaking the custom domain.'",
+        videoOutline: "1. Upload/commit file -> 2. Watch Pages deployment -> 3. Hard-refresh https://zoenuru.com & check CNAME."
+      },
+      {
+        id: "SOP-WEB-04",
+        track: "Track A",
+        trackLabel: "Track A • Web & Navigation",
+        title: "PWA Manifest & Service Worker Cache Refresh Check",
+        appliesTo: "manifest.json, sw.js & Browser Cache",
+        duration: "2 mins",
+        steps: [
+          "After publishing a site update, open https://zoenuru.com in a fresh or incognito window to bypass stale local caches.",
+          "Inspect site data/service worker state if testing offline behavior or installable app metadata in manifest.json.",
+          "Verify updated navigation links, compliance badges, and text appear consistently across mobile and desktop viewports.",
+          "If an older cached version persists, trigger a hard reload (Ctrl/Cmd + Shift + R) and re-test."
+        ],
+        howTo: [
+          "If a newly updated page looks old on your screen, do a hard refresh or test in a private tab.",
+          "Confirm updated links and text load cleanly before sharing."
+        ],
+        videoHook: "Shorts Hook (0:00–0:12): 'Updated your website but still seeing the old page? Do this quick cache check in 10 seconds.'",
+        videoOutline: "1. Hard refresh -> 2. Check private/incognito tab -> 3. Confirm latest copy & links."
+      },
+      {
+        id: "SOP-NEX-01",
+        track: "Track B",
+        trackLabel: "Track B • Nexus & Governance",
+        title: "Study Intake, DICOM Metadata Hygiene & Queue Entry",
+        appliesTo: "ZoeNuru Nexus Ingestion Queue",
+        duration: "3 mins",
+        steps: [
+          "Confirm study arrival at the intake node with modality (CT, Ultrasound / POCUS, or X-Ray), origin site, and protocol tag.",
+          "Verify study identifier format and non-PII/governance compliance before routing into the active queue.",
+          "Set urgency flag if clinical/operational escalation criteria apply.",
+          "Confirm the study appears in Acquired or Queued for Read with an accurate timestamp."
+        ],
+        howTo: [
+          "Verify modality, originating node, and protocol tag when a study enters ZoeNuru Nexus.",
+          "Flag urgent cases clearly so they are prioritized for review."
+        ],
+        videoHook: "YouTube Hook (0:00–0:18): 'Clean metadata in, reliable routing out—how ZoeNuru Nexus keeps imaging studies organized from the start.'",
+        videoOutline: "1. Check modality & site -> 2. Set urgency flag -> 3. Confirm queue entry & timestamp."
+      },
+      {
+        id: "SOP-NEX-02",
+        track: "Track B",
+        trackLabel: "Track B • Nexus & Governance",
+        title: "Study Routing, Stage Progression & Bottleneck Escalation",
+        appliesTo: "ZoeNuru Nexus Routing Pipeline",
+        duration: "3 mins",
+        steps: [
+          "Monitor active studies across Acquired, Queued for Read, QA / Escalated, and Finalized stages.",
+          "Advance studies systematically as acquisition completes, reporting begins, or peer QA review is required.",
+          "If a study stalls or requires secondary review, move it to QA / Escalated and post a dispatch in ZoeNuru Connect.",
+          "Keep urgent items visible and resolve escalations before closing out the shift log."
+        ],
+        howTo: [
+          "Track studies from Acquired through Queued for Read, QA / Escalated, and Finalized.",
+          "Escalate stalled or ambiguous studies immediately via ZoeNuru Connect."
+        ],
+        videoHook: "Shorts Hook (0:00–0:15): 'Four stages in ZoeNuru Nexus: Acquired, Queued for Read, QA/Escalated, and Finalized. Here is how they move.'",
+        videoOutline: "1. Spot waiting studies -> 2. Advance stage -> 3. Escalate blockers in Connect."
+      },
+      {
+        id: "SOP-NEX-03",
+        track: "Track B",
+        trackLabel: "Track B • Nexus & Governance",
+        title: "Peer QA Verification, Finalization & Handoff Log",
+        appliesTo: "ZoeNuru Nexus Reporting & QA Handoff",
+        duration: "4 mins",
+        steps: [
+          "Review study completeness, protocol alignment, and any QA notes prior to marking a case Finalized.",
+          "Confirm escalation flags and open Connect dispatches tied to that study ID are addressed.",
+          "Transition the study to Finalized and record the completion timestamp in the operational log.",
+          "Notify the originating facility or referring handoff channel that the study workflow is finalized."
+        ],
+        howTo: [
+          "Complete QA checks and resolve open escalation notes before marking a study Finalized.",
+          "Confirm final status and log handoff completion."
+        ],
+        videoHook: "YouTube Hook (0:00–0:18): 'Never rush the final step: our 4-point QA and handoff check before finalizing a study in ZoeNuru Nexus.'",
+        videoOutline: "1. Verify protocol & QA -> 2. Clear escalations -> 3. Mark Finalized & log handoff."
+      },
+      {
+        id: "SOP-NEX-04",
+        track: "Track B",
+        trackLabel: "Track B • Nexus & Governance",
+        title: "Digital Health Act (2023) & Data Protection Act (2019) Guardrails",
+        appliesTo: "All ZoeNuru Web, Connect & Nexus Touchpoints",
+        duration: "3 mins",
+        steps: [
+          "Enforce strict separation between public web pages/demos and protected clinical health records.",
+          "Never paste patient names, national IDs, contact numbers, or raw PHI/PII into public forms, chat dispatches, or demo queues.",
+          "Verify role authorization and purpose limitation before sharing any operational or clinical workflow data.",
+          "Report any suspected data exposure, misrouted record, or access anomaly immediately to governance leadership."
+        ],
+        howTo: [
+          "Keep patient PII/PHI out of public forms and demo tools—use synthetic IDs only.",
+          "Follow role access and privacy rules aligned with Kenya's Digital Health Act (2023) and Data Protection Act (2019)."
+        ],
+        videoHook: "Shorts Hook (0:00–0:15): 'Building or using health workflows in Kenya? Here is our golden rule on privacy and non-PII testing.'",
+        videoOutline: "1. Separate public/demo from clinical data -> 2. Use synthetic IDs -> 3. Escalate anomalies fast."
+      },
+      {
+        id: "SOP-POR-01",
+        track: "Track C",
+        trackLabel: "Track C • Portable / POCUS Field",
+        title: "Pre-Departure Kit, Power & Uplink Readiness Check",
+        appliesTo: "Portable / POCUS Field & Satellite Units",
+        duration: "5 mins",
+        steps: [
+          "Verify portable imaging unit, probes, cables, protective covers, and backup power/charging readiness before departure.",
+          "Test network connectivity / mobile uplink and confirm ZoeNuru Connect channel access.",
+          "Pack hygiene/disinfection supplies, consent/intake checklists, and non-PII study tracking sheets.",
+          "Log departure readiness in ZoeNuru Connect (Portable/POCUS Field Uplink) before leaving base."
+        ],
+        howTo: [
+          "Check battery/power, probe readiness, hygiene supplies, and network uplink before every outreach trip.",
+          "Post a departure check-in on the Field Uplink channel."
+        ],
+        videoHook: "YouTube Hook (0:00–0:20): 'Heading out for a portable ultrasound or satellite clinic day? Run this 5-minute pre-departure checklist first.'",
+        videoOutline: "1. Power & probe check -> 2. Uplink & Connect test -> 3. Hygiene kit & departure log."
+      },
+      {
+        id: "SOP-POR-02",
+        track: "Track C",
+        trackLabel: "Track C • Portable / POCUS Field",
+        title: "Point-of-Care Acquisition, Quality Check & Nexus Handoff",
+        appliesTo: "Bedside & Outreach Ultrasound / Portable Imaging",
+        duration: "5 mins",
+        steps: [
+          "Prepare the patient comfortably, explain the focused scan clearly, and observe infection-control and privacy standards.",
+          "Acquire structured diagnostic views according to the clinical protocol and verify image clarity/orientation immediately.",
+          "Tag the study accurately and route it into ZoeNuru Nexus (or stage securely if offline until connectivity returns).",
+          "Post a handoff status note in ZoeNuru Connect if urgent escalation or remote review is needed."
+        ],
+        howTo: [
+          "Capture clean protocol views, check image quality right away, and route to ZoeNuru Nexus.",
+          "If offline, stage securely and sync as soon as uplink is restored."
+        ],
+        videoHook: "Shorts Hook (0:00–0:15): 'How to hand off a bedside POCUS study cleanly so nothing gets lost between the field and reporting.'",
+        videoOutline: "1. Patient comfort & protocol views -> 2. Immediate quality check -> 3. Nexus sync & Connect note."
+      },
+      {
+        id: "SOP-POR-03",
+        track: "Track C",
+        trackLabel: "Track C • Portable / POCUS Field",
+        title: "Post-Session Debrief, Equipment Reset & Study Reconciliation",
+        appliesTo: "Portable / POCUS Field Units Post-Outreach",
+        duration: "4 mins",
+        steps: [
+          "Clean and disinfect probes and hardware per manufacturer and clinical infection-control instructions.",
+          "Recharge batteries and inspect cables/cases for wear or damage before next deployment.",
+          "Reconcile total studies acquired in the field against studies queued/finalized in ZoeNuru Nexus.",
+          "Record lessons learned and equipment notes in the post-session debrief log."
+        ],
+        howTo: [
+          "Sanitize and recharge field gear after every session, and reconcile study counts in Nexus.",
+          "Log any hardware or workflow issues for the next run."
+        ],
+        videoHook: "YouTube Hook (0:00–0:16): 'What happens after the last scan? Our post-outreach reset and study reconciliation routine.'",
+        videoOutline: "1. Disinfect & charge -> 2. Reconcile study counts -> 3. Log field takeaways."
+      },
+      {
+        id: "SOP-FND-01",
+        track: "Track D",
+        trackLabel: "Track D • Foundation, Ops & Finance",
+        title: "Radiographer & Trainee Onboarding & Mentorship Log",
+        appliesTo: "ZoeNuru Foundation & Clinical Mentorship",
+        duration: "3 mins",
+        steps: [
+          "Verify trainee/radiographer onboarding details, learning track, and supervision boundaries.",
+          "Assign structured protocol checklists and non-PII/supervised learning tasks aligned with clinical safety.",
+          "Review completed practice cases, QA feedback, and protocol adherence during mentorship check-ins.",
+          "Update trainee progression notes and milestone sign-offs consistently."
+        ],
+        howTo: [
+          "Start trainees on structured protocols with clear supervision and privacy boundaries.",
+          "Track milestones and QA feedback at regular mentorship check-ins."
+        ],
+        videoHook: "YouTube Hook (0:00–0:18): 'How ZoeNuru Foundation helps radiography students and early-career clinicians build real workflow confidence.'",
+        videoOutline: "1. Onboarding & guardrails -> 2. Structured protocols -> 3. Mentorship feedback & milestones."
+      },
+      {
+        id: "SOP-OPS-01",
+        track: "Track D",
+        trackLabel: "Track D • Foundation, Ops & Finance",
+        title: "Facility Onboarding & Commercial / Fiscal Record Hygiene",
+        appliesTo: "Hospital/Clinic Onboarding, Billing & SOP-FIN-01 Alignment",
+        duration: "4 mins",
+        steps: [
+          "Log incoming facility onboarding requests from https://zoenuru.com, Zoenurudx@gmail.com, or +254 700 479801.",
+          "Scope imaging modalities, routing workflow needs, turnaround expectations, and compliance alignment.",
+          "Complete onboarding checklist and issue clear commercial/service terms before live routing begins.",
+          "Maintain accurate service delivery logs, invoicing, and compliant fiscal records (SOP-FIN-01) for every billable cycle."
+        ],
+        howTo: [
+          "Scope facility needs, confirm workflow readiness, and align service terms before going live.",
+          "Keep billing, invoicing, and fiscal records tied to verified service logs."
+        ],
+        videoHook: "YouTube Hook (0:00–0:20): 'From first inquiry to live diagnostic routing and clean billing: how partner facilities onboard with ZoeNuru.'",
+        videoOutline: "1. Capture inquiry -> 2. Scope workflow & compliance -> 3. Go live & keep clean billing records."
+      }
+    ];
+
+    // =========================================================================
+    // RENDERING: NEXUS ROUTING QUEUE
+    // =========================================================================
+
+    function getStageBadgeClass(stageName) {
+      switch (stageName) {
+        case "Acquired":
+          return "bg-slate-100 text-slate-800 border-slate-300";
+        case "Queued for Read":
+          return "bg-cyan-50 text-cyan-800 border-cyan-200";
+        case "QA / Escalated":
+          return "bg-amber-50 text-amber-800 border-amber-200";
+        case "Finalized":
+          return "bg-emerald-50 text-emerald-800 border-emerald-200";
+        default:
+          return "bg-slate-100 text-slate-700 border-slate-200";
+      }
+    }
+
+    function getModalityBadgeClass(modality) {
+      if (modality === "CT") return "bg-indigo-50 text-indigo-800 border-indigo-200";
+      if (modality === "Ultrasound / POCUS") return "bg-teal-50 text-teal-800 border-teal-200";
+      return "bg-sky-50 text-sky-800 border-sky-200";
+    }
+
+    function renderNexusQueue() {
+      const tbody = document.getElementById("nexus-queue-tbody");
+      const filtered = studies.filter((s) => {
+        const modalityMatch = activeModalityFilter === "ALL" || s.modality === activeModalityFilter;
+        const urgentMatch = !urgentOnlyFilter || s.urgent;
+        return modalityMatch && urgentMatch;
+      });
+
+      // Update KPIs
+      document.getElementById("kpi-total-studies").textContent = String(studies.length);
+      document.getElementById("kpi-urgent-studies").textContent = String(studies.filter((s) => s.urgent).length);
+      document.getElementById("queue-count-label").textContent = `Showing ${filtered.length} of ${studies.length} studies`;
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="6" class="py-8 px-6 text-center text-sm text-slate-500">
+              No synthetic studies match the current filter. Adjust filters or click <strong>+ Add Demo Case</strong>.
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      tbody.innerHTML = filtered
+        .map((study) => {
+          const stageName = STAGES[study.stageIndex];
+          const isFinal = study.stageIndex >= STAGES.length - 1;
+          const urgentBadge = study.urgent
+            ? `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-50 text-rose-700 border border-rose-200">URGENT</span>`
+            : `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-slate-100 text-slate-600 border border-slate-200">Standard</span>`;
+
+          return `
+            <tr class="hover:bg-teal-50/30 transition">
+              <td class="py-3.5 px-4 sm:px-6">
+                <div class="font-bold text-slate-900">${escapeHtml(study.id)}</div>
+                <div class="text-xs text-slate-500">${escapeHtml(study.site)}</div>
+              </td>
+              <td class="py-3.5 px-4">
+                <span class="inline-block px-2 py-0.5 rounded-md text-xs font-semibold border ${getModalityBadgeClass(study.modality)}">${escapeHtml(study.modality)}</span>
+                <div class="text-xs text-slate-700 mt-1 font-medium">${escapeHtml(study.protocol)}</div>
+              </td>
+              <td class="py-3.5 px-4">
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-bold border ${getStageBadgeClass(stageName)}">
+                  ${escapeHtml(stageName)}
+                </span>
+                <div class="text-[11px] text-slate-400 mt-1">Step ${study.stageIndex + 1} of ${STAGES.length}</div>
+              </td>
+              <td class="py-3.5 px-4">
+                <button
+                  type="button"
+                  onclick="toggleStudyUrgency('${escapeAttr(study.id)}')"
+                  title="Toggle urgency flag"
+                  class="cursor-pointer focus:outline-none"
+                >
+                  ${urgentBadge}
+                </button>
+              </td>
+              <td class="py-3.5 px-4 text-xs text-slate-500 font-medium">
+                ${escapeHtml(study.updatedAt)}
+              </td>
+              <td class="py-3.5 px-4 sm:px-6 text-right">
+                <div class="inline-flex items-center gap-1.5">
+                  <button
+                    type="button"
+                    onclick="advanceSingleStudy('${escapeAttr(study.id)}')"
+                    ${isFinal ? "disabled" : ""}
+                    class="px-3 py-1.5 rounded-lg text-xs font-semibold transition ${
+                      isFinal
+                        ? "bg-slate-100 text-slate-400 cursor-not-allowed"
+                        : "bg-teal-800 hover:bg-teal-900 text-white cursor-pointer"
+                    }"
+                  >
+                    ${isFinal ? "Finalized" : "Advance"}
+                  </button>
+                </div>
+              </td>
+            </tr>
+          `;
+        })
+        .join("");
+    }
+
+    function advanceSingleStudy(studyId) {
+      const target = studies.find((s) => s.id === studyId);
+      if (!target) return;
+      if (target.stageIndex < STAGES.length - 1) {
+        target.stageIndex += 1;
+        target.updatedAt = formatTimeNow();
+        const nextStage = STAGES[target.stageIndex];
+        pushConnectEvent(
+          "Facility PACS Bridge",
+          "Nexus Router",
+          target.id,
+          target.urgent ? "Urgent Escalation" : "Routine Handoff",
+          `Study ${target.id} (${target.modality}) progressed to stage: ${nextStage}.`
+        );
+        renderNexusQueue();
+      }
+    }
+
+    function advanceNextEligibleStudy() {
+      const candidate =
+        studies.find((s) => s.urgent && s.stageIndex < STAGES.length - 1) ||
+        studies.find((s) => s.stageIndex < STAGES.length - 1);
+
+      if (candidate) {
+        advanceSingleStudy(candidate.id);
+      } else {
+        // Cycle oldest finalized study back to Acquired so live demo remains continuous
+        const recycled = studies[0];
+        if (recycled) {
+          recycled.stageIndex = 0;
+          recycled.updatedAt = formatTimeNow();
+          pushConnectEvent(
+            "Facility PACS Bridge",
+            "Nexus Simulator",
+            recycled.id,
+            "Routine Handoff",
+            `Recycled synthetic study ${recycled.id} back to Acquired for continuous queue testing.`
+          );
+          renderNexusQueue();
+        }
+      }
+    }
+
+    function toggleStudyUrgency(studyId) {
+      const target = studies.find((s) => s.id === studyId);
+      if (!target) return;
+      target.urgent = !target.urgent;
+      target.updatedAt = formatTimeNow();
+      pushConnectEvent(
+        "Teleradiology Escalation",
+        "Duty Coordinator",
+        target.id,
+        target.urgent ? "Urgent Escalation" : "Routine Handoff",
+        `${target.id} urgency set to ${target.urgent ? "URGENT" : "Standard"}.`
+      );
+      renderNexusQueue();
+    }
+
+    function startLiveSimulation() {
+      stopLiveSimulation();
+      simIntervalId = window.setInterval(() => {
+        if (isLiveSimulationOn) {
+          advanceNextEligibleStudy();
+        }
+      }, 6500);
+    }
+
+    function stopLiveSimulation() {
+      if (simIntervalId !== null) {
+        window.clearInterval(simIntervalId);
+        simIntervalId = null;
+      }
+    }
+
+    // =========================================================================
+    // RENDERING: ZOENURU CONNECT LIVE STREAM
+    // =========================================================================
+
+    function pushConnectEvent(channel, sender, ref, tag, text) {
+      if (!connectChannels[channel]) connectChannels[channel] = [];
+      connectChannels[channel].unshift({
+        time: formatTimeNow(),
+        sender: sender || "Nexus Operator",
+        ref: ref || "GENERAL",
+        tag: tag || "Routine Handoff",
+        text
+      });
+      if (connectChannels[channel].length > 40) {
+        connectChannels[channel].pop();
+      }
+      if (channel === activeConnectChannel) {
+        renderConnectFeed();
+      }
+    }
+
+    function getDispatchTagStyle(tag) {
+      if (tag === "Urgent Escalation") return "bg-rose-50 text-rose-700 border-rose-200";
+      if (tag === "QA Check") return "bg-amber-50 text-amber-800 border-amber-200";
+      if (tag === "Onboarding Dispatch") return "bg-cyan-50 text-cyan-800 border-cyan-200";
+      return "bg-teal-50 text-teal-800 border-teal-200";
+    }
+
+    function renderConnectFeed() {
+      document.getElementById("active-channel-title").textContent = activeConnectChannel;
+      const feedEl = document.getElementById("connect-feed");
+      const events = connectChannels[activeConnectChannel] || [];
+
+      if (events.length === 0) {
+        feedEl.innerHTML = `
+          <div class="p-6 rounded-xl border border-dashed border-slate-300 text-center text-xs text-slate-500">
+            No events currently displayed on <strong>${escapeHtml(activeConnectChannel)}</strong>. Send a dispatch below or click <strong>Send Quick Acknowledgment</strong>.
+          </div>
+        `;
+        return;
+      }
+
+      feedEl.innerHTML = events
+        .map(
+          (ev) => `
+          <article class="p-3.5 rounded-xl border border-slate-200 bg-slate-50/60 hover:bg-white transition">
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="font-bold text-slate-900">${escapeHtml(ev.sender)}</span>
+                <span class="px-2 py-0.5 rounded-md bg-slate-200/80 text-slate-700 font-semibold text-[11px]">${escapeHtml(ev.ref)}</span>
+                <span class="px-2 py-0.5 rounded-full border text-[11px] font-semibold ${getDispatchTagStyle(ev.tag)}">${escapeHtml(ev.tag)}</span>
+              </div>
+              <span class="text-[11px] text-slate-400 font-medium">${escapeHtml(ev.time)}</span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-700 mt-1.5 leading-relaxed">${escapeHtml(ev.text)}</p>
+          </article>
+        `
+        )
+        .join("");
+    }
+
+    // =========================================================================
+    // RENDERING: 13-SOP HOW-TO & YOUTUBE SCRIPT LIBRARY
+    // =========================================================================
+
+    function renderSops() {
+      const query = document.getElementById("sop-search-input").value.trim().toLowerCase();
+      const track = document.getElementById("sop-track-select").value;
+      const container = document.getElementById("sop-cards-container");
+
+      const matches = sopsData.filter((sop) => {
+        const trackMatch = track === "ALL" || sop.track === track;
+        const textMatch =
+          !query ||
+          sop.id.toLowerCase().includes(query) ||
+          sop.title.toLowerCase().includes(query) ||
+          sop.appliesTo.toLowerCase().includes(query) ||
+          sop.steps.some((st) => st.toLowerCase().includes(query)) ||
+          sop.videoHook.toLowerCase().includes(query);
+        return trackMatch && textMatch;
+      });
+
+      if (matches.length === 0) {
+        container.innerHTML = `
+          <div class="md:col-span-2 p-8 rounded-xl border border-dashed border-slate-300 text-center text-sm text-slate-500">
+            No SOP matched "<strong>${escapeHtml(query)}</strong>" in ${escapeHtml(track)}. Try clearing search or selecting All 4 Tracks.
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = matches
+        .map((sop) => {
+          const stepsHtml = sop.steps
+            .map(
+              (step, idx) =>
+                `<li class="flex gap-2.5 text-xs sm:text-[13px] text-slate-700 leading-relaxed">
+                  <span class="w-5 h-5 rounded-full bg-teal-100 text-teal-900 font-bold text-[11px] flex items-center justify-center shrink-0 mt-0.5">${idx + 1}</span>
+                  <span>${escapeHtml(step)}</span>
+                </li>`
+            )
+            .join("");
+
+          const howToHtml = sop.howTo
+            .map((line) => `<li class="text-xs text-teal-950 font-medium">&bull; ${escapeHtml(line)}</li>`)
+            .join("");
+
+          return `
+            <article class="rounded-2xl border border-slate-200 bg-white p-5 flex flex-col justify-between shadow-xs hover:border-teal-300 transition">
+              <div>
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                  <div class="flex items-center gap-2">
+                    <span class="px-2.5 py-0.5 rounded-md bg-teal-900 text-white text-xs font-bold">${escapeHtml(sop.id)}</span>
+                    <span class="text-xs font-semibold text-teal-700">${escapeHtml(sop.trackLabel)}</span>
+                  </div>
+                  <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600">${escapeHtml(sop.duration)}</span>
+                </div>
+
+                <h3 class="text-base sm:text-lg font-bold text-slate-900">${escapeHtml(sop.title)}</h3>
+                <p class="text-xs text-slate-500 mt-0.5 mb-3.5">Scope: ${escapeHtml(sop.appliesTo)}</p>
+
+                <!-- Minute-by-Minute Steps -->
+                <div class="mb-4">
+                  <h4 class="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-2">Minute-by-Minute SOP Steps</h4>
+                  <ol class="space-y-2">${stepsHtml}</ol>
+                </div>
+
+                <!-- Website How-To Card -->
+                <div class="p-3 rounded-xl bg-teal-50/80 border border-teal-200/80 mb-3.5">
+                  <h4 class="text-[11px] font-bold uppercase tracking-wider text-teal-900 mb-1.5">Website "How-To" Summary</h4>
+                  <ul class="space-y-1">${howToHtml}</ul>
+                </div>
+
+                <!-- YouTube / Shorts Script Hook -->
+                <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                  <h4 class="text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1">YouTube / Shorts Training Script</h4>
+                  <p class="text-xs font-semibold text-slate-800">${escapeHtml(sop.videoHook)}</p>
+                  <p class="text-xs text-slate-600 mt-1">${escapeHtml(sop.videoOutline)}</p>
+                </div>
+              </div>
+
+              <div class="mt-4 pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
+                <span class="text-[11px] text-slate-400">Kenya Digital Health &amp; Data Protection aligned</span>
+                <button
+                  type="button"
+                  onclick="copySopScript('${escapeAttr(sop.id)}')"
+                  class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-teal-900 text-white text-xs font-semibold transition cursor-pointer"
+                >
+                  Copy SOP &amp; Video Script
+                </button>
+              </div>
+            </article>
+          `;
+        })
+        .join("");
+    }
+
+    function copySopScript(sopId) {
+      const sop = sopsData.find((item) => item.id === sopId);
+      if (!sop) return;
+
+      const formatted = [
+        `${sop.id}: ${sop.title} (${sop.trackLabel})`,
+        `Scope: ${sop.appliesTo}`,
+        "",
+        "Minute-by-Minute Steps:",
+        ...sop.steps.map((s, i) => `${i + 1}. ${s}`),
+        "",
+        "Website How-To:",
+        ...sop.howTo.map((h) => `- ${h}`),
+        "",
+        "YouTube / Shorts Script:",
+        sop.videoHook,
+        sop.videoOutline
+      ].join("\n");
+
+      copyTextFallback(formatted, `${sop.id} SOP & video script copied.`);
+    }
+
+    function copyTextFallback(text, successMsg) {
+      try {
+        const tempArea = document.createElement("textarea");
+        tempArea.value = text;
+        tempArea.setAttribute("readonly", "");
+        tempArea.style.position = "absolute";
+        tempArea.style.left = "-9999px";
+        document.body.appendChild(tempArea);
+        tempArea.select();
+        document.execCommand("copy");
+        document.body.removeChild(tempArea);
+        showToast(successMsg || "Copied to clipboard.");
+      } catch (err) {
+        showToast("Unable to copy automatically in this browser view.");
+      }
+    }
+
+    // =========================================================================
+    // EVENT BINDINGS & UTILITIES
+    // =========================================================================
+
+    function formatTimeNow() {
+      const now = new Date();
+      return now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById("toast-box");
+      const msgEl = document.getElementById("toast-message");
+      msgEl.textContent = message;
+      toast.classList.remove("hidden");
+      window.clearTimeout(showToast._timer);
+      showToast._timer = window.setTimeout(() => {
+        toast.classList.add("hidden");
+      }, 2800);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function escapeAttr(str) {
+      return String(str).replace(/'/g, "\\'").replace(/"/g, "&quot;");
+    }
+
+    function bindEvents() {
+      // Simulation toggle
+      document.getElementById("toggle-sim-btn").addEventListener("click", () => {
+        isLiveSimulationOn = !isLiveSimulationOn;
+        const btnLabel = document.getElementById("sim-btn-label");
+        const kpiStatus = document.getElementById("kpi-connect-status");
+        const dot = document.getElementById("sim-indicator");
+        const toggleBtn = document.getElementById("toggle-sim-btn");
+
+        if (isLiveSimulationOn) {
+          btnLabel.textContent = "Live Simulation: ON";
+          kpiStatus.textContent = "LIVE STREAMING";
+          kpiStatus.className = "text-sm font-bold text-emerald-700 mt-1.5 block";
+          dot.classList.add("live-dot");
+          toggleBtn.className = "inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold shadow-sm transition cursor-pointer";
+          startLiveSimulation();
+          showToast("Live Nexus simulation resumed.");
+        } else {
+          btnLabel.textContent = "Live Simulation: PAUSED";
+          kpiStatus.textContent = "MANUAL MODE";
+          kpiStatus.className = "text-sm font-bold text-amber-700 mt-1.5 block";
+          dot.classList.remove("live-dot");
+          toggleBtn.className = "inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs sm:text-sm font-semibold shadow-sm transition cursor-pointer";
+          stopLiveSimulation();
+          showToast("Live Nexus simulation paused.");
+        }
+      });
+
+      // Step next study manually
+      document.getElementById("step-sim-btn").addEventListener("click", () => {
+        advanceNextEligibleStudy();
+      });
+
+      // Toggle Add Demo Case panel
+      document.getElementById("open-add-study-btn").addEventListener("click", () => {
+        const panel = document.getElementById("add-study-panel");
+        panel.classList.toggle("hidden");
+        if (!panel.classList.contains("hidden")) {
+          document.getElementById("demo-case-id").value = `SYN-ZN-${Math.floor(200 + Math.random() * 799)}`;
+          document.getElementById("demo-case-id").focus();
+        }
+      });
+
+      // Submit new synthetic study
+      document.getElementById("add-study-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const rawId = document.getElementById("demo-case-id").value.trim() || `SYN-ZN-${Math.floor(200 + Math.random() * 799)}`;
+        const modality = document.getElementById("demo-modality").value;
+        const site = document.getElementById("demo-site").value.trim() || "Partner Diagnostic Node";
+        const protocol = document.getElementById("demo-protocol").value.trim() || "Standard Diagnostic Study";
+        const urgent = document.getElementById("demo-urgent").checked;
+
+        const newStudy = {
+          id: rawId,
+          modality,
+          site,
+          protocol,
+          stageIndex: 0,
+          urgent,
+          updatedAt: formatTimeNow()
+        };
+
+        studies.unshift(newStudy);
+        pushConnectEvent(
+          "Facility PACS Bridge",
+          "Intake Operator",
+          newStudy.id,
+          urgent ? "Urgent Escalation" : "Routine Handoff",
+          `Synthetic study ${newStudy.id} (${modality}) queued from ${site} under protocol "${protocol}".`
+        );
+        renderNexusQueue();
+        document.getElementById("demo-form-feedback").textContent = `Added synthetic study ${newStudy.id} to Acquired stage.`;
+        document.getElementById("demo-protocol").value = "";
+        document.getElementById("demo-urgent").checked = false;
+      });
+
+      // Modality filters
+      document.querySelectorAll(".modality-filter-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeModalityFilter = btn.getAttribute("data-modality");
+          document.querySelectorAll(".modality-filter-btn").forEach((b) => {
+            const active = b.getAttribute("data-modality") === activeModalityFilter;
+            b.className = active
+              ? "modality-filter-btn px-3 py-1 rounded-lg text-xs font-semibold bg-teal-800 text-white transition cursor-pointer"
+              : "modality-filter-btn px-3 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer";
+          });
+          renderNexusQueue();
+        });
+      });
+
+      // Urgent only checkbox
+      document.getElementById("urgent-only-checkbox").addEventListener("change", (e) => {
+        urgentOnlyFilter = e.target.checked;
+        renderNexusQueue();
+      });
+
+      // Connect channel switcher
+      document.querySelectorAll(".connect-channel-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeConnectChannel = btn.getAttribute("data-channel");
+          document.querySelectorAll(".connect-channel-btn").forEach((b) => {
+            const selected = b.getAttribute("data-channel") === activeConnectChannel;
+            if (selected) {
+              b.className = "connect-channel-btn w-full text-left p-3.5 rounded-xl border bg-teal-800 text-white border-teal-800 shadow-sm transition cursor-pointer";
+              const desc = b.querySelector("p");
+              if (desc) desc.className = "text-xs text-teal-100 mt-1";
+            } else {
+              b.className = "connect-channel-btn w-full text-left p-3.5 rounded-xl border bg-white text-slate-800 border-slate-200 hover:border-teal-400 transition cursor-pointer";
+              const desc = b.querySelector("p");
+              if (desc) desc.className = "text-xs text-slate-500 mt-1";
+            }
+          });
+          renderConnectFeed();
+        });
+      });
+
+      // Quick acknowledgment button
+      document.getElementById("send-ack-btn").addEventListener("click", () => {
+        pushConnectEvent(
+          activeConnectChannel,
+          "ZoeNuru Connect ACK",
+          "ACK-LIVE",
+          "Routine Handoff",
+          `Acknowledgment logged on ${activeConnectChannel} (Zoenurudx@gmail.com / +254 700 479801).`
+        );
+      });
+
+      // Clear channel view button
+      document.getElementById("clear-channel-btn").addEventListener("click", () => {
+        connectChannels[activeConnectChannel] = [];
+        renderConnectFeed();
+      });
+
+      // Dispatch form submission
+      document.getElementById("connect-dispatch-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const sender = document.getElementById("dispatch-sender").value.trim() || "Duty Operator";
+        const ref = document.getElementById("dispatch-ref").value.trim() || "SYN-ZN-LIVE";
+        const tag = document.getElementById("dispatch-priority").value;
+        const msgInput = document.getElementById("dispatch-message");
+        const text = msgInput.value.trim();
+        if (!text) return;
+
+        pushConnectEvent(activeConnectChannel, sender, ref, tag, text);
+        msgInput.value = "";
+        showToast(`Dispatched to ${activeConnectChannel}.`);
+      });
+
+      // SOP search and track filter
+      document.getElementById("sop-search-input").addEventListener("input", renderSops);
+      document.getElementById("sop-track-select").addEventListener("change", renderSops);
+    }
+
+    // Initialize application
+    window.addEventListener("DOMContentLoaded", () => {
+      bindEvents();
+      renderNexusQueue();
+      renderConnectFeed();
+      renderSops();
+      startLiveSimulation();
+    });
+  </script>
+</body>
+</html>
