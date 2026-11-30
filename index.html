@@ -4,10 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ZoeNuru Diagnostics | Diagnostic Imaging, Teleradiology &amp; ZoeNuru Academy</title>
-  <meta name="description" content="ZoeNuru Diagnostics provides point-of-care ultrasound (POCUS), vascular Doppler, teleradiology workflows, partner SLAs, and ZoeNuru Academy courses across Foundation, Intermediate, and Advanced levels." />
+  <meta name="description" content="ZoeNuru Diagnostics delivers point-of-care ultrasound (POCUS), vascular Doppler, teleradiology workflows, partner SLAs, agreed-rate invoicing, and multi-level ZoeNuru Academy courses." />
   <link rel="canonical" href="https://zoenuru.com/" />
   <meta property="og:title" content="ZoeNuru Diagnostics — Imaging, Teleradiology &amp; ZoeNuru Academy" />
-  <meta property="og:description" content="Diagnostic imaging, teleradiology workflows, partner SLAs, master service rates, and ZoeNuru Academy courses." />
+  <meta property="og:description" content="Diagnostic imaging, teleradiology workflows, partner SLAs, agreed-rate invoicing, and ZoeNuru Academy courses across Foundation, Intermediate, and Advanced levels." />
   <meta property="og:url" content="https://zoenuru.com/" />
   <meta property="og:type" content="website" />
 
@@ -161,7 +161,7 @@
       margin-bottom: 18px;
       box-shadow: 0 2px 6px rgba(11,79,82,0.04);
     }
-    .card h2, .card h3 { margin-top: 0; color: var(--teal-dark); }
+    .card h2, .card h3, .card h4 { margin-top: 0; color: var(--teal-dark); }
     .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
     .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
     .badge {
@@ -183,7 +183,8 @@
     }
     .btn.gold { background: var(--gold); color: #1a1405; }
     .btn.outline { background: #fff; color: var(--teal-dark); border: 1px solid var(--teal-dark); }
-    .cert-sheet, .sla-sheet {
+    .btn.small { padding: 6px 10px; font-size: 0.8rem; }
+    .cert-sheet, .sla-sheet, .inv-sheet {
       border: 6px double var(--teal-dark);
       outline: 2px solid var(--gold);
       outline-offset: -12px;
@@ -196,6 +197,9 @@
     .cert-name { font-size: 1.5rem; font-weight: 800; color: #102a2c; border-bottom: 2px solid var(--gold); display: inline-block; padding: 4px 24px; margin: 10px 0; }
     .cert-meta, .sig-grid { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px; margin-top: 22px; padding-top: 14px; border-top: 1px solid var(--border); font-size: 0.85rem; text-align: left; }
     .sig-box { flex: 1 1 260px; border: 1px dashed #9fb4b8; border-radius: 8px; padding: 12px; background: #fff; }
+    .totals-box { max-width: 360px; margin-left: auto; margin-top: 14px; font-size: 0.92rem; }
+    .totals-row { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid var(--border); }
+    .totals-row.grand { font-weight: 800; font-size: 1.05rem; color: var(--teal-dark); border-bottom: 2px solid var(--teal-dark); }
     .notice {
       background: var(--gold-light); border-left: 4px solid var(--gold);
       padding: 12px 14px; border-radius: 6px; font-size: 0.88rem; margin: 12px 0;
@@ -210,10 +214,11 @@
       body { background: #fff; }
       .container { margin: 0; padding: 0; max-width: 100%; }
       .section { display: none !important; }
-      #academy.print-target, #partners.print-target { display: block !important; }
+      #academy.print-target, #partners.print-target, #invoices.print-target { display: block !important; }
       #academy.print-target .card:not(#cert-card),
-      #partners.print-target .card:not(#sla-card) { display: none !important; }
-      #cert-card, #sla-card { border: none; box-shadow: none; padding: 0; }
+      #partners.print-target .card:not(#sla-card),
+      #invoices.print-target .card:not(#inv-card) { display: none !important; }
+      #cert-card, #sla-card, #inv-card { border: none; box-shadow: none; padding: 0; }
     }
   </style>
 </head>
@@ -238,7 +243,8 @@
     <nav>
       <button class="tab-btn active" onclick="showTab('services', this)">Services &amp; Rates</button>
       <button class="tab-btn" onclick="showTab('academy', this)">ZoeNuru Academy</button>
-      <button class="tab-btn" onclick="showTab('partners', this)">Partner SLA &amp; Network</button>
+      <button class="tab-btn" onclick="showTab('partners', this)">Partner SLA</button>
+      <button class="tab-btn" onclick="showTab('invoices', this)">Agreed-Rate Invoices</button>
       <button class="tab-btn" onclick="showTab('onboarding', this)">Onboarding &amp; PACS</button>
     </nav>
   </header>
@@ -266,7 +272,7 @@
           </tbody>
         </table>
         <div class="notice">
-          <strong>Booking &amp; Fiscal Notice:</strong> Online schedule inquiries generate a non-fiscal booking reference. Official tax invoices and receipts are issued exclusively via KRA eTIMS upon service confirmation.
+          <strong>Booking &amp; Fiscal Notice:</strong> Online schedule inquiries generate a non-fiscal booking reference. Official tax invoices and receipts are issued via KRA eTIMS upon service confirmation.
         </div>
       </div>
 
@@ -353,29 +359,22 @@
         </div>
       </div>
 
-      <!-- INTERACTIVE COMPETENCY QUIZ -->
+      <!-- MODULE-ADAPTIVE COMPETENCY QUIZ -->
       <div class="card no-print">
-        <h3>ZoeNuru Academy Competency Assessment (Pass Mark: 80% to Generate Certificate)</h3>
-        <label>1. When evaluating a deep hepatic lesion on abdominal ultrasound where near-field echoes are overly bright and deep tissue appears attenuated, what is the priority adjustment?</label>
-        <select id="q1">
-          <option value="0">Increase overall gain to maximum without changing frequency</option>
-          <option value="1">Lower transducer frequency, place the focal zone at target depth, and adjust TGC curve</option>
-          <option value="0">Switch immediately to high-frequency linear probe (12 MHz)</option>
+        <h3>ZoeNuru Academy Module Assessment (Pass Mark: 80% to Generate Certificate)</h3>
+        <label>Select Course Module to Assess</label>
+        <select id="courseSelect" onchange="loadModuleQuiz()">
+          <option value="ZA-101">ZA-101: Imaging Foundations &amp; Radiation/MR Safety (Tier 1 — Foundation)</option>
+          <option value="ZA-102" selected>ZA-102: Ultrasound Physics, Knobology &amp; Sweep Planes (Tier 1 — Foundation)</option>
+          <option value="ZA-103">ZA-103: Routine Radiography Positioning &amp; Critique (Tier 1 — Foundation)</option>
+          <option value="ZA-201">ZA-201: Clinical Ultrasound &amp; Structured Reporting (Tier 2 — Intermediate)</option>
+          <option value="ZA-202">ZA-202: Cross-Sectional &amp; MRI Sequences/Artifacts (Tier 2 — Intermediate)</option>
+          <option value="ZA-203">ZA-203: Orthanc PACS, DICOM Routing &amp; Teleradiology (Tier 2 — Intermediate)</option>
+          <option value="ZA-301">ZA-301: Vascular Doppler &amp; Complex Case Protocols (Tier 3 — Advanced)</option>
+          <option value="ZA-302">ZA-302: Clinical Supervision, SoR-Style Reflection &amp; Governance (Tier 3 — Advanced)</option>
         </select>
 
-        <label>2. Under Kenya's Data Protection Act (2019) and ethical radiography/teleradiology practice, how must DICOM studies and AI-assisted findings be handled?</label>
-        <select id="q2">
-          <option value="0">Share unencrypted patient screenshots on public social groups for informal opinions</option>
-          <option value="0">Allow AI software to issue final autonomous diagnostic reports without human sign-off</option>
-          <option value="1">Route authorized/secure DICOM studies with licensed specialist sign-off and clinical accountability</option>
-        </select>
-
-        <label>3. Before finalizing a suspected gallstone or renal calculus on POCUS, what sonographic step rules out bowel-gas or edge artifacts?</label>
-        <select id="q3">
-          <option value="1">Interrogate the structure in two orthogonal planes and verify clean posterior acoustic shadowing</option>
-          <option value="0">Measure in a single longitudinal freeze-frame only</option>
-          <option value="0">Turn off harmonic imaging and increase mechanical index</option>
-        </select>
+        <div id="moduleQuizContainer"></div>
 
         <div class="grid-2">
           <div>
@@ -387,17 +386,6 @@
             <input id="learnerCadre" type="text" placeholder="e.g., Diagnostic Radiographer / Reg. No." />
           </div>
         </div>
-        <label>Select Course Completed</label>
-        <select id="courseSelect">
-          <option value="ZA-101: Imaging Foundations & Radiation/MR Safety (Tier 1 — Foundation)">ZA-101: Imaging Foundations &amp; Radiation/MR Safety (Tier 1 — Foundation)</option>
-          <option value="ZA-102: Ultrasound Physics, Knobology & Sweep Planes (Tier 1 — Foundation)">ZA-102: Ultrasound Physics, Knobology &amp; Sweep Planes (Tier 1 — Foundation)</option>
-          <option value="ZA-103: Routine Radiography Positioning & Critique (Tier 1 — Foundation)">ZA-103: Routine Radiography Positioning &amp; Critique (Tier 1 — Foundation)</option>
-          <option value="ZA-201: Clinical Ultrasound & Structured Reporting (Tier 2 — Intermediate)">ZA-201: Clinical Ultrasound &amp; Structured Reporting (Tier 2 — Intermediate)</option>
-          <option value="ZA-202: Cross-Sectional & MRI Sequences/Artifacts (Tier 2 — Intermediate)">ZA-202: Cross-Sectional &amp; MRI Sequences/Artifacts (Tier 2 — Intermediate)</option>
-          <option value="ZA-203: Orthanc PACS, DICOM Routing & Teleradiology (Tier 2 — Intermediate)">ZA-203: Orthanc PACS, DICOM Routing &amp; Teleradiology (Tier 2 — Intermediate)</option>
-          <option value="ZA-301: Vascular Doppler & Complex Case Protocols (Tier 3 — Advanced)">ZA-301: Vascular Doppler &amp; Complex Case Protocols (Tier 3 — Advanced)</option>
-          <option value="ZA-302: Clinical Supervision, Reflection & Governance (Tier 3 — Advanced)">ZA-302: Clinical Supervision, Reflection &amp; Governance (Tier 3 — Advanced)</option>
-        </select>
 
         <button class="btn gold" onclick="gradeAndIssueCert()">Submit Assessment &amp; Generate Certificate</button>
         <p id="quizFeedback" style="font-weight:600; margin-top:10px;"></p>
@@ -440,12 +428,12 @@
       </div>
     </section>
 
-    <!-- TAB 3: PARTNER SLA & NETWORK DISTRIBUTION -->
+    <!-- TAB 3: PARTNER SLA -->
     <section id="partners" class="section">
       <div class="card no-print">
         <span class="badge gold">Partner Onboarding, Verification &amp; Network Distribution</span>
         <h2>Partner SLA Intake &amp; Agreement Generator</h2>
-        <p>Partners enter their organization and offering details below to generate a printable <strong>ZoeNuru Diagnostics Service Level Agreement (SLA)</strong> draft (`ZN-SLA-2026-XXXX`). Final execution and network listing activation occur after document verification and counter-signature.</p>
+        <p>Partners enter their organization and offering details below to generate a printable <strong>ZoeNuru Diagnostics Service Level Agreement (SLA)</strong> draft (<code>ZN-SLA-2026-XXX</code>). Final execution and network listing activation occur after document verification and counter-signature.</p>
 
         <div class="grid-2">
           <div>
@@ -477,7 +465,7 @@
           </div>
           <div>
             <label>Commercial / Settlement Terms Summary</label>
-            <input id="pTerms" type="text" placeholder="e.g., Per-scan fee / agreed revenue split / net-14 settlement" />
+            <input id="pTerms" type="text" placeholder="e.g., Agreed KES rate / commission split / 14-day settlement" />
           </div>
         </div>
 
@@ -552,7 +540,104 @@
       </div>
     </section>
 
-    <!-- TAB 4: ONBOARDING & PACS -->
+    <!-- TAB 4: AGREED-RATE INVOICES -->
+    <section id="invoices" class="section">
+      <div class="card no-print">
+        <span class="badge gold">Agreed-Rate Billing &amp; Settlement</span>
+        <h2>Partner / Client Invoice Generator (KES)</h2>
+        <p>Build an itemized billing statement at agreed contract rates, link it to an SLA reference, and print or save as PDF.</p>
+
+        <div class="grid-3">
+          <div>
+            <label>Billed To (Partner Facility / Client)</label>
+            <input id="invClient" type="text" placeholder="e.g., Partner Clinic / Facility Name" />
+          </div>
+          <div>
+            <label>Linked SLA Reference</label>
+            <input id="invSlaRef" type="text" placeholder="e.g., ZN-SLA-2026-101" />
+          </div>
+          <div>
+            <label>Payment Terms / Due Date</label>
+            <input id="invTerms" type="text" placeholder="e.g., Due within 14 days (M-Pesa / Bank)" />
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <div>
+            <label>Item / Procedure Description</label>
+            <input id="itemDesc" type="text" placeholder="e.g., Obstetric Ultrasound (Agreed Rate)" />
+          </div>
+          <div>
+            <label>Quantity / Volume</label>
+            <input id="itemQty" type="number" min="1" value="1" />
+          </div>
+          <div>
+            <label>Agreed Unit Rate (KES)</label>
+            <input id="itemRate" type="number" min="0" step="1" placeholder="1500" />
+          </div>
+        </div>
+        <button class="btn outline" onclick="addInvoiceItem()">+ Add Line Item</button>
+
+        <div class="grid-2" style="margin-top:14px;">
+          <div>
+            <label>Adjustment / Network Fee / Discount (KES, optional)</label>
+            <input id="invAdj" type="number" step="1" value="0" oninput="renderInvoice()" />
+          </div>
+          <div>
+            <label>Adjustment Note (e.g., Agreed Partner Rebate / Fee)</label>
+            <input id="invAdjNote" type="text" placeholder="e.g., Agreed SLA volume adjustment" oninput="renderInvoice()" />
+          </div>
+        </div>
+
+        <button class="btn gold" onclick="refreshInvoiceHeader()">Update Invoice Details</button>
+      </div>
+
+      <!-- PRINTABLE INVOICE -->
+      <div class="card" id="inv-card">
+        <div class="inv-sheet">
+          <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; border-bottom:2px solid var(--teal-dark); padding-bottom:12px;">
+            <div>
+              <div style="font-size:1.25rem; font-weight:800; color:var(--teal-dark);">ZOENURU DIAGNOSTICS</div>
+              <div style="font-size:0.82rem; color:var(--muted);">zoenuru.com | zoenuru.co.ke | hr@zoenuru.co.ke | +254 700 479801</div>
+              <div style="font-size:0.82rem; color:var(--muted);">Thika &amp; Maguguni Corridor, Kiambu County, Kenya</div>
+            </div>
+            <div style="text-align:right; font-size:0.86rem;">
+              <div style="font-size:1.15rem; font-weight:800; color:var(--gold);">PARTNER / SERVICE INVOICE</div>
+              <div><strong>Invoice No.:</strong> <span id="invNo">ZN-INV-2026-101</span></div>
+              <div><strong>Date:</strong> <span id="invDate">December 1, 2026</span></div>
+              <div><strong>SLA Ref.:</strong> <span id="invOutSla">ZN-SLA-2026-001</span></div>
+            </div>
+          </div>
+
+          <p style="margin-top:14px; font-size:0.9rem;">
+            <strong>Billed To:</strong> <span id="invOutClient">[Partner Facility / Client Name]</span><br/>
+            <strong>Payment Terms:</strong> <span id="invOutTerms">As per agreed SLA schedule</span>
+          </p>
+
+          <table>
+            <thead>
+              <tr><th>#</th><th>Item / Agreed Service</th><th>Qty</th><th>Agreed Rate (KES)</th><th>Line Total (KES)</th><th>Action</th></tr>
+            </thead>
+            <tbody id="invItemsBody"></tbody>
+          </table>
+
+          <div class="totals-box">
+            <div class="totals-row"><span>Subtotal:</span><span>KES <strong id="invSubtotal">0</strong></span></div>
+            <div class="totals-row"><span>Adjustment (<span id="invOutAdjNote">None</span>):</span><span>KES <strong id="invOutAdj">0</strong></span></div>
+            <div class="totals-row grand"><span>Total Payable:</span><span>KES <span id="invTotal">0</span></span></div>
+          </div>
+
+          <p style="font-size:0.78rem; color:var(--muted); margin-top:18px; margin-bottom:0;">
+            <strong>Billing &amp; Fiscal Note:</strong> Prepared under agreed commercial terms with ZoeNuru Diagnostics. Official fiscal tax invoices/receipts where applicable are issued via KRA eTIMS.
+          </p>
+        </div>
+        <div class="no-print" style="margin-top:14px;">
+          <button class="btn" onclick="printSection('invoices')">Print / Save Invoice as PDF</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: ONBOARDING & PACS -->
     <section id="onboarding" class="section">
       <div class="card">
         <span class="badge">4-Stage Deployment Pipeline</span>
@@ -563,9 +648,9 @@
             <tr><th>Stage</th><th>Gate / Requirement</th><th>Verification Owner</th><th>Status</th></tr>
           </thead>
           <tbody>
-            <tr><td><strong>Stage 1</strong></td><td>Credentials/business registration, compliance undertaking &amp; SLA submission</td><td>HR &amp; Ops (`hr@zoenuru.co.ke`)</td><td><input type="checkbox" /></td></tr>
-            <tr><td><strong>Stage 2</strong></td><td>Completion of Tier 1/2 modules (&ge;80% score) &amp; ZoeNuru Academy Certificate</td><td>ZoeNuru Academy</td><td><input type="checkbox" /></td></tr>
-            <tr><td><strong>Stage 3</strong></td><td>Orthanc PACS / workflow test (`C-ECHO`, `C-STORE`, `StudyInstanceUID` &amp; reporting)</td><td>Lead Radiographer</td><td><input type="checkbox" /></td></tr>
+            <tr><td><strong>Stage 1</strong></td><td>Credentials/business registration, compliance undertaking &amp; SLA submission</td><td>HR &amp; Ops (<code>hr@zoenuru.co.ke</code>)</td><td><input type="checkbox" /></td></tr>
+            <tr><td><strong>Stage 2</strong></td><td>Completion of Tier 1/2/3 module (&ge;80% score) &amp; ZoeNuru Academy Certificate</td><td>ZoeNuru Academy</td><td><input type="checkbox" /></td></tr>
+            <tr><td><strong>Stage 3</strong></td><td>Orthanc PACS / workflow test (<code>C-ECHO</code>, <code>C-STORE</code>, <code>StudyInstanceUID</code> &amp; reporting)</td><td>Lead Radiographer</td><td><input type="checkbox" /></td></tr>
             <tr><td><strong>Stage 4</strong></td><td>Supervised pilot run &amp; final sign-off before live network listing/roster</td><td>Clinical Operations</td><td><input type="checkbox" /></td></tr>
           </tbody>
         </table>
@@ -580,6 +665,263 @@
   </footer>
 
   <script>
+    const MODULE_QUIZZES = {
+      "ZA-101": {
+        title: "ZA-101: Imaging Foundations & Radiation/MR Safety (Tier 1 — Foundation)",
+        questions: [
+          {
+            prompt: "1. Which core radiation protection principles guide diagnostic X-ray and CT exposures?",
+            options: [
+              { text: "Justification, optimisation, and keeping exposures aligned with diagnostic reference levels (DRLs)", correct: true },
+              { text: "Using maximum exposure settings for every patient to avoid repeats", correct: false },
+              { text: "Skipping clinical indication review when a request form is handwritten", correct: false }
+            ]
+          },
+          {
+            prompt: "2. What is essential before bringing any patient or staff member into an MRI environment?",
+            options: [
+              { text: "Metallic/implant and safety screening plus zone control", correct: true },
+              { text: "Testing implants by holding them near the magnet bore", correct: false },
+              { text: "Ignoring acoustic hearing protection during rapid sequences", correct: false }
+            ]
+          },
+          {
+            prompt: "3. How should patient data and clinical training logs be handled?",
+            options: [
+              { text: "Protect confidentiality and anonymize cases used for study/reflection logs", correct: true },
+              { text: "Post raw patient identifiers on public messaging groups", correct: false },
+              { text: "Leave clinic records unlocked on shared public devices", correct: false }
+            ]
+          }
+        ]
+      },
+      "ZA-102": {
+        title: "ZA-102: Ultrasound Physics, Knobology & Sweep Planes (Tier 1 — Foundation)",
+        questions: [
+          {
+            prompt: "1. When evaluating a deep hepatic lesion where near-field echoes are bright and deep tissue appears attenuated, what is the priority adjustment?",
+            options: [
+              { text: "Lower transducer frequency, place the focal zone at target depth, and adjust TGC curve", correct: true },
+              { text: "Increase overall gain to maximum without changing frequency", correct: false },
+              { text: "Switch immediately to a high-frequency linear probe (12 MHz)", correct: false }
+            ]
+          },
+          {
+            prompt: "2. Before finalizing a suspected gallstone or renal calculus on POCUS, what step helps rule out bowel gas or edge artifacts?",
+            options: [
+              { text: "Interrogate in two orthogonal planes and verify clean posterior acoustic shadowing", correct: true },
+              { text: "Measure in a single longitudinal freeze-frame only", correct: false },
+              { text: "Turn off harmonic imaging and maximize mechanical index", correct: false }
+            ]
+          },
+          {
+            prompt: "3. Why do we perform systematic orthogonal sweeps (longitudinal and transverse) across organs?",
+            options: [
+              { text: "To establish 3D spatial relationships and avoid missing focal lesions or off-axis artifacts", correct: true },
+              { text: "To save time by skipping contralateral or adjacent structures", correct: false },
+              { text: "Because single-plane views automatically confirm all pathology", correct: false }
+            ]
+          }
+        ]
+      },
+      "ZA-103": {
+        title: "ZA-103: Routine Radiography Positioning & Critique (Tier 1 — Foundation)",
+        questions: [
+          {
+            prompt: "1. What is the best practice before repeating a radiograph that shows suboptimal positioning or collimation?",
+            options: [
+              { text: "Perform a structured image critique to pinpoint the exact positioning/collimation/exposure error", correct: true },
+              { text: "Repeat immediately with higher kVp without checking alignment", correct: false },
+              { text: "Expand collimation wide open to cover the whole detector automatically", correct: false }
+            ]
+          },
+          {
+            prompt: "2. Why are accurate anatomical markers (e.g., left/right) and proper joint inclusion critical on trauma radiographs?",
+            options: [
+              { text: "They prevent side errors and ensure adjacent anatomical landmarks are evaluated safely", correct: true },
+              { text: "They are optional whenever a digital image is viewed on screen", correct: false },
+              { text: "They replace the need to check rotation or inspiration", correct: false }
+            ]
+          },
+          {
+            prompt: "3. How does patient-centered positioning help in acute trauma?",
+            options: [
+              { text: "It balances diagnostic projection completeness with safe handling and pain minimization", correct: true },
+              { text: "It forces painful maneuvers regardless of clinical condition", correct: false },
+              { text: "It eliminates the need for exposure index review", correct: false }
+            ]
+          }
+        ]
+      },
+      "ZA-201": {
+        title: "ZA-201: Clinical Ultrasound & Structured Reporting (Tier 2 — Intermediate)",
+        questions: [
+          {
+            prompt: "1. What makes a structured ultrasound report clinically reliable for referring practitioners?",
+            options: [
+              { text: "Clear clinical indication, technique/probe note, systematic organ findings, and concise impression", correct: true },
+              { text: "A single word ('Normal' or 'Abnormal') without organ details", correct: false },
+              { text: "Copying identical text across every patient without matching findings", correct: false }
+            ]
+          },
+          {
+            prompt: "2. When evaluating gallbladder wall thickening on abdominal ultrasound, what must be considered?",
+            options: [
+              { text: "Fasting status/contracted state, pericholecystic fluid, and clinical correlation", correct: true },
+              { text: "Wall thickness alone without checking luminal contents or patient state", correct: false },
+              { text: "Assuming every thickened wall is acute cholecystitis without context", correct: false }
+            ]
+          },
+          {
+            prompt: "3. How should incidental or borderline findings be communicated in a report?",
+            options: [
+              { text: "State objective findings clearly, note technical limitations if any, and recommend clinical correlation/follow-up", correct: true },
+              { text: "Omit uncertain findings so the report looks shorter", correct: false },
+              { text: "Issue a definitive surgical diagnosis without clinical correlation", correct: false }
+            ]
+          }
+        ]
+      },
+      "ZA-202": {
+        title: "ZA-202: Cross-Sectional & MRI Sequences/Artifacts (Tier 2 — Intermediate)",
+        questions: [
+          {
+            prompt: "1. Which MRI sequence family is classic for suppressing fluid signal (such as CSF) to highlight periventricular lesions?",
+            options: [
+              { text: "FLAIR (Fluid-Attenuated Inversion Recovery)", correct: true },
+              { text: "Unmodified scout localizer only", correct: false },
+              { text: "A standard plain X-ray projection", correct: false }
+            ]
+          },
+          {
+            prompt: "2. If wrap-around (aliasing) appears across the phase-encoding direction on an MRI scan, what helps resolve it?",
+            options: [
+              { text: "Increase FOV in the phase direction or enable anti-aliasing / oversampling", correct: true },
+              { text: "Turn off patient safety screening", correct: false },
+              { text: "Delete the series before checking anatomy", correct: false }
+            ]
+          },
+          {
+            prompt: "3. How do cross-sectional planes (axial, sagittal, coronal) support accurate localization?",
+            options: [
+              { text: "They confirm lesion position, symmetry, and relationship to adjacent structures across planes", correct: true },
+              { text: "They remove the need to understand anatomy", correct: false },
+              { text: "They make contrast/safety checks unnecessary", correct: false }
+            ]
+          }
+        ]
+      },
+      "ZA-203": {
+        title: "ZA-203: Orthanc PACS, DICOM Routing & Teleradiology (Tier 2 — Intermediate)",
+        questions: [
+          {
+            prompt: "1. What does a successful DICOM C-ECHO between a modality/router and Orthanc PACS confirm?",
+            options: [
+              { text: "Basic DICOM network reachability and association verification at the configured AE Title/port", correct: true },
+              { text: "That a radiologist has already signed the final report", correct: false },
+              { text: "That patient identifiers are anonymized permanently", correct: false }
+            ]
+          },
+          {
+            prompt: "2. Why is StudyInstanceUID and complete series verification vital in teleradiology workflows?",
+            options: [
+              { text: "It keeps all images of a study grouped accurately and prevents partial or misrouted studies", correct: true },
+              { text: "It speeds up internet billing automatically", correct: false },
+              { text: "It replaces clinical indication notes", correct: false }
+            ]
+          },
+          {
+            prompt: "3. What is the proper governance standard for teleradiology and AI-assisted triage tools?",
+            options: [
+              { text: "Secure authorized routing with licensed human specialist accountability and clear urgent escalation", correct: true },
+              { text: "Sending unencrypted patient files over open channels", correct: false },
+              { text: "Letting automated tools sign off final reports without human review", correct: false }
+            ]
+          }
+        ]
+      },
+      "ZA-301": {
+        title: "ZA-301: Vascular Doppler & Complex Case Protocols (Tier 3 — Advanced)",
+        questions: [
+          {
+            prompt: "1. When spectral Doppler shows aliasing (wrap-around of the waveform peak), what adjustment helps first?",
+            options: [
+              { text: "Increase PRF/scale (or lower baseline / adjust transducer frequency appropriately)", correct: true },
+              { text: "Set wall filter to maximum to erase flow", correct: false },
+              { text: "Freeze the image without checking Doppler gain or angle", correct: false }
+            ]
+          },
+          {
+            prompt: "2. Why does Doppler steering / beam-to-flow angle matter for velocity accuracy?",
+            options: [
+              { text: "Doppler shift depends on cosine of the angle between sound beam and flow direction", correct: true },
+              { text: "Angle has zero effect on Doppler frequency shift", correct: false },
+              { text: "Angle only affects screen brightness", correct: false }
+            ]
+          },
+          {
+            prompt: "3. In a complex or limited-window patient case, what is best practice?",
+            options: [
+              { text: "Adapt probe/window/position systematically, document limitations clearly, and correlate clinically", correct: true },
+              { text: "Guess findings without stating technical constraints", correct: false },
+              { text: "Abandon documentation when windows are challenging", correct: false }
+            ]
+          }
+        ]
+      },
+      "ZA-302": {
+        title: "ZA-302: Clinical Supervision, SoR-Style Reflection & Governance (Tier 3 — Advanced)",
+        questions: [
+          {
+            prompt: "1. Which approach best supports learners and onboarding clinicians in clinical practice?",
+            options: [
+              { text: "Clear learning goals, observation, constructive actionable feedback, and structured reflection", correct: true },
+              { text: "Vague criticism without explaining what to adjust next time", correct: false },
+              { text: "Supervision only after independent errors occur", correct: false }
+            ]
+          },
+          {
+            prompt: "2. How do SoR-style reflective practice and structured CPD logs strengthen a diagnostic team?",
+            options: [
+              { text: "They turn everyday cases and audits into documented learning and continuous quality improvement", correct: true },
+              { text: "They replace clinical competence and safety checks", correct: false },
+              { text: "They are useful only once every five years", correct: false }
+            ]
+          },
+          {
+            prompt: "3. What is essential when managing partner SLAs and service quality?",
+            options: [
+              { text: "Clear scope, turnaround/quality tracking, transparent communication, and compliance with applicable laws", correct: true },
+              { text: "Unwritten assumptions about pricing, turnaround, and responsibilities", correct: false },
+              { text: "Ignoring service delays until complaints escalate", correct: false }
+            ]
+          }
+        ]
+      }
+    };
+
+    function loadModuleQuiz() {
+      const code = document.getElementById('courseSelect').value;
+      const mod = MODULE_QUIZZES[code];
+      const container = document.getElementById('moduleQuizContainer');
+      container.innerHTML = '';
+
+      mod.questions.forEach((q, idx) => {
+        const lbl = document.createElement('label');
+        lbl.textContent = q.prompt;
+        const sel = document.createElement('select');
+        sel.id = `modQ_${idx}`;
+        q.options.forEach(opt => {
+          const o = document.createElement('option');
+          o.value = opt.correct ? '1' : '0';
+          o.textContent = opt.text;
+          sel.appendChild(o);
+        });
+        container.appendChild(lbl);
+        container.appendChild(sel);
+      });
+    }
+
     function showTab(id, btn) {
       document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
       document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
@@ -596,18 +938,22 @@
     function openWhatsAppBooking() {
       const name = document.getElementById('bkName').value.trim() || 'Prospective Client';
       const exam = document.getElementById('bkExam').value;
-      const msg = encodeURIComponent(`Hello ZoeNuru Diagnostics, I would like to book/inquire about: ${exam}. Name/Facility: ${name}`); window.open(`https://wa.me/254700479801?text=${msg}`, '_blank');
+      const msg = encodeURIComponent(`Hello ZoeNuru Diagnostics, I would like to book/inquire about: ${exam}. Name/Facility: ${name}`);
+      window.open(`https://wa.me/254700479801?text=${msg}`, '_blank');
     }
 
     function gradeAndIssueCert() {
-      const score = Number(document.getElementById('q1').value) +
-                    Number(document.getElementById('q2').value) +
-                    Number(document.getElementById('q3').value);
-      const pct = Math.round((score / 3) * 100);
+      const code = document.getElementById('courseSelect').value;
+      const mod = MODULE_QUIZZES[code];
+      const totalQ = mod.questions.length;
+      let score = 0;
+      for (let i = 0; i < totalQ; i++) {
+        score += Number(document.getElementById(`modQ_${i}`).value);
+      }
+      const pct = Math.round((score / totalQ) * 100);
       const fb = document.getElementById('quizFeedback');
       const name = document.getElementById('learnerName').value.trim();
       const cadre = document.getElementById('learnerCadre').value.trim() || 'Diagnostic Imaging Practitioner';
-      const course = document.getElementById('courseSelect').value;
 
       if (!name) {
         fb.style.color = '#b42318';
@@ -616,7 +962,7 @@
       }
       if (pct < 80) {
         fb.style.color = '#b42318';
-        fb.textContent = `Score: ${pct}\% (${score}/3). A minimum score of 80% is required to issue a ZoeNuru Academy Certificate of Completion. Review the clinical protocol options and retry.`;
+        fb.textContent = `Score: ${pct}% (${score}/${totalQ}). A minimum score of 80% is required to issue a ZoeNuru Academy Certificate of Completion. Review the module answers and retry.`;
         return;
       }
 
@@ -624,8 +970,12 @@
       const today = new Date().toLocaleDateString('en-KE', { year: 'numeric', month: 'long', day: 'numeric' });
       document.getElementById('certRecipient').textContent = name;
       document.getElementById('certCadre').textContent = cadre;
-      document.getElementById('certCourse').textContent = course;
-      document.getElementById('certId').textContent = `ZN-CERT-2026-${rand}`; document.getElementById('certDate').textContent = today;  fb.style.color = '#0b4f52'; fb.textContent = `Passed (${pct}%). Certificate ZN-CERT-2026-${rand} generated below—click "Print / Save Certificate as PDF" to export.`;
+      document.getElementById('certCourse').textContent = mod.title;
+      document.getElementById('certId').textContent = `ZN-CERT-2026-${rand}`;
+      document.getElementById('certDate').textContent = today;
+
+      fb.style.color = '#0b4f52';
+      fb.textContent = `Passed (${pct}%). Certificate ZN-CERT-2026-${rand} generated below—click "Print / Save Certificate as PDF" to export.`;
     }
 
     let currentSlaId = 'ZN-SLA-2026-001';
@@ -662,9 +1012,11 @@
       document.getElementById('slaDocs').textContent = docs;
       document.getElementById('slaSigOrg').textContent = org;
       document.getElementById('slaSigName').textContent = sig;
+      document.getElementById('invSlaRef').value = currentSlaId;
+      document.getElementById('invClient').value = org;
 
       st.style.color = '#0b4f52';
-      st.textContent = `SLA draft ${currentSlaId} generated for${org}. Print/save as PDF and submit verification documents to hr@zoenuru.co.ke for review and counter-signature.`;
+      st.textContent = `SLA draft ${currentSlaId} generated for ${org}. Print/save as PDF and submit verification documents to hr@zoenuru.co.ke for review and counter-signature.`;
     }
 
     function emailSLAInquiry() {
@@ -672,4 +1024,77 @@
       const model = document.getElementById('pModel').value;
       const subject = encodeURIComponent(`Partner SLA Verification & Network Onboarding — ${org} (${currentSlaId})`);
       const body = encodeURIComponent(
-        `Hello ZoeNuru Diagnostics Team,\n\nWe are submitting our Partner SLA details (${currentSlaId}) under track:${model}.\nOrganization: ${org}\nPlease advise on document verification and network listing steps.\n\nRegards,\n${document.getElementById('pSignatory').value.trim
+        `Hello ZoeNuru Diagnostics Team,\n\nWe are submitting our Partner SLA details (${currentSlaId}) under track: ${model}.\nOrganization: ${org}\nPlease advise on document verification and network listing steps.\n\nRegards,\n${document.getElementById('pSignatory').value.trim() || '[Signatory]'}`
+      );
+      window.location.href = `mailto:hr@zoenuru.co.ke?subject=${subject}&body=${body}`;
+    }
+
+    let invoiceItems = [
+      { desc: 'Obstetric / Abdominal Ultrasound (Agreed Partner Rate)', qty: 1, rate: 1500 }
+    ];
+    const invNumber = 'ZN-INV-2026-' + Math.floor(100 + Math.random() * 900);
+    document.getElementById('invNo').textContent = invNumber;
+    document.getElementById('invDate').textContent = new Date().toLocaleDateString('en-KE', { year: 'numeric', month: 'long', day: 'numeric' });
+
+    function addInvoiceItem() {
+      const desc = document.getElementById('itemDesc').value.trim();
+      const qty = Math.max(1, Number(document.getElementById('itemQty').value) || 1);
+      const rate = Math.max(0, Number(document.getElementById('itemRate').value) || 0);
+      if (!desc) return;
+      invoiceItems.push({ desc, qty, rate });
+      document.getElementById('itemDesc').value = '';
+      document.getElementById('itemQty').value = '1';
+      document.getElementById('itemRate').value = '';
+      renderInvoice();
+    }
+
+    function removeInvoiceItem(index) {
+      invoiceItems.splice(index, 1);
+      renderInvoice();
+    }
+
+    function refreshInvoiceHeader() {
+      const client = document.getElementById('invClient').value.trim() || '[Partner Facility / Client Name]';
+      const slaRef = document.getElementById('invSlaRef').value.trim() || currentSlaId;
+      const terms = document.getElementById('invTerms').value.trim() || 'As per agreed SLA schedule';
+      document.getElementById('invOutClient').textContent = client;
+      document.getElementById('invOutSla').textContent = slaRef;
+      document.getElementById('invOutTerms').textContent = terms;
+      renderInvoice();
+    }
+
+    function renderInvoice() {
+      const tbody = document.getElementById('invItemsBody');
+      tbody.innerHTML = '';
+      let subtotal = 0;
+
+      invoiceItems.forEach((it, idx) => {
+        const lineTotal = it.qty * it.rate;
+        subtotal += lineTotal;
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td>${idx + 1}</td>
+          <td>${it.desc}</td>
+          <td>${it.qty}</td>
+          <td>${it.rate.toLocaleString()}</td>
+          <td>${lineTotal.toLocaleString()}</td>
+          <td class="no-print"><button class="btn small outline" onclick="removeInvoiceItem(${idx})">Remove</button></td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      const adj = Number(document.getElementById('invAdj').value) || 0;
+      const adjNote = document.getElementById('invAdjNote').value.trim() || 'None';
+      const total = subtotal + adj;
+
+      document.getElementById('invSubtotal').textContent = subtotal.toLocaleString();
+      document.getElementById('invOutAdj').textContent = adj.toLocaleString();
+      document.getElementById('invOutAdjNote').textContent = adjNote;
+      document.getElementById('invTotal').textContent = total.toLocaleString();
+    }
+
+    loadModuleQuiz();
+    renderInvoice();
+  </script>
+</body>
+</html>
