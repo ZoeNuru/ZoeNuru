@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://zoenuru.com/sitemap.xml
+Sitemap: https://zoenuru.co.ke/sitemap.xml
