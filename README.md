@@ -1,33 +1,25 @@
-# ZoeNuru Website
+# ZoeNuru Diagnostics
 
-This repository hosts the public ZoeNuru website on GitHub Pages for the user **@ZoeNuru**.  
-It presents the ZoeNuru ecosystem and its pillars: ZoeNuru Precise Diagnostics, ZoeNuru Portable Diagnostics, ZoeNuru Nest, ZoeNuru Digital Hub, ZoeNuru Nexus, and future Academy programs.
+**ZoeNuru Diagnostics** unites diagnostic centers, satellite partner imaging workflows, point-of-care ultrasound (POCUS), vendor-neutral clinical routing (**ZoeNuru Nexus**), workforce development (**ZoeNuru Foundation**), and **ZoeNuru Nest** across Kenya.
 
-## Live site
+* **Canonical Website:** https://zoenuru.com
+* **Domain Redirect:** https://zoenuru.co.ke redirects (301) to https://zoenuru.com
+* **Governance & Compliance:** Structured around Kenya's **Digital Health Act (2023)** and **Data Protection Act (2019)**
 
-Once GitHub Pages is enabled on the `main` branch, the site is available at:
+## Repository Structure
 
-https://zoenuru.github.io/ZoeNuru
+* `index.html` — Primary landing page, engagement lenses, and interactive clinical & operational matrix
+* `portable.html` — Portable imaging, POCUS, and satellite clinic workflows
+* `nexus.html` — Digital routing, peer quality assurance, and clinical governance
+* `foundation.html` — Capacity building, workforce readiness, and community health impact
+* `nest.html` — ZoeNuru Nest
+* `academy.html` — Training and clinical learning pathways
+* `hub.html` & `precise.html` — Diagnostic hub and precision imaging views
+* `connect.html` & `contacts.html` — Onboarding, partnerships, and direct contact channels
+* `manifest.json` & `sw.js` — Progressive web app manifest and service worker
+* `CNAME` — Custom domain configuration (`zoenuru.com`)
 
-## Tech stack
+## Direct Contact
 
-- Static HTML and CSS (no backend, no build step)  
-- Served via GitHub Pages
-
-## Editing the site
-
-1. Open any `.html` file (for example `index.html`) in this repo.  
-2. Click the pencil icon in GitHub to edit.  
-3. Commit the changes to `main`.  
-4. GitHub Pages rebuilds automatically; refresh the live URL after a few minutes.
-
-## Structure
-
-- `index.html` – ZoeNuru umbrella homepage  
-- `precise.html` – ZoeNuru Precise Diagnostics  
-- `portable.html` – ZoeNuru Portable Diagnostics  
-- `nest.html` – ZoeNuru Nest  
-- `hub.html` – ZoeNuru Digital Hub  
-- `nexus.html` – ZoeNuru Nexus  
-- `academy.html` – ZoeNuru Academy (future)  
-- Image files – ZoeNuru logos and branding assets
+* **Email:** Zoenurudx@gmail.com
+* **Phone / WhatsApp:** +254 700 479801
