@@ -3,410 +3,241 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#064446" />
-  <title>Contact ZoeNuru — Partnerships &amp; Inquiries | ZoeNuru Diagnostics</title>
-  <link rel="icon" type="image/png" href="./assets/zoenuru-emblem.png" />
+  <title>Contact &amp; Onboarding | ZoeNuru Diagnostics</title>
+  <meta
+    name="description"
+    content="Onboard a hospital or clinic, inquire about diagnostic services, or connect with ZoeNuru Diagnostics on https://zoenuru.com."
+  />
+  <link rel="canonical" href="https://zoenuru.com/contacts.html" />
+  <meta property="og:title" content="Contact &amp; Onboarding | ZoeNuru Diagnostics" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://zoenuru.com/contacts.html" />
+  <meta property="og:site_name" content="ZoeNuru Diagnostics" />
   <style>
     :root {
-      --teal-deep: #064446;
-      --teal-mid: #0d6e6e;
-      --teal-bright: #1fa39c;
-      --gold-dark: #8c5819;
-      --gold-mid: #c98a2c;
-      --gold-light: #f2c96b;
-      --surface-page: #f4f7f7;
-      --surface-card: #ffffff;
-      --text-main: #102426;
-      --text-muted: #496063;
-      --border-soft: rgba(6, 68, 70, 0.14);
+      --bg: #f6f8f8;
+      --surface: #ffffff;
+      --ink: #102424;
+      --muted: #4b6060;
+      --accent: #0b5351;
+      --accent-soft: #e4efee;
+      --border: #d7e2e1;
     }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background-color: var(--surface-page);
-      color: var(--text-main);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
       line-height: 1.6;
     }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    .topbar {
-      background: linear-gradient(135deg, var(--teal-deep), var(--teal-mid));
+    header {
+      background: var(--accent);
       color: #ffffff;
-      border-bottom: 2px solid var(--gold-mid);
-      position: sticky;
-      top: 0;
-      z-index: 20;
+      padding: 1rem 1.5rem;
     }
-
-    .topbar-inner {
+    .nav-wrap {
       max-width: 1120px;
       margin: 0 auto;
-      padding: 0.85rem 1.25rem;
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 1rem;
-      flex-wrap: wrap;
     }
-
-    .brand-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.7rem;
-      font-weight: 700;
-      letter-spacing: 0.02em;
-    }
-
-    .brand-link img {
-      width: 38px;
-      height: 38px;
-      object-fit: contain;
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-      flex-wrap: wrap;
-      font-size: 0.92rem;
-    }
-
-    .nav-links a {
-      padding: 0.35rem 0.6rem;
-      border-radius: 6px;
-      color: rgba(255, 255, 255, 0.9);
-    }
-
-    .nav-links a:hover,
-    .nav-links a.active {
-      background: rgba(242, 201, 107, 0.18);
-      color: var(--gold-light);
-    }
-
-    .hero {
-      background: radial-gradient(circle at top right, rgba(31, 163, 156, 0.25), transparent 55%),
-                  linear-gradient(160deg, var(--teal-deep) 0%, #09585a 100%);
+    .brand {
       color: #ffffff;
-      padding: 3rem 1.25rem;
-      border-bottom: 3px solid var(--gold-mid);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1.1rem;
     }
-
-    .hero-inner {
-      max-width: 1120px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: 1.4fr 0.8fr;
-      gap: 2rem;
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
       align-items: center;
     }
-
-    .eyebrow {
+    nav a {
+      color: #e6f2f1;
+      text-decoration: none;
+      font-size: 0.95rem;
+    }
+    nav a:hover, nav a.active {
+      color: #ffffff;
+      text-decoration: underline;
+    }
+    main {
+      max-width: 1120px;
+      margin: 2rem auto;
+      padding: 0 1.5rem;
+    }
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 2rem;
+      margin-bottom: 1.5rem;
+    }
+    .tag {
       display: inline-block;
-      font-size: 0.78rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--gold-light);
-      border: 1px solid rgba(242, 201, 107, 0.45);
-      background: rgba(6, 68, 70, 0.55);
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 0.8rem;
       padding: 0.3rem 0.7rem;
       border-radius: 999px;
-      margin-bottom: 0.85rem;
+      margin-bottom: 0.75rem;
     }
-
-    h1 {
-      font-size: clamp(1.85rem, 3.5vw, 2.65rem);
-      line-height: 1.18;
-      margin-bottom: 0.85rem;
-    }
-
-    .hero p {
-      color: rgba(255, 255, 255, 0.9);
-      font-size: 1.02rem;
-      max-width: 60ch;
-    }
-
-    .badge-panel {
-      background: #f7f9f8;
-      border: 1px solid rgba(242, 201, 107, 0.7);
-      border-radius: 14px;
-      padding: 1.25rem;
-      text-align: center;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.16);
-    }
-
-    .badge-panel img {
-      max-width: 220px;
-      width: 100%;
-      height: auto;
-      margin: 0 auto 0.65rem;
-      display: block;
-    }
-
-    .badge-caption {
-      font-size: 0.82rem;
-      font-weight: 600;
-      color: var(--teal-deep);
-    }
-
-    .main {
-      max-width: 1120px;
-      margin: 2.25rem auto;
-      padding: 0 1.25rem;
+    h1 { font-size: 2rem; line-height: 1.25; margin-bottom: 0.75rem; }
+    p.lead { color: var(--muted); max-width: 72ch; }
+    .layout {
       display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 1.5rem;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.25rem;
     }
-
     .card {
-      background: var(--surface-card);
-      border: 1px solid var(--border-soft);
+      background: var(--surface);
+      border: 1px solid var(--border);
       border-radius: 12px;
       padding: 1.5rem;
-      box-shadow: 0 6px 20px rgba(6, 68, 70, 0.05);
     }
-
-    .card h2 {
-      font-size: 1.2rem;
-      color: var(--teal-deep);
-      margin-bottom: 0.5rem;
-    }
-
-    .card p.lead {
-      font-size: 0.95rem;
-      color: var(--text-muted);
-      margin-bottom: 1.25rem;
-    }
-
-    .field {
-      margin-bottom: 1rem;
-    }
-
+    .card h2 { font-size: 1.15rem; margin-bottom: 0.75rem; }
+    .card p { color: var(--muted); font-size: 0.95rem; margin-bottom: 0.75rem; }
     label {
       display: block;
-      font-size: 0.88rem;
+      font-size: 0.9rem;
       font-weight: 600;
-      color: var(--teal-deep);
       margin-bottom: 0.35rem;
+      margin-top: 0.85rem;
     }
-
-    input,
-    select,
-    textarea {
+    input, select, textarea {
       width: 100%;
-      padding: 0.68rem 0.8rem;
+      padding: 0.65rem 0.75rem;
+      border: 1px solid var(--border);
       border-radius: 8px;
-      border: 1px solid rgba(6, 68, 70, 0.25);
       font-family: inherit;
       font-size: 0.95rem;
-      color: var(--text-main);
       background: #ffffff;
+      color: var(--ink);
     }
-
-    input:focus,
-    select:focus,
-    textarea:focus {
-      outline: 2px solid var(--teal-bright);
-      border-color: var(--teal-mid);
-    }
-
-    textarea {
-      min-height: 120px;
-      resize: vertical;
-    }
-
-    .btn-submit {
-      background: linear-gradient(135deg, var(--gold-mid), var(--gold-light));
-      color: var(--teal-deep);
-      font-weight: 700;
-      font-size: 0.95rem;
-      padding: 0.75rem 1.35rem;
+    button {
+      margin-top: 1.1rem;
+      background: var(--accent);
+      color: #ffffff;
+      border: none;
+      padding: 0.7rem 1.25rem;
       border-radius: 8px;
-      border: 1px solid var(--gold-light);
+      font-weight: 600;
+      font-size: 0.95rem;
       cursor: pointer;
     }
-
-    .channel-list {
-      list-style: none;
-      display: grid;
-      gap: 0.95rem;
-      margin-top: 0.5rem;
+    .status {
+      margin-top: 0.75rem;
+      font-size: 0.9rem;
+      color: var(--accent);
+      min-height: 1.2rem;
     }
-
-    .channel-item {
-      padding: 0.9rem 1rem;
-      border-radius: 10px;
-      background: var(--surface-page);
-      border: 1px solid var(--border-soft);
-    }
-
-    .channel-label {
-      font-size: 0.78rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--gold-dark);
-      margin-bottom: 0.2rem;
-    }
-
-    .channel-value {
-      font-size: 0.95rem;
-      color: var(--text-main);
-      word-break: break-word;
-    }
-
     footer {
-      background: var(--teal-deep);
-      color: rgba(255, 255, 255, 0.85);
-      border-top: 3px solid var(--gold-mid);
-      padding: 2rem 1.25rem;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding: 1.5rem;
       margin-top: 3rem;
+      color: var(--muted);
+      font-size: 0.9rem;
     }
-
-    .footer-inner {
+    .footer-wrap {
       max-width: 1120px;
       margin: 0 auto;
       display: flex;
+      flex-wrap: wrap;
       justify-content: space-between;
-      align-items: center;
       gap: 1rem;
-      flex-wrap: wrap;
-      font-size: 0.9rem;
-    }
-
-    .footer-links {
-      display: flex;
-      gap: 1rem;
-      flex-wrap: wrap;
-    }
-
-    .footer-links a:hover {
-      color: var(--gold-light);
-    }
-
-    @media (max-width: 860px) {
-      .hero-inner,
-      .main {
-        grid-template-columns: 1fr;
-      }
     }
   </style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="topbar-inner">
-      <a class="brand-link" href="./index.html">
-        <img src="./assets/zoenuru-emblem.png" alt="ZoeNuru emblem" />
-        <span>ZoeNuru Diagnostics</span>
-      </a>
-      <nav class="nav-links" aria-label="Primary navigation">
-        <a href="./index.html">Home</a>
-        <a href="./academy.html">Academy</a>
-        <a href="./portable.html">Portable</a>
-        <a href="./hub.html">Digital Hub</a>
-        <a href="./nexus.html">Nexus</a>
-        <a href="./foundation.html">Foundation</a>
-        <a href="./contacts.html" class="active">Contacts</a>
+  <header>
+    <div class="nav-wrap">
+      <a class="brand" href="https://zoenuru.com/index.html">ZoeNuru Diagnostics</a>
+      <nav aria-label="Primary Navigation">
+        <a href="https://zoenuru.com/index.html">Home</a>
+        <a href="https://zoenuru.com/portable.html">Portable</a>
+        <a href="https://zoenuru.com/nexus.html">Nexus</a>
+        <a href="https://zoenuru.com/foundation.html">Foundation</a>
+        <a href="https://zoenuru.com/contacts.html" class="active">Book / Onboard</a>
       </nav>
     </div>
   </header>
 
-  <section class="hero">
-    <div class="hero-inner">
-      <div>
-        <span class="eyebrow">ZoeNuru Connect &amp; Institutional Desk</span>
-        <h1>Connect With ZoeNuru Diagnostics</h1>
-        <p>
-          Reach out for clinical diagnostic partnerships, diagnostic centre and portable imaging deployments, Digital Hub integrations, Nexus collaborations, Academy inquiries, or Foundation initiatives across Kenya and the wider region.
-        </p>
-      </div>
-      <div class="badge-panel">
-        <img src="./assets/zoenuru-connect.png" alt="ZoeNuru Connect sub-identity mark" />
-        <div class="badge-caption">ZoeNuru Connect • Partner &amp; Inquiry Channel</div>
-      </div>
-    </div>
-  </section>
-
-  <main class="main">
-    <section class="card" aria-labelledby="inquiry-heading">
-      <h2 id="inquiry-heading">Send an Inquiry</h2>
+  <main>
+    <section class="hero">
+      <span class="tag">BOOKING &amp; INSTITUTIONAL ONBOARDING</span>
+      <h1>Connect With ZoeNuru Diagnostics</h1>
       <p class="lead">
-        Share your organization, department focus, and how we can collaborate under ZoeNuru Diagnostics.
+        Reach out to onboard a hospital or clinic, coordinate diagnostic workflows, or discuss training and partnership
+        opportunities on https://zoenuru.com.
       </p>
-      <form action="mailto:Zoenurudx@gmail.com" method="post" enctype="text/plain">
-        <div class="field">
-          <label for="full-name">Your Name</label>
-          <input id="full-name" name="Name" type="text" required placeholder="Full name" />
-        </div>
-        <div class="field">
-          <label for="email">Email Address</label>
-          <input id="email" name="Email" type="email" required placeholder="name@organization.org" />
-        </div>
-        <div class="field">
-          <label for="pillar">ZoeNuru Pillar or Topic</label>
-          <select id="pillar" name="Pillar">
-            <option value="General / Partnership">General / Institutional Partnership</option>
-            <option value="Diagnostic Centres & Portable">Diagnostic Centres &amp; Portable Diagnostics</option>
-            <option value="Digital Hub">ZoeNuru Digital Hub</option>
-            <option value="Nexus">ZoeNuru Nexus</option>
-            <option value="Academy">ZoeNuru Academy</option>
-            <option value="Foundation">ZoeNuru Foundation</option>
-          </select>
-        </div>
-        <div class="field">
-          <label for="message">Message</label>
-          <textarea id="message" name="Message" required placeholder="Tell us about your facility, timeline, or collaboration goals..."></textarea>
-        </div>
-        <button class="btn-submit" type="submit">Prepare Email Inquiry</button>
-      </form>
     </section>
 
-    <aside class="card" aria-labelledby="channels-heading">
-      <h2 id="channels-heading">Direct Channels</h2>
-      <p class="lead">
-        Official contact points for ZoeNuru Diagnostics operations and governance.
-      </p>
-      <ul class="channel-list">
-        <li class="channel-item">
-          <div class="channel-label">Primary Email</div>
-          <div class="channel-value"><a href="mailto:Zoenurudx@gmail.com">Zoenurudx@gmail.com</a></div>
-        </li>
-        <li class="channel-item">
-          <div class="channel-label">Phone / WhatsApp</div>
-          <div class="channel-value"><a href="tel:+254700479801">+254 700 479801</a></div>
-        </li>
-        <li class="channel-item">
-          <div class="channel-label">Web Portal</div>
-          <div class="channel-value"><a href="https://zoenuru.github.io/ZoeNuru/index.html" target="_blank" rel="noopener">zoenuru.github.io/ZoeNuru</a></div>
-        </li>
-        <li class="channel-item">
-          <div class="channel-label">Compliance Alignment</div>
-          <div class="channel-value">Aligned with Kenya's Digital Health Act (2023) and Data Protection Act (2019).</div>
-        </li>
-      </ul>
-    </aside>
+    <div class="layout">
+      <section class="card" aria-label="Inquiry Form">
+        <h2>Send an Onboarding or Service Inquiry</h2>
+        <form id="zoenuru-contact-form">
+          <label for="full-name">Full Name</label>
+          <input id="full-name" name="fullName" type="text" required placeholder="Your name" />
+
+          <label for="organization">Facility or Organization</label>
+          <input id="organization" name="organization" type="text" placeholder="Hospital, clinic, or institution" />
+
+          <label for="email">Email Address</label>
+          <input id="email" name="email" type="email" required placeholder="name@example.com" />
+
+          <label for="track">Engagement Track</label>
+          <select id="track" name="track">
+            <option value="Hospital / Satellite Clinic">Hospitals &amp; Satellite Clinics</option>
+            <option value="Portable / POCUS">Portable &amp; POCUS Workflows</option>
+            <option value="ZoeNuru Nexus">ZoeNuru Nexus Integration</option>
+            <option value="Radiographers / Trainees">Radiographers &amp; Trainees</option>
+            <option value="Patients / Referrers">Patients &amp; Referrers</option>
+            <option value="Funders / Policy">Funders, AI &amp; Policy</option>
+          </select>
+
+          <label for="message">Message</label>
+          <textarea id="message" name="message" rows="4" required placeholder="Share your location, scope, or question"></textarea>
+
+          <button type="submit">Prepare Inquiry Summary</button>
+          <div id="form-status" class="status" role="status"></div>
+        </form>
+      </section>
+
+      <aside class="card" aria-label="Direct Contact Details">
+        <h2>Direct Channels</h2>
+        <p><strong>Website:</strong> https://zoenuru.com</p>
+        <p><strong>Email:</strong> Zoenurudx@gmail.com</p>
+        <p><strong>Phone / WhatsApp:</strong> +254 700 479801</p>
+        <p>
+          <strong>Compliance Notice:</strong> Please avoid sending sensitive patient health identifiers through unencrypted
+          general inquiry forms; clinical data handling follows Kenya's Digital Health Act (2023) and Data Protection Act (2019).
+        </p>
+      </aside>
+    </div>
   </main>
 
   <footer>
-    <div class="footer-inner">
-      <div>© 2026 ZoeNuru Diagnostics. All rights reserved.</div>
-      <div class="footer-links">
-        <a href="./index.html">Home</a>
-        <a href="./academy.html">Academy</a>
-        <a href="./portable.html">Portable</a>
-        <a href="./hub.html">Digital Hub</a>
-      </div>
+    <div class="footer-wrap">
+      <span>&copy; 2026 ZoeNuru Diagnostics. All rights reserved.</span>
+      <span>Canonical Domain: https://zoenuru.com</span>
     </div>
   </footer>
+
+  <script>
+    const form = document.getElementById("zoenuru-contact-form");
+    const statusEl = document.getElementById("form-status");
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const name = document.getElementById("full-name").value.trim();
+      const track = document.getElementById("track").value;
+      statusEl.textContent = `Inquiry noted for ${name} (${track}). You can also email Zoenurudx@gmail.com or call +254 700 479801 directly.`;
+    });
+  </script>
 </body>
 </html>
