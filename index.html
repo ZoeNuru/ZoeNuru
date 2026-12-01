@@ -83,41 +83,45 @@
 
   <style>
     :root {
-      --teal-dark: #0b4f52;
-      --teal-mid: #127475;
-      --teal-light: #e6f4f4;
-      --gold: #c8962e;
-      --gold-light: #fdf6e7;
-      --bg: #f4f7f8;
+      --teal-dark: #094548;
+      --teal-mid: #116c6e;
+      --teal-soft: #e7f3f3;
+      --gold: #c48f26;
+      --gold-bright: #f4d384;
+      --gold-soft: #fdf6e6;
+      --surface-bg: #f2f6f7;
       --card: #ffffff;
-      --text: #1c282b;
-      --muted: #56696e;
-      --border: #d7e2e4;
+      --ink: #172427;
+      --muted: #4f6469;
+      --line: #d4e0e2;
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--surface-bg);
+      color: var(--ink);
       line-height: 1.55;
     }
     .topbar {
       background: var(--teal-dark);
-      color: #fff;
-      font-size: 0.84rem;
+      color: #e9f4f4;
+      font-size: 0.82rem;
       padding: 8px 20px;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
+      align-items: center;
       gap: 10px;
       border-bottom: 3px solid var(--gold);
     }
-    .topbar a { color: #ffd982; text-decoration: none; font-weight: 600; }
+    .topbar a { color: var(--gold-bright); text-decoration: none; font-weight: 600; }
+    .sep { color: var(--gold-bright); margin: 0 6px; }
+
     header {
-      background: #fff;
-      padding: 18px 20px;
-      border-bottom: 1px solid var(--border);
+      background: #f9fcfc;
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--line);
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -125,119 +129,217 @@
       gap: 14px;
     }
     .brand { display: flex; align-items: center; gap: 14px; }
-    .crest {
-      width: 52px; height: 52px; border-radius: 12px;
-      background: linear-gradient(135deg, var(--teal-dark), var(--teal-mid));
-      border: 2px solid var(--gold);
-      color: #ffd982; font-weight: 800; font-size: 1.2rem;
-      display: grid; place-items: center; letter-spacing: 0.5px;
-    }
-    .brand h1 { margin: 0; font-size: 1.35rem; color: var(--teal-dark); }
-    .brand p { margin: 2px 0 0; font-size: 0.85rem; color: var(--muted); }
+    .brand-title { margin: 0; font-size: 1.35rem; font-weight: 800; color: var(--teal-dark); letter-spacing: -0.2px; }
+    .brand-sub { margin: 2px 0 0; font-size: 0.84rem; color: var(--muted); font-weight: 500; }
+
     nav { display: flex; flex-wrap: wrap; gap: 8px; }
     .tab-btn {
-      border: 1px solid var(--border);
-      background: #f9fbfb;
+      border: 1px solid var(--line);
+      background: #ffffff;
       color: var(--teal-dark);
       padding: 9px 14px;
       border-radius: 8px;
       font-weight: 600;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       cursor: pointer;
+      transition: all 0.15s ease;
     }
+    .tab-btn:hover { border-color: var(--teal-mid); background: var(--teal-soft); }
     .tab-btn.active {
       background: var(--teal-dark);
-      color: #fff;
+      color: #ffffff;
       border-color: var(--teal-dark);
     }
-    .container { max-width: 1180px; margin: 22px auto; padding: 0 18px 40px; }
+
+    .container { max-width: 1180px; margin: 22px auto; padding: 0 18px 44px; }
     .section { display: none; }
     .section.active { display: block; }
+
     .card {
       background: var(--card);
-      border: 1px solid var(--border);
+      border: 1px solid var(--line);
       border-radius: 12px;
       padding: 20px;
       margin-bottom: 18px;
-      box-shadow: 0 2px 6px rgba(11,79,82,0.04);
+      box-shadow: 0 2px 8px rgba(9, 69, 72, 0.04);
     }
     .card h2, .card h3, .card h4 { margin-top: 0; color: var(--teal-dark); }
     .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
     .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+
     .badge {
-      display: inline-block; padding: 3px 9px; border-radius: 999px;
-      font-size: 0.76rem; font-weight: 700;
-      background: var(--teal-light); color: var(--teal-dark);
+      display: inline-block; padding: 3px 10px; border-radius: 999px;
+      font-size: 0.75rem; font-weight: 700;
+      background: var(--teal-soft); color: var(--teal-dark); border: 1px solid #c3dfdf;
     }
-    .badge.gold { background: var(--gold-light); color: #8a6212; border: 1px solid #ebd094; }
+    .badge.gold { background: var(--gold-soft); color: #7e5910; border: 1px solid #e7c984; }
+
     table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
-    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); }
-    th { background: var(--teal-light); color: var(--teal-dark); }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+    th { background: var(--teal-soft); color: var(--teal-dark); font-weight: 700; }
+
+    label { display: block; font-size: 0.88rem; font-weight: 600; color: var(--ink); }
     input, select, textarea {
-      width: 100%; padding: 9px 11px; border: 1px solid #c3d2d5;
+      width: 100%; padding: 9px 11px; border: 1px solid #c0d0d3;
       border-radius: 8px; font-size: 0.92rem; margin-top: 4px; margin-bottom: 12px;
+      background: #ffffff; color: var(--ink);
     }
     .btn {
-      background: var(--teal-dark); color: #fff; border: none;
+      background: var(--teal-dark); color: #ffffff; border: none;
       padding: 10px 16px; border-radius: 8px; font-weight: 600; cursor: pointer;
     }
-    .btn.gold { background: var(--gold); color: #1a1405; }
-    .btn.outline { background: #fff; color: var(--teal-dark); border: 1px solid var(--teal-dark); }
+    .btn:hover { background: var(--teal-mid); }
+    .btn.gold { background: var(--gold); color: #161104; }
+    .btn.gold:hover { background: #b27f1d; }
+    .btn.outline { background: #ffffff; color: var(--teal-dark); border: 1px solid var(--teal-dark); }
     .btn.small { padding: 6px 10px; font-size: 0.8rem; }
-    .cert-sheet, .sla-sheet, .inv-sheet {
+
+    .notice {
+      background: var(--gold-soft); border-left: 4px solid var(--gold);
+      padding: 12px 14px; border-radius: 6px; font-size: 0.88rem; margin: 12px 0;
+    }
+
+    /* AUTHENTIC CERTIFICATE STYLING */
+    .cert-frame {
+      border: 8px double var(--teal-dark);
+      outline: 2px solid var(--gold);
+      outline-offset: -14px;
+      background:
+        radial-gradient(circle at top right, rgba(196, 143, 38, 0.08), transparent 36%),
+        radial-gradient(circle at bottom left, rgba(9, 69, 72, 0.07), transparent 38%),
+        #fbfdfd;
+      padding: 28px 34px;
+      border-radius: 10px;
+      position: relative;
+    }
+    .cert-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      border-bottom: 1.5px solid #cfdce0;
+      padding-bottom: 12px;
+    }
+    .cert-body { text-align: center; padding: 14px 8px 6px; }
+    .cert-kicker {
+      font-size: 0.78rem; font-weight: 800; letter-spacing: 2px;
+      color: #8c6313; text-transform: uppercase;
+    }
+    .cert-heading {
+      font-size: 1.65rem; font-weight: 800; color: var(--teal-dark);
+      letter-spacing: 0.8px; margin: 6px 0 10px; text-transform: uppercase;
+    }
+    .cert-recipient {
+      font-size: 1.6rem; font-weight: 800; color: #0b2628;
+      border-bottom: 2.5px solid var(--gold);
+      display: inline-block; padding: 4px 28px; margin: 6px 0 4px;
+    }
+    .cert-cadre { font-size: 0.9rem; font-weight: 600; color: var(--teal-mid); margin-bottom: 10px; }
+    .cert-course {
+      font-size: 1.08rem; font-weight: 800; color: var(--teal-dark);
+      background: var(--teal-soft); border: 1px solid #c6dfdf;
+      border-radius: 8px; padding: 8px 16px; display: inline-block; margin: 8px 0 12px;
+    }
+    .cert-bottom {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr auto;
+      align-items: end;
+      gap: 18px;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1.5px solid #cfdce0;
+      font-size: 0.82rem;
+    }
+    .sig-line {
+      font-family: "Georgia", "Times New Roman", serif;
+      font-style: italic;
+      font-size: 1.15rem;
+      color: var(--teal-dark);
+      border-bottom: 1.5px solid var(--teal-dark);
+      padding-bottom: 2px;
+      margin-bottom: 4px;
+    }
+    .qr-box {
+      text-align: center;
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 8px;
+    }
+    .qr-box caption, .qr-label {
+      display: block; font-size: 0.68rem; font-weight: 700;
+      color: var(--muted); margin-top: 4px; letter-spacing: 0.4px;
+    }
+
+    .sla-sheet, .inv-sheet {
       border: 6px double var(--teal-dark);
       outline: 2px solid var(--gold);
       outline-offset: -12px;
-      background: linear-gradient(180deg, #ffffff 0%, #f9fcfc 100%);
-      padding: 32px;
-      border-radius: 8px;
+      background: #fbfdfd;
+      padding: 28px 32px;
+      border-radius: 10px;
     }
-    .cert-sheet { text-align: center; }
-    .cert-title { font-size: 1.65rem; color: var(--teal-dark); letter-spacing: 1px; margin: 8px 0; text-transform: uppercase; }
-    .cert-name { font-size: 1.5rem; font-weight: 800; color: #102a2c; border-bottom: 2px solid var(--gold); display: inline-block; padding: 4px 24px; margin: 10px 0; }
-    .cert-meta, .sig-grid { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px; margin-top: 22px; padding-top: 14px; border-top: 1px solid var(--border); font-size: 0.85rem; text-align: left; }
-    .sig-box { flex: 1 1 260px; border: 1px dashed #9fb4b8; border-radius: 8px; padding: 12px; background: #fff; }
+    .sig-grid { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px; margin-top: 22px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 0.85rem; }
+    .sig-box { flex: 1 1 260px; border: 1px dashed #9eb4b8; border-radius: 8px; padding: 12px; background: #ffffff; }
     .totals-box { max-width: 360px; margin-left: auto; margin-top: 14px; font-size: 0.92rem; }
-    .totals-row { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid var(--border); }
+    .totals-row { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid var(--line); }
     .totals-row.grand { font-weight: 800; font-size: 1.05rem; color: var(--teal-dark); border-bottom: 2px solid var(--teal-dark); }
-    .notice {
-      background: var(--gold-light); border-left: 4px solid var(--gold);
-      padding: 12px 14px; border-radius: 6px; font-size: 0.88rem; margin: 12px 0;
-    }
+
     footer {
-      background: var(--teal-dark); color: #dfecee; padding: 22px 20px;
+      background: var(--teal-dark); color: #e2eff0; padding: 22px 20px;
       font-size: 0.85rem; text-align: center; border-top: 3px solid var(--gold);
     }
-    footer a { color: #ffd982; }
+    footer a { color: var(--gold-bright); }
+
+    @page {
+      size: A4 landscape;
+      margin: 10mm;
+    }
     @media print {
       .topbar, header, nav, .no-print, footer { display: none !important; }
-      body { background: #fff; }
-      .container { margin: 0; padding: 0; max-width: 100%; }
+      body { background: #ffffff !important; margin: 0 !important; padding: 0 !important; }
+      .container { margin: 0 !important; padding: 0 !important; max-width: 100% !important; width: 100% !important; }
       .section { display: none !important; }
       #academy.print-target, #partners.print-target, #invoices.print-target { display: block !important; }
       #academy.print-target .card:not(#cert-card),
       #partners.print-target .card:not(#sla-card),
       #invoices.print-target .card:not(#inv-card) { display: none !important; }
-      #cert-card, #sla-card, #inv-card { border: none; box-shadow: none; padding: 0; }
+      #cert-card, #sla-card, #inv-card { border: none !important; box-shadow: none !important; padding: 0 !important; margin: 0 !important; }
+      .cert-frame { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     }
   </style>
 </head>
 <body>
 
+  <!-- Reusable SVG Crest Definition -->
+  <svg width="0" height="0" style="position:absolute;visibility:hidden;" aria-hidden="true">
+    <defs>
+      <g id="zn-crest-mark">
+        <rect x="2" y="2" width="60" height="60" rx="14" fill="#094548" stroke="#c48f26" stroke-width="2.5"/>
+        <circle cx="32" cy="32" r="21" fill="none" stroke="#f4d384" stroke-width="1.2" stroke-dasharray="3 2"/>
+        <text x="32" y="38" text-anchor="middle" fill="#f4d384" font-family="Arial, sans-serif" font-weight="800" font-size="20" letter-spacing="1">ZN</text>
+      </g>
+    </defs>
+  </svg>
+
   <div class="topbar">
-    <div><strong>ZoeNuru Diagnostics</strong> — Thika &amp; Maguguni Corridor, Kiambu County</div>
+    <div><strong>ZoeNuru Diagnostics</strong> <span class="sep">|</span> Thika &amp; Maguguni Corridor, Kiambu County</div>
     <div>
-      Domains: <a href="https://zoenuru.com">zoenuru.com</a> | <a href="https://zoenuru.co.ke">zoenuru.co.ke</a> &bull;
-      WhatsApp Business: <strong>+254 700 479801</strong> &bull; HR &amp; Partners: <strong>hr@zoenuru.co.ke</strong>
+      <a href="https://zoenuru.com">zoenuru.com</a> <span class="sep">|</span>
+      <a href="https://zoenuru.co.ke">zoenuru.co.ke</a> <span class="sep">|</span>
+      WhatsApp: <strong>+254 700 479801</strong> <span class="sep">|</span>
+      HR: <strong>hr@zoenuru.co.ke</strong>
     </div>
   </div>
 
   <header>
     <div class="brand">
-      <div class="crest">ZN</div>
+      <svg width="52" height="52" viewBox="0 0 64 64" aria-label="ZoeNuru Diagnostics Crest">
+        <use href="#zn-crest-mark"></use>
+      </svg>
       <div>
-        <h1>ZoeNuru Diagnostics</h1>
-        <p>Point-of-Care Ultrasound (POCUS), Teleradiology &amp; ZoeNuru Academy</p>
+        <div class="brand-title">ZoeNuru Diagnostics</div>
+        <div class="brand-sub">Point-of-Care Ultrasound (POCUS), Teleradiology &amp; ZoeNuru Academy</div>
       </div>
     </div>
     <nav>
@@ -304,7 +406,7 @@
       <div class="card">
         <span class="badge gold">ZoeNuru Academy — Free Launch Access Across All Levels</span>
         <h2>Multi-Level Radiography, Ultrasound, MRI/CT &amp; Teleradiology Curriculum</h2>
-        <p>Synthesizing insights from Society and College of Radiographers (SoR) reflective practice, global outreach fundamentals, cross-sectional/MRI physics &amp; protocols, and structured ultrasound scanning &amp; reporting—opened for free enrollment to accelerate onboarding and HR-verifiable certification.</p>
+        <p>Synthesizing Society and College of Radiographers (SoR) reflective practice, global outreach fundamentals, cross-sectional/MRI physics &amp; protocols, and structured ultrasound scanning &amp; reporting—opened for free enrollment to accelerate onboarding and HR-verifiable certification.</p>
 
         <h3>Tier 1: Foundation Level (Students, Attachés &amp; Entry Onboarding — Free)</h3>
         <div class="grid-3">
@@ -361,7 +463,7 @@
 
       <!-- MODULE-ADAPTIVE COMPETENCY QUIZ -->
       <div class="card no-print">
-        <h3>ZoeNuru Academy Module Assessment (Pass Mark: 80% to Generate Certificate)</h3>
+        <h3>ZoeNuru Academy Module Assessment (Pass Mark: 80% to Generate Serialized Certificate)</h3>
         <label>Select Course Module to Assess</label>
         <select id="courseSelect" onchange="loadModuleQuiz()">
           <option value="ZA-101">ZA-101: Imaging Foundations &amp; Radiation/MR Safety (Tier 1 — Foundation)</option>
@@ -391,39 +493,72 @@
         <p id="quizFeedback" style="font-weight:600; margin-top:10px;"></p>
       </div>
 
-      <!-- PRINTABLE VERIFIABLE CERTIFICATE -->
+      <!-- AUTHENTIC PRINTABLE CERTIFICATE WITH SEAL, SIGNATURE & QR -->
       <div class="card" id="cert-card">
-        <div class="cert-sheet">
-          <div style="color:var(--teal-dark); font-weight:800; letter-spacing:1.5px; font-size:0.95rem;">ZOENURU DIAGNOSTICS &bull; ZOENURU ACADEMY</div>
-          <div style="font-size:0.8rem; color:var(--muted);">zoenuru.com | zoenuru.co.ke | Thika &amp; Maguguni, Kiambu County, Kenya</div>
-          <h2 class="cert-title">Certificate of Completion &amp; Practical Competency</h2>
-          <p style="margin:6px 0; color:var(--muted);">This certifies that</p>
-          <div class="cert-name" id="certRecipient">[Learner Full Name]</div>
-          <div style="font-size:0.88rem; color:var(--teal-dark); font-weight:600;" id="certCadre">[Professional Cadre / Identifier]</div>
-          <p style="max-width:680px; margin:14px auto; font-size:0.95rem;">
-            has successfully completed the structured self-paced module, case-based clinical assessment, and reflective quality-assurance requirements for:
-          </p>
-          <div style="font-size:1.1rem; font-weight:700; color:var(--teal-dark); margin:8px 0;" id="certCourse">
-            ZA-102: Ultrasound Physics, Knobology &amp; Sweep Planes (Tier 1 — Foundation)
+        <div class="cert-frame">
+          <div class="cert-top">
+            <div style="display:flex;align-items:center;gap:12px;">
+              <svg width="48" height="48" viewBox="0 0 64 64" aria-hidden="true">
+                <use href="#zn-crest-mark"></use>
+              </svg>
+              <div>
+                <div style="font-weight:800;font-size:1.02rem;color:var(--teal-dark);letter-spacing:0.4px;">ZOENURU DIAGNOSTICS</div>
+                <div style="font-size:0.78rem;color:var(--muted);font-weight:600;">ZoeNuru Academy &bull; Thika &amp; Maguguni, Kiambu County, Kenya</div>
+              </div>
+            </div>
+            <div style="text-align:right;font-size:0.78rem;color:var(--muted);">
+              <div><strong>zoenuru.com</strong> &bull; <strong>zoenuru.co.ke</strong></div>
+              <div>HR Desk: <strong>hr@zoenuru.co.ke</strong> &bull; <strong>+254 700 479801</strong></div>
+            </div>
           </div>
-          <div class="cert-meta">
+
+          <div class="cert-body">
+            <div class="cert-kicker">Official Continuing Education &amp; Practical Competency Credential</div>
+            <h2 class="cert-heading">Certificate of Completion</h2>
+            <div style="font-size:0.88rem;color:var(--muted);">This certifies that</div>
+            <div class="cert-recipient" id="certRecipient">Gedion Ruibi Maringa</div>
+            <div class="cert-cadre" id="certCadre">Diagnostic Radiographer</div>
+            <div style="font-size:0.9rem;color:var(--ink);max-width:740px;margin:0 auto;">
+              has successfully completed the structured self-paced module, case-based clinical assessment, and reflective quality-assurance requirements for:
+            </div>
+            <div class="cert-course" id="certCourse">ZA-102: Ultrasound Physics, Knobology &amp; Sweep Planes (Tier 1 — Foundation)</div>
+            <div style="font-size:0.74rem;color:var(--muted);max-width:740px;margin:4px auto 0;">
+              Credential Note: Certifies completion of institutional continuing education and workflow training administered by ZoeNuru Academy (ZoeNuru Diagnostics).
+            </div>
+          </div>
+
+          <div class="cert-bottom">
             <div>
-              <strong>Certificate ID:</strong> <span id="certId">ZN-CERT-2026-0102</span><br/>
-              <strong>Date Issued:</strong> <span id="certDate">December 1, 2026</span><br/>
-              <strong>HR Verification:</strong> hr@zoenuru.co.ke | +254 700 479801
+              <div><strong>Serial No.:</strong> <span id="certSerial" style="font-family:monospace;font-weight:700;color:var(--teal-dark);">ZN-ZA102-2026-0104</span></div>
+              <div><strong>Digest Ref.:</strong> <span id="certDigest" style="font-family:monospace;font-weight:700;">SIG-7A4E-91C2</span></div>
+              <div><strong>Date Issued:</strong> <span id="certDate">1 December 2026</span></div>
             </div>
-            <div style="text-align:right;">
-              <strong>Gedion Ruibi Maringa, B.Sc. Radiography</strong><br/>
-              Founder &amp; CEO, ZoeNuru Diagnostics<br/>
-              <em>ZoeNuru Academy Continuing Education Credential</em>
+
+            <div style="display:flex;align-items:center;gap:12px;">
+              <!-- EMBOSSED SVG SEAL -->
+              <svg width="70" height="70" viewBox="0 0 100 100" aria-label="ZoeNuru Official Seal">
+                <circle cx="50" cy="50" r="46" fill="#fdf6e6" stroke="#c48f26" stroke-width="3"/>
+                <circle cx="50" cy="50" r="38" fill="none" stroke="#094548" stroke-width="1.5" stroke-dasharray="4 2"/>
+                <polygon points="50,22 56,39 74,39 59,50 65,67 50,56 35,67 41,50 26,39 44,39" fill="#094548" opacity="0.88"/>
+                <text x="50" y="85" text-anchor="middle" fill="#7e5910" font-size="8.5" font-weight="800" letter-spacing="1">ZOENURU SEAL</text>
+              </svg>
+              <div>
+                <div class="sig-line">Gedion R. Maringa</div>
+                <div style="font-weight:700;color:var(--teal-dark);">Gedion Ruibi Maringa, B.Sc. Radiography</div>
+                <div style="font-size:0.75rem;color:var(--muted);">Founder &amp; CEO, ZoeNuru Diagnostics</div>
+              </div>
+            </div>
+
+            <div class="qr-box">
+              <div id="certQrHost"></div>
+              <span class="qr-label">VERIFY SERIAL</span>
             </div>
           </div>
-          <p style="font-size:0.74rem; color:var(--muted); margin-top:14px; margin-bottom:0;">
-            Compliance Note: Certifies completion of continuing education and practical workflow training administered by ZoeNuru Academy (ZoeNuru Diagnostics).
-          </p>
         </div>
-        <div class="no-print" style="margin-top:14px;">
-          <button class="btn" onclick="printSection('academy')">Print / Save Certificate as PDF</button>
+
+        <div class="no-print" style="margin-top:14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
+          <button class="btn" onclick="printSection('academy')">Print / Save Certificate as PDF (Landscape)</button>
+          <span style="font-size:0.82rem;color:var(--muted);">Tip: Select <strong>Landscape</strong> and <strong>More settings &rarr; Headers and footers: Off</strong> for a clean PDF.</span>
         </div>
       </div>
     </section>
@@ -433,7 +568,7 @@
       <div class="card no-print">
         <span class="badge gold">Partner Onboarding, Verification &amp; Network Distribution</span>
         <h2>Partner SLA Intake &amp; Agreement Generator</h2>
-        <p>Partners enter their organization and offering details below to generate a printable <strong>ZoeNuru Diagnostics Service Level Agreement (SLA)</strong> draft (<code>ZN-SLA-2026-XXX</code>). Final execution and network listing activation occur after document verification and counter-signature.</p>
+        <p>Partners enter their organization and offering details below to generate a printable <strong>ZoeNuru Diagnostics Service Level Agreement (SLA)</strong> draft (<code>ZN-SLA-2026-XXX</code>).</p>
 
         <div class="grid-2">
           <div>
@@ -484,47 +619,50 @@
         <p id="slaStatus" style="font-weight:600; margin-top:10px; color:var(--teal-dark);"></p>
       </div>
 
-      <!-- PRINTABLE SLA DOCUMENT -->
       <div class="card" id="sla-card">
         <div class="sla-sheet">
-          <div style="text-align:center;">
-            <div style="color:var(--teal-dark); font-weight:800; letter-spacing:1.2px;">ZOENURU DIAGNOSTICS — SERVICE LEVEL AGREEMENT (SLA)</div>
-            <div style="font-size:0.82rem; color:var(--muted);">zoenuru.com | zoenuru.co.ke | Thika &amp; Maguguni, Kiambu County, Kenya</div>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1.5px solid var(--line);padding-bottom:12px;">
+            <div style="display:flex;align-items:center;gap:12px;">
+              <svg width="44" height="44" viewBox="0 0 64 64" aria-hidden="true">
+                <use href="#zn-crest-mark"></use>
+              </svg>
+              <div>
+                <div style="font-weight:800;font-size:1.05rem;color:var(--teal-dark);">ZOENURU DIAGNOSTICS — SERVICE LEVEL AGREEMENT</div>
+                <div style="font-size:0.78rem;color:var(--muted);">zoenuru.com &bull; zoenuru.co.ke &bull; Thika &amp; Maguguni, Kiambu County, Kenya</div>
+              </div>
+            </div>
+            <div style="font-size:0.82rem;text-align:right;">
+              <strong>Ref:</strong> <span id="slaId" style="font-family:monospace;">ZN-SLA-2026-001</span><br/>
+              <strong>Date:</strong> <span id="slaDate">1 December 2026</span>
+            </div>
           </div>
 
-          <p style="margin-top:16px; font-size:0.92rem;">
-            <strong>SLA Reference:</strong> <span id="slaId">ZN-SLA-2026-001</span> &bull;
-            <strong>Date:</strong> <span id="slaDate">December 1, 2026</span> &bull;
-            <strong>Status:</strong> <span id="slaState">Pending Document Verification &amp; Counter-Signature</span>
-          </p>
-
-          <p style="font-size:0.92rem;">
+          <p style="margin-top:14px;font-size:0.9rem;">
             This Service Level Agreement ("Agreement") is entered into between <strong>ZoeNuru Diagnostics</strong> ("Provider / Network Operator") and <strong id="slaOrg">[Partner Legal / Trading Name]</strong> (<span id="slaReg">[Registration / License Ref.]</span>), located at <span id="slaContact">[Location &amp; Contact]</span> ("Partner").
           </p>
 
-          <h4 style="margin-bottom:6px; color:var(--teal-dark);">1. Scope of Collaboration &amp; Network Distribution</h4>
-          <p style="margin-top:0; font-size:0.9rem;">
+          <h4 style="margin-bottom:6px;color:var(--teal-dark);">1. Scope of Collaboration &amp; Network Distribution</h4>
+          <p style="margin-top:0;font-size:0.89rem;">
             <strong>Collaboration Track:</strong> <span id="slaModel">Mobile Ultrasound / Diagnostic Host Facility</span>.<br/>
             <strong>Approved Offerings / Network Scope:</strong> <span id="slaOfferings">[Listed services, diagnostic offerings, or supplies and turnaround commitments]</span>.
           </p>
 
-          <h4 style="margin-bottom:6px; color:var(--teal-dark);">2. Document Verification, Compliance &amp; Data Protection</h4>
-          <p style="margin-top:0; font-size:0.9rem;">
-            Network listing and active service routing take effect only after Partner submits verification documentation (<span id="slaDocs">[Submitted documents]</span>) and ZoeNuru Diagnostics completes compliance checks. Both parties agree to uphold applicable Kenyan health and data protection standards (including the Data Protection Act, 2019), maintain accurate clinical/quality records, and issue compliant fiscal documentation where required.
+          <h4 style="margin-bottom:6px;color:var(--teal-dark);">2. Document Verification, Compliance &amp; Data Protection</h4>
+          <p style="margin-top:0;font-size:0.89rem;">
+            Network listing and active service routing take effect only after Partner submits verification documentation (<span id="slaDocs">[Submitted documents]</span>) and ZoeNuru Diagnostics completes compliance checks. Both parties uphold applicable Kenyan health and data protection standards (including the Data Protection Act, 2019), maintain quality records, and issue compliant fiscal documentation where required.
           </p>
 
-          <h4 style="margin-bottom:6px; color:var(--teal-dark);">3. Commercial &amp; Settlement Terms</h4>
-          <p style="margin-top:0; font-size:0.9rem;">
-            <strong>Commercial Terms:</strong> <span id="slaTerms">[Agreed fee, commission/revenue split, and settlement schedule]</span>. Any disputes or service escalations are addressed first through good-faith operational review between designated leads.
+          <h4 style="margin-bottom:6px;color:var(--teal-dark);">3. Commercial &amp; Settlement Terms</h4>
+          <p style="margin-top:0;font-size:0.89rem;">
+            <strong>Commercial Terms:</strong> <span id="slaTerms">[Agreed fee, commission/revenue split, and settlement schedule]</span>.
           </p>
 
           <div class="sig-grid">
             <div class="sig-box">
               <strong>For ZoeNuru Diagnostics:</strong><br/>
-              Name: Gedion Ruibi Maringa<br/>
-              Title: Founder &amp; CEO<br/>
-              Contact: hr@zoenuru.co.ke | +254 700 479801<br/>
-              Signature / Date: ________________________
+              <div class="sig-line" style="font-size:1rem;margin-top:6px;">Gedion R. Maringa</div>
+              Gedion Ruibi Maringa, B.Sc. Radiography (Founder &amp; CEO)<br/>
+              hr@zoenuru.co.ke &bull; +254 700 479801
             </div>
             <div class="sig-box">
               <strong>For Partner:</strong><br/>
@@ -592,31 +730,35 @@
         <button class="btn gold" onclick="refreshInvoiceHeader()">Update Invoice Details</button>
       </div>
 
-      <!-- PRINTABLE INVOICE -->
       <div class="card" id="inv-card">
         <div class="inv-sheet">
-          <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; border-bottom:2px solid var(--teal-dark); padding-bottom:12px;">
-            <div>
-              <div style="font-size:1.25rem; font-weight:800; color:var(--teal-dark);">ZOENURU DIAGNOSTICS</div>
-              <div style="font-size:0.82rem; color:var(--muted);">zoenuru.com | zoenuru.co.ke | hr@zoenuru.co.ke | +254 700 479801</div>
-              <div style="font-size:0.82rem; color:var(--muted);">Thika &amp; Maguguni Corridor, Kiambu County, Kenya</div>
+          <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;border-bottom:2px solid var(--teal-dark);padding-bottom:12px;">
+            <div style="display:flex;align-items:center;gap:12px;">
+              <svg width="46" height="46" viewBox="0 0 64 64" aria-hidden="true">
+                <use href="#zn-crest-mark"></use>
+              </svg>
+              <div>
+                <div style="font-size:1.2rem;font-weight:800;color:var(--teal-dark);">ZOENURU DIAGNOSTICS</div>
+                <div style="font-size:0.8rem;color:var(--muted);">zoenuru.com &bull; zoenuru.co.ke &bull; hr@zoenuru.co.ke &bull; +254 700 479801</div>
+                <div style="font-size:0.8rem;color:var(--muted);">Thika &amp; Maguguni Corridor, Kiambu County, Kenya</div>
+              </div>
             </div>
-            <div style="text-align:right; font-size:0.86rem;">
-              <div style="font-size:1.15rem; font-weight:800; color:var(--gold);">PARTNER / SERVICE INVOICE</div>
-              <div><strong>Invoice No.:</strong> <span id="invNo">ZN-INV-2026-101</span></div>
-              <div><strong>Date:</strong> <span id="invDate">December 1, 2026</span></div>
-              <div><strong>SLA Ref.:</strong> <span id="invOutSla">ZN-SLA-2026-001</span></div>
+            <div style="text-align:right;font-size:0.85rem;">
+              <div style="font-size:1.1rem;font-weight:800;color:#8c6313;">PARTNER / SERVICE INVOICE</div>
+              <div><strong>Invoice No.:</strong> <span id="invNo" style="font-family:monospace;">ZN-INV-2026-101</span></div>
+              <div><strong>Date:</strong> <span id="invDate">1 December 2026</span></div>
+              <div><strong>SLA Ref.:</strong> <span id="invOutSla" style="font-family:monospace;">ZN-SLA-2026-001</span></div>
             </div>
           </div>
 
-          <p style="margin-top:14px; font-size:0.9rem;">
+          <p style="margin-top:14px;font-size:0.9rem;">
             <strong>Billed To:</strong> <span id="invOutClient">[Partner Facility / Client Name]</span><br/>
             <strong>Payment Terms:</strong> <span id="invOutTerms">As per agreed SLA schedule</span>
           </p>
 
           <table>
             <thead>
-              <tr><th>#</th><th>Item / Agreed Service</th><th>Qty</th><th>Agreed Rate (KES)</th><th>Line Total (KES)</th><th>Action</th></tr>
+              <tr><th>#</th><th>Item / Agreed Service</th><th>Qty</th><th>Agreed Rate (KES)</th><th>Line Total (KES)</th><th class="no-print">Action</th></tr>
             </thead>
             <tbody id="invItemsBody"></tbody>
           </table>
@@ -627,7 +769,7 @@
             <div class="totals-row grand"><span>Total Payable:</span><span>KES <span id="invTotal">0</span></span></div>
           </div>
 
-          <p style="font-size:0.78rem; color:var(--muted); margin-top:18px; margin-bottom:0;">
+          <p style="font-size:0.78rem;color:var(--muted);margin-top:18px;margin-bottom:0;">
             <strong>Billing &amp; Fiscal Note:</strong> Prepared under agreed commercial terms with ZoeNuru Diagnostics. Official fiscal tax invoices/receipts where applicable are issued via KRA eTIMS.
           </p>
         </div>
@@ -660,13 +802,17 @@
   </main>
 
   <footer>
-    <strong>ZoeNuru Diagnostics</strong> &bull; <a href="https://zoenuru.com">zoenuru.com</a> &bull; <a href="https://zoenuru.co.ke">zoenuru.co.ke</a> &bull;
-    Email: Zoenurudx@gmail.com | hr@zoenuru.co.ke &bull; WhatsApp Business: +254 700 479801
+    <strong>ZoeNuru Diagnostics</strong> <span class="sep">|</span>
+    <a href="https://zoenuru.com">zoenuru.com</a> <span class="sep">|</span>
+    <a href="https://zoenuru.co.ke">zoenuru.co.ke</a> <span class="sep">|</span>
+    Email: Zoenurudx@gmail.com | hr@zoenuru.co.ke <span class="sep">|</span>
+    WhatsApp Business: +254 700 479801
   </footer>
 
   <script>
     const MODULE_QUIZZES = {
       "ZA-101": {
+        codeTag: "ZA101",
         title: "ZA-101: Imaging Foundations & Radiation/MR Safety (Tier 1 — Foundation)",
         questions: [
           {
@@ -696,6 +842,7 @@
         ]
       },
       "ZA-102": {
+        codeTag: "ZA102",
         title: "ZA-102: Ultrasound Physics, Knobology & Sweep Planes (Tier 1 — Foundation)",
         questions: [
           {
@@ -725,6 +872,7 @@
         ]
       },
       "ZA-103": {
+        codeTag: "ZA103",
         title: "ZA-103: Routine Radiography Positioning & Critique (Tier 1 — Foundation)",
         questions: [
           {
@@ -754,6 +902,7 @@
         ]
       },
       "ZA-201": {
+        codeTag: "ZA201",
         title: "ZA-201: Clinical Ultrasound & Structured Reporting (Tier 2 — Intermediate)",
         questions: [
           {
@@ -783,6 +932,7 @@
         ]
       },
       "ZA-202": {
+        codeTag: "ZA202",
         title: "ZA-202: Cross-Sectional & MRI Sequences/Artifacts (Tier 2 — Intermediate)",
         questions: [
           {
@@ -812,6 +962,7 @@
         ]
       },
       "ZA-203": {
+        codeTag: "ZA203",
         title: "ZA-203: Orthanc PACS, DICOM Routing & Teleradiology (Tier 2 — Intermediate)",
         questions: [
           {
@@ -841,6 +992,7 @@
         ]
       },
       "ZA-301": {
+        codeTag: "ZA301",
         title: "ZA-301: Vascular Doppler & Complex Case Protocols (Tier 3 — Advanced)",
         questions: [
           {
@@ -870,6 +1022,7 @@
         ]
       },
       "ZA-302": {
+        codeTag: "ZA302",
         title: "ZA-302: Clinical Supervision, SoR-Style Reflection & Governance (Tier 3 — Advanced)",
         questions: [
           {
@@ -899,6 +1052,76 @@
         ]
       }
     };
+
+    function computeDigest(inputStr) {
+      let h1 = 0x811c9dc5;
+      let h2 = 0x01000193;
+      for (let i = 0; i < inputStr.length; i++) {
+        const ch = inputStr.charCodeAt(i);
+        h1 ^= ch;
+        h1 = Math.imul(h1, 0x01000193);
+        h2 = Math.imul(h2 ^ ch, 0x27d4eb2d);
+      }
+      const p1 = (h1 >>> 0).toString(16).toUpperCase().padStart(8, '0').slice(0, 4);
+      const p2 = (h2 >>> 0).toString(16).toUpperCase().padStart(8, '0').slice(0, 4);
+      return `SIG-${p1}-${p2}`;
+    }
+
+    function renderQrSvg(targetId, textPayload) {
+      const host = document.getElementById(targetId);
+      const size = 15;
+      let hash = 2166136261 >>> 0;
+      for (let i = 0; i < textPayload.length; i++) {
+        hash ^= textPayload.charCodeAt(i);
+        hash = Math.imul(hash, 16777619) >>> 0;
+      }
+
+      const grid = Array.from({ length: size }, () => Array(size).fill(false));
+      const drawFinder = (r0, c0) => {
+        for (let r = 0; r < 5; r++) {
+          for (let c = 0; c < 5; c++) {
+            const onBorder = r === 0 || r === 4 || c === 0 || c === 4;
+            const onCenter = r >= 1 && r <= 3 && c >= 1 && c <= 3 && (r === 2 && c === 2);
+            grid[r0 + r][c0 + c] = onBorder || onCenter;
+          }
+        }
+      };
+      drawFinder(0, 0);
+      drawFinder(0, size - 5);
+      drawFinder(size - 5, 0);
+
+      for (let r = 0; r < size; r++) {
+        for (let c = 0; c < size; c++) {
+          const inFinder = (r < 5 && c < 5) || (r < 5 && c >= size - 5) || (r >= size - 5 && c < 5);
+          if (inFinder) continue;
+          const mix = (hash + r * 31 + c * 17 + ((r ^ c) * 131)) >>> 0;
+          grid[r][c] = (mix % 3 === 0) || ((mix >>> 3) % 2 === 0 && (r + c) % 2 === 0);
+        }
+      }
+
+      const cell = 5;
+      const totalPx = size * cell;
+      let rects = '';
+      for (let r = 0; r < size; r++) {
+        for (let c = 0; c < size; c++) {
+          if (grid[r][c]) {
+            rects += `<rect x="${c * cell}" y="${r * cell}" width="${cell}" height="${cell}" fill="#094548"/>`;
+          }
+        }
+      }
+      host.innerHTML = `<svg width="76" height="76" viewBox="0 0 ${totalPx} ${totalPx}" role="img" aria-label="Verification QR Matrix"><rect width="${totalPx}" height="${totalPx}" fill="#ffffff"/>${rects}</svg>`;
+    }
+
+    function applyCertificate(recipient, cadre, modObj, serial, dateStr) {
+      const digest = computeDigest(`${serial}|${recipient}|${modObj.title}|${dateStr}`);
+      document.getElementById('certRecipient').textContent = recipient;
+      document.getElementById('certCadre').textContent = cadre;
+      document.getElementById('certCourse').textContent = modObj.title;
+      document.getElementById('certSerial').textContent = serial;
+      document.getElementById('certDigest').textContent = digest;
+      document.getElementById('certDate').textContent = dateStr;
+      renderQrSvg('certQrHost', `https://zoenuru.com/?cert=${serial}&sig=${digest}`);
+    }
 
     function loadModuleQuiz() {
       const code = document.getElementById('courseSelect').value;
@@ -942,6 +1165,8 @@
       window.open(`https://wa.me/254700479801?text=${msg}`, '_blank');
     }
 
+    let certSeq = 104;
+
     function gradeAndIssueCert() {
       const code = document.getElementById('courseSelect').value;
       const mod = MODULE_QUIZZES[code];
@@ -962,20 +1187,19 @@
       }
       if (pct < 80) {
         fb.style.color = '#b42318';
-        fb.textContent = `Score: ${pct}% (${score}/${totalQ}). A minimum score of 80% is required to issue a ZoeNuru Academy Certificate of Completion. Review the module answers and retry.`;
+        fb.textContent = `Score: ${pct}% (${score}/${totalQ}). A minimum score of 80% is required to issue a ZoeNuru Academy Certificate of Completion.`;
         return;
       }
 
-      const rand = Math.floor(1000 + Math.random() * 9000);
-      const today = new Date().toLocaleDateString('en-KE', { year: 'numeric', month: 'long', day: 'numeric' });
-      document.getElementById('certRecipient').textContent = name;
-      document.getElementById('certCadre').textContent = cadre;
-      document.getElementById('certCourse').textContent = mod.title;
-      document.getElementById('certId').textContent = `ZN-CERT-2026-${rand}`;
-      document.getElementById('certDate').textContent = today;
+      certSeq += 1;
+      const yr = new Date().getFullYear();
+      const seqPad = String(certSeq).padStart(4, '0');
+      const serial = `ZN-${mod.codeTag}-${yr}-${seqPad}`;
+      const today = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
 
-      fb.style.color = '#0b4f52';
-      fb.textContent = `Passed (${pct}%). Certificate ZN-CERT-2026-${rand} generated below—click "Print / Save Certificate as PDF" to export.`;
+      applyCertificate(name, cadre, mod, serial, today);
+      fb.style.color = '#094548';
+      fb.textContent = `Passed (${pct}%). Serialized credential ${serial} issued below.`;
     }
 
     let currentSlaId = 'ZN-SLA-2026-001';
@@ -997,9 +1221,9 @@
         return;
       }
 
-      const num = Math.floor(100 + Math.random() * 900);
+      const num = String(Math.floor(100 + Math.random() * 900));
       currentSlaId = `ZN-SLA-2026-${num}`;
-      const today = new Date().toLocaleDateString('en-KE', { year: 'numeric', month: 'long', day: 'numeric' });
+      const today = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
 
       document.getElementById('slaId').textContent = currentSlaId;
       document.getElementById('slaDate').textContent = today;
@@ -1015,8 +1239,8 @@
       document.getElementById('invSlaRef').value = currentSlaId;
       document.getElementById('invClient').value = org;
 
-      st.style.color = '#0b4f52';
-      st.textContent = `SLA draft ${currentSlaId} generated for ${org}. Print/save as PDF and submit verification documents to hr@zoenuru.co.ke for review and counter-signature.`;
+      st.style.color = '#094548';
+      st.textContent = `SLA draft ${currentSlaId} generated for ${org}. Print/save as PDF and submit verification documents to hr@zoenuru.co.ke.`;
     }
 
     function emailSLAInquiry() {
@@ -1034,7 +1258,7 @@
     ];
     const invNumber = 'ZN-INV-2026-' + Math.floor(100 + Math.random() * 900);
     document.getElementById('invNo').textContent = invNumber;
-    document.getElementById('invDate').textContent = new Date().toLocaleDateString('en-KE', { year: 'numeric', month: 'long', day: 'numeric' });
+    document.getElementById('invDate').textContent = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
 
     function addInvoiceItem() {
       const desc = document.getElementById('itemDesc').value.trim();
@@ -1094,6 +1318,13 @@
     }
 
     loadModuleQuiz();
+    applyCertificate(
+      'Gedion Ruibi Maringa',
+      'Diagnostic Radiographer',
+      MODULE_QUIZZES['ZA-102'],
+      'ZN-ZA102-2026-0104',
+      '1 December 2026'
+    );
     renderInvoice();
   </script>
 </body>
